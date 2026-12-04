@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Structured HTML transcription of Joseph M. Ostroy and Joon Song, Correlated Equilibrium and the Pricing of Public Goods (Autumn 2006). Includes the article text, tables, diagrams, and LaTeX mathematics.">
+<meta name="author" content="Joseph M. Ostroy; Joon Song">
+<title>Correlated Equilibrium and the Pricing of Public Goods — Ostroy &amp; Song (2006)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    packages: {'[+]': ['ams', 'mathtools']}
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  chtml: { matchFontHeight: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root { color-scheme: light; --ink:#1d2430; --muted:#566170; --rule:#cbd2da; --soft:#f5f7f9; --link:#164b78; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:#fff; color:var(--ink); font: 16px/1.62 Georgia, "Times New Roman", serif; }
+main { max-width: 1050px; margin: 0 auto; padding: 48px clamp(18px,4vw,54px) 80px; }
+header.article-header { text-align:center; margin:0 auto 3rem; max-width:900px; }
+h1 { font-size:clamp(1.75rem,3vw,2.35rem); line-height:1.22; margin:0 0 1.7rem; font-weight:600; }
+.authors { display:grid; grid-template-columns:1fr 1fr; gap:2rem; max-width:680px; margin:0 auto; }
+.authors p { margin:.25rem 0; }
+.authors strong { font-size:1.08rem; }
+.date { margin:1.2rem 0 2.2rem; }
+.abstract { max-width:820px; text-align:justify; margin:0 auto; }
+.abstract h2 { text-align:center; font-size:1.15rem; letter-spacing:.04em; }
+section { margin:3rem 0; }
+h2 { font-size:1.55rem; line-height:1.3; margin:2.4rem 0 1rem; }
+h3 { font-size:1.25rem; line-height:1.35; margin:2rem 0 .8rem; }
+h4 { font-size:1.06rem; margin:1.45rem 0 .55rem; }
+p { margin:.65rem 0; text-align:justify; }
+blockquote { margin:1rem 0; padding:.2rem 1rem; border-left:3px solid var(--rule); color:#313c49; }
+.eq { overflow-x:auto; margin:1rem auto; padding:.45rem .6rem; text-align:center; }
+.eq mjx-container[display="true"] { margin:.45rem 0 !important; }
+.eqnum { display:flex; align-items:center; gap:1rem; }
+.eqnum .math { flex:1; }
+.eqnum .number { min-width:2rem; text-align:right; }
+.definition, .theorem, .assumption, .lemma, .proposition { margin:1.1rem 0; padding:.75rem 1rem; border-left:3px solid #8795a6; background:var(--soft); }
+.definition p, .theorem p, .assumption p, .lemma p, .proposition p { margin:.35rem 0; }
+.label { font-weight:700; }
+.proof { margin:.5rem 0 1.2rem; }
+.proof > strong { font-style:italic; }
+.game { border-collapse:collapse; margin:1rem auto; text-align:center; min-width:250px; }
+.game th, .game td { border:1px solid #66717d; padding:.35rem .8rem; }
+.game thead th { border-top:0; }
+.game tbody th { font-weight:normal; }
+.data { border-collapse:collapse; width:100%; margin:1rem auto 1.4rem; font-size:.94rem; line-height:1.35; font-variant-numeric:tabular-nums; }
+.data th, .data td { border:1px solid #9aa4af; padding:.42rem .5rem; text-align:center; vertical-align:middle; }
+.data thead th { background:#f0f3f6; font-weight:600; }
+.data tbody th { text-align:left; font-weight:600; }
+.data .matrix { min-width:5.4rem; }
+.data mjx-container { font-size:95% !important; }
+figure { margin:1.5rem auto; max-width:620px; }
+figure svg { display:block; width:100%; height:auto; border:1px solid #e0e4e8; background:#fff; }
+figcaption { color:var(--muted); font-size:.94rem; margin:.55rem 0; }
+.small { font-size:.91rem; }
+.footnotes { border-top:1px solid var(--rule); margin-top:2rem; padding-top:.7rem; font-size:.92rem; }
+.references { padding-left:1.4rem; }
+.references li { margin:.7rem 0; }
+hr { border:0; border-top:1px solid var(--rule); margin:2rem 0; }
+a { color:var(--link); }
+@media (max-width:700px) {
+  main { padding-top:28px; }
+  .authors { grid-template-columns:1fr; gap:.6rem; }
+  .data { font-size:.8rem; }
+  .data th, .data td { padding:.32rem .28rem; }
+}
+@media print {
+  main { max-width:none; padding:0; }
+  body { font-size:10.5pt; }
+  section { break-inside:auto; }
+  table, figure, .definition, .theorem, .assumption { break-inside:avoid; }
+  a { color:inherit; text-decoration:none; }
+}
+</style>
+</head>
+<body>
+<main>
+<article id="ostroy-song-2006" itemscope itemtype="https://schema.org/ScholarlyArticle">
+<header class="article-header">
+  <h1 itemprop="headline">Correlated Equilibrium and the Pricing of Public Goods<sup>∗</sup></h1>
+  <div class="authors">
+    <div><p><strong itemprop="author">Joseph M. Ostroy<sup>†</sup></strong></p><p>Department of Economics</p><p>UCLA</p></div>
+    <div><p><strong itemprop="author">Joon Song<sup>‡</sup></strong></p><p>Department of Economics</p><p>University of Essex</p></div>
+  </div>
+  <p class="date">Autumn 2006</p>
+  <div class="abstract" itemprop="abstract">
+    <h2>Abstract</h2>
+    <p>Lindahl equilibrium is an application of price-taking behavior to achieve efficiency in the allocation of public goods. Such an equilibrium requires individuals to be strategically naive, i.e., Lindahl equilibrium is not incentive compatible. Correlated equilibrium is defined precisely to take account of strategic behavior and incentive compatibility. Using the duality theory of linear programming, we show that these two seemingly disparate notions can be combined to give a public goods, Lindahl pricing characterization of efficient correlated equilibria. We also show that monopoly theory can be used to characterize inefficient correlated equilibria.</p>
+  </div>
+</header>
+
+<section id="introduction">
+<h2>1 Introduction</h2>
+<p>A public good is an outcome that is jointly consumed by everyone. Compared to private goods, duality theory for public goods exhibits the following well-known reversal: Instead of outcomes that are personalized (different allocations to different individuals) and prices that are impersonal (the same to all), with public goods the outcome is impersonal, while prices are personalized. The fact that the prices each individual faces are personalized — and depend on the individual’s tastes — is evidence of their strategic manipulability, i.e., implicit in the formulation are incentives to deviate.</p>
+<p>For a game in normal form, each individual’s payoff depends on the play of the game. Hence, a play of the game fits the definition of a public good. A correlated equilibrium (Aumann [1974]) is a (randomized) play from which no individual has an incentive to deviate. Hart and Schmeidler [1989] and Nau and McCardle [1990] have shown that the existence of correlated equilibrium can be demonstrated using the duality techniques of linear programming.</p>
+<p>The goal of this paper is to integrate the public goods and correlated equilibrium dualities.</p>
+<p>First we shall characterize Lindahl equilibrium for a game in normal form without incentive constraints as a linear programming problem. The model can be described as individual consumers (the players) purchasing the public good (a randomized play of the game) from a supplier with a zero cost, constant returns to scale technology.</p>
+<p>Next, we add the incentive constraints that define correlated equilibrium to the above LP problem. Their burden falls on the supplier whose technology will, in effect, be reduced by the imposition of these incentive constraints. A dual consequence is that prices will change from those characterizing first-best outcomes to prices that take account of strategic behavior. This leads to a characterization of the second-best, or incentive efficient, correlated equilibrium — those achieving a maximum weighted sum of payoffs — as Lindahl equilibria for the incentive constrained model of public goods.</p>
+<p>Incentive constrained efficient Lindahl equilibria have the property that the supplier of the public good is a price-taker earning zero profits. Other correlated equilibria do not share that property. We focus on worst cases — those correlated equilibria achieving a minimum weighted sum of payoffs. We characterize such outcomes as equilibria in which the supplier acts as a monopolist whose goal is to extract as much as possible from his customers by imposing quantity constraints on their purchases.</p>
+<p>Myerson [1991] has described the implementation of correlated equilibria via a mediator. To summarize our results in these terms, distinguish between a mediator facing competition from a elastic supply of identical mediators and a mediator for whom there are no substitutes. The mediator-supplier facing competition will implement a Lindahl equilibrium while a mediator-supplier without competitors will implement a monopoly equilibrium.</p>
+<div class="footnotes">
+<p><sup>∗</sup> Thanks to David Rahman for helpful discussions.</p>
+<p><sup>†</sup> Contact: <a href="mailto:ostroy@ucla.edu">ostroy@ucla.edu</a></p>
+<p><sup>‡</sup> Contact: <a href="mailto:joonsong@ucla.edu">joonsong@ucla.edu</a></p>
+</div>
+</section>
+
+<section id="section-2">
+<h2>2 Pricing and efficiency in normal form game</h2>
+<p>Let</p>
+<div class="eq">\[A=A_1\times A_2\times\cdots\times A_n\]</div>
+<p>be the finite set of strategies and</p>
+<div class="eq">\[Z(A)=\left\{z\in\mathbb{R}^{|A|}:z(a)\geq 0,\quad \sum_a z(a)=1\right\}\]</div>
+<p>the set of randomized play of the game. The payoff function for \(i\) is \(v_i:A\to\mathbb{R}\). The utility of \(z\) to \(i\) is</p>
+<div class="eq">\[v_i\cdot z=\sum_a v_i(a)z(a).\]</div>
+<p>Fixing \(A\), a game is defined by \(v=(v_1,\ldots,v_n)\).</p>
+
+<h3>2.1 A model of public goods</h3>
+<p>We ignore incentive compatibility in this section and focus on the public good interpretation of game. Therefore, we are not analyzing a game per se.</p>
+<p>The list \(v\) can also be regarded as the utility functions of an economic model. For this interpretation, \(A\) will denote an index set of \(|A|\) objects, e.g. houses. A distinctive feature of the analysis in this section is that there is no particular connection between \(i\) and \(A_i\). Without changing notation, extend the definition of \(v_i\) from \(A\) to \(v_i:\mathbb{R}^{|A|}\to\mathbb{R}\cup\{-\infty\}\) as</p>
+<div class="eq">\[
+v_i(z)=\begin{cases}
+v_i\cdot z & \text{if }z\in Z(A),\\
+-\infty & \text{otherwise.}
+\end{cases}
+\]</div>
+<p>Denote by \(e_a\in Z(A)\) the element such that \(e_a(a')=0\) for all \(a'\ne a\). The utility function \(v_i\) states that \(i\) can live in one house or split his “time” among them. In the following, the aim is to establish an equilibrium in which all individuals choose to live in the same house, or more generally, the same mixture of houses.<sup>1</sup></p>
+<div class="footnotes"><p><sup>1</sup> The function \(v_i\) is similar to a buyer’s utility in a commodity representation of the assignment model, e.g. Shapley and Shubik [1971].</p></div>
+<p>Let \(p_i:A\to\mathbb{R}\) be the (rental) prices charged to \(i\) for each \(a\in A\). The opportunity to purchase \(z\) yields the indirect utility function</p>
+<div class="eq">\[v_i^*(p_i)=\max_{z\in Z(A)}\{v_i\cdot z-p_i\cdot z\}.\]</div>
+<p>The maximization underlying \(v_i^*(p_i)\) presumes that the individual can choose any (mixture of) \(a\); and, prices are inescapable in that the choice \(z\) cannot be separated from the money payment \(p_i\cdot z\). The function \(v_i^*\) is the indirect utility or conjugate of \(v_i\) which describes the preferences of an individual with quasi-linear utility \(u_i(z,m)=v_i\cdot z+m\) facing a budget constraint \(p_i\cdot z+m=0\).</p>
+<p>Introduce a market by adding individual 0, the supplier of \(z\). The supplier’s cost function is</p>
+<div class="eq">\[
+c_0(z)=\begin{cases}
+0 & \text{if }z\in\mathbb{R}^{|A|}_+,\\
+\infty & \text{otherwise.}
+\end{cases}
+\]</div>
+<p>Hence, the supplier can costlessly provide any \(e_a\) or non-negative linear combination thereof.</p>
+<p>The supplier’s objective at prices \(p_0:A\to\mathbb{R}\) is to maximize profits,</p>
+<div class="eq">\[\sup_z\{p_0\cdot z-c_0(z)\}=\sup_{z\geq0}\{p_0\cdot z\}=\sup_{z(a)\geq0}\{p_0(a)z(a)\}.\]</div>
+<p>If we use the sign convention that the output price (input price) is negative (positive), we can write the supplier’s objective in a similar form to the buyers’ as \(v_0^*(p_0)=\sup_z\{v_0(z)-p_0\cdot z\}\) where \(v_0(z)=-c_0(z)\).</p>
+<p>The hypothesis that the supplier can costlessly provide any non-negative quantities is adopted to guarantee that profits will be zero in equilibrium. Thus, if profits are maximized at \(z_0\),</p>
+<div class="eq">\[\tag{1}v_0^*(p_0)=v_0(z_0)-p_0\cdot z_0=-p_0\cdot z_0=0\]</div>
+<div class="eq">\[\tag{2}p_0(z)\geq0\]</div>
+<div class="eq">\[\tag{3}z_0(a)>0\text{ implies }p_0(a)=0.\]</div>
+<p>Formally, \(v_0:\mathbb{R}^{|A|}\to\{0\}\cup\{-\infty\}\) is the (concave) indicator function of the cone \(\mathbb{R}^{|A|}_+\) and \(v_0^*:\mathbb{R}^{|A|}\to\{0\}\cup\{\infty\}\) is its support function. As the support function of a cone, \(v_0^*\) is the (convex) indicator function of the polar cone \(\{p:pz\leq0,\ \forall z\in\mathbb{R}^{|A|}_+\}\).</p>
+<div class="definition"><p><span class="label">Definition 1</span> A Lindahl equilibrium with transfers for \(v\) is a \(([z_i,p_i],z_0,p_0)\) such that:</p>
+<div class="eq">\[
+\begin{aligned}
+\text{(a)}\quad &v_i(z_i)-p_i\cdot z_i=v_i^*(p_i) &&\text{for all }i,\\
+\text{(b)}\quad &v_0(z_0)-p_0\cdot z_0=v_0^*(p_0),\\
+\text{(c)}\quad &z_i=z_0 &&\text{for all }i,\\
+\text{(d)}\quad &\sum_i p_i+p_0=0.
+\end{aligned}
+\]</div></div>
+<p>This price-taking equilibrium satisfies the usual conditions of (a) utility maximization for the buyers, (b) profit maximization for the supplier, and (c) “market clearance” for public goods in which the supplier simultaneously supplies \(z_0\) to each \(i\) while (d) receiving the sum of the prices paid by the buyers. Conditions (c) and (d) are familiar conditions for Lindahl equilibrium.</p>
+<p>We distinguish between equilibrium with and without money transfers. It was remarked above that a necessary condition for equilibrium is that the money the supplier receives from buyers, his profits, should be zero. But, the fact that \(\sum_i p_i\cdot z_i=-p\cdot z_0=0\) in equilibrium does not imply that</p>
+<div class="eq">\[(\text{e})\qquad p_i\cdot z_i=0,\quad\forall i.\]</div>
+<div class="definition"><p><span class="label">Definition 2</span> A Lindahl equilibrium for \(v\) is a \(([z_i,p_i],z_0,p_0)\) satisfying (a)–(e).</p></div>
+<p>The distinction between equilibrium and equilibrium with transfers is a well-known method of using the simplifying hypothesis of quasi-linearity, i.e., when transfers are possible, to obtain results that apply to non-transferable utility models that do not, in fact, require quasi-linearity. See Shapley (1969). Except when explicitly mentioned otherwise (see Corollary 1, in Section 3.2), Lindahl equilibrium is restricted to Definition 2.</p>
+<p>The definition of efficiency, or Pareto-optimality, in \(v\) also treats \(A\) as an index set, ignoring the relation between \(i\) and \(A_i\).</p>
+<div class="definition"><p><span class="label">Definition 3</span> A \(z\in Z(A)\) is efficient for \(v\) if there is no \(z'\in Z(A)\) such that \(v_i\cdot z'\geq v_i\cdot z\) for all \(i\) and at least one inequality is strict. Regarding \(v\) as an economic model to which a supplier added, the statement of efficiency is: there exists \([(z_i),z_0]\) such that (i) \(z_i=z_0\) for all \(i\) and (ii) \(z_i\in Z(A)\) and there is no \([(z_i'),z_0']\) satisfying (i) and (ii) for which utility is at least as large for all individuals and strictly greater for at least one \(i\).</p></div>
+<p>The utility outcomes in \(v\) are</p>
+<div class="eq">\[\{(v_1\cdot z,v_2\cdot z,\ldots,v_n\cdot z):z\in Z(A)\},\]</div>
+<p>a set that is convex because \(Z(A)\) is. Let \(\Delta=\{\lambda=(\lambda_i):\lambda_i\geq0,\ \sum_i\lambda_i=1\}\). If \(\lambda\gg0\), then any \(z\in Z(A)\) such that</p>
+<div class="eq">\[\sum_i\lambda_i v_i\cdot z=\max_{z'\in Z(A)}\sum_i\lambda_i v_i\cdot z'=\max_a\sum_i\lambda_i v_i(a)\]</div>
+<p>is efficient.</p>
+<p>If \(z\) achieves the above maximum when one or more \(\lambda_i=0\), we can only conclude that \(z\) is weakly efficient, i.e., there is no \(z'\in Z(A)\) such that \(v_i\cdot z'>v_i\cdot z\) for all \(i\). Here we concentrate on efficient \(z\) associated with \(\lambda\gg0\).</p>
+<div class="definition"><p><span class="label">Definition 4</span> An efficient \(z\) associated with \(\lambda\gg0\) is one that solves</p><div class="eq">\[\max_z\left(\sum_i\lambda_i v_i\cdot z\right)\]</div><p>when \(\lambda_i>0\) for each \(i\).</p></div>
+<p>Efficiency does not require randomization and is consistent with it only if two or more plays of the game yield the same highest weighted total utility. Because concepts used in section 2.3 will require randomization, efficiency is also described in these terms.</p>
+<p>Lindahl equilibrium describes a decentralized way to establish efficiency with public goods.</p>
+<div class="theorem"><p><span class="label">Theorem 1</span> [First Welfare Theorem] A Lindahl equilibrium is efficient. [Second Welfare Theorem] For any efficient \(z\) associated with \(\lambda\gg0\), there are prices \(p_i\) and \(p_0\) such that \(([p_i,z_i],p_0,z_0)\) is a Lindahl equilibrium with \(z=z_i=z_0\).</p></div>
+
+<h4>2.1.1 Proof of Theorem 1 and Characterization of Welfare Theorems</h4>
+<p>The existence of Lindahl equilibrium is an application of linear programming in which optimal solutions to the primal describe the set of efficient \(z\)’s and optimal solutions to the dual solution define Lindahl prices. The primal linear programming (the planner’s problem) is</p>
+<div class="eq">\[
+\begin{aligned}
+\max_{z_i,z_0}\quad &\sum_i\lambda_i(v_i\cdot z_i)\\
+\text{subject to}\quad &\sum_a z_i(a)=1,\quad i=1,\ldots,n,\\
+&z_i(a)-z_0(a)=0,\quad\forall a,\\
+&z_i(a),z_0(a)\geq0.
+\end{aligned}
+\]</div>
+<p>The first constraint states that the mixture of outcomes for each player has to sum to one and the second constraint states that the choice of each player has to be the same since the outcome of a game is interpreted as a public good. The third constraint is the mixtures have to be non-negative. So, the first and the third imply that mixtures are probabilities.</p>
+<p>It is known that the (maximization) linear programming has a dual (minimization) linear programming that achieves the same value as the primal linear programming. The dual linear programming (the decentralization) is</p>
+<div class="eq">\[
+\begin{aligned}
+\min_{y_i,p_i}\quad &\sum_i y_i\\
+\text{subject to}\quad &y_i\geq\lambda_i v_i(a)-p_i(a),\quad\forall i,a,\\
+&0\geq\sum_i p_i(a).
+\end{aligned}
+\]</div>
+<p>For the characterization of the welfare theorems, we prove a lemma.</p>
+<div class="lemma"><p><span class="label">Lemma 1</span> For each \(\lambda\gg0\) and an efficient \(z\) associated with the \(\lambda\), there exists a dual solution such that \(p_i\cdot z=0\) for all \(i\).</p></div>
+<div class="proof"><strong>Proof.</strong> Suppose not, so that \(p_i\cdot z_i\ne0\) for some \(i\in I\). Define new dual variables as in the following.</div>
+<div class="eq">\[\widehat y_i:=y_i+p_i\cdot z_i,\qquad \widehat p_i(a):=p_i(a)-p_i\cdot z_i,\]</div>
+<p>where \(z(a)\) is the optimal solution of the primal.</p>
+<p>Then, the first dual constraints are trivially satisfied. For the second dual constraints, observe that \(\sum_i p_i(a)=0\) at the optimal value of the dual by the fundamental theorem of linear programming. Therefore,</p>
+<div class="eq">\[\sum_i p_i\cdot z_0=\sum_a\sum_i p_i(a)z_0(a)=0;\]</div>
+<p>hence, we have</p>
+<div class="eq">\[\sum_i\widehat p_i(a)=\sum_i p_i(a)-\sum_i p_i\cdot z_i=\sum_i p_i(a),\]</div>
+<p>which shows that the second dual constraints hold too.</p>
+<p>Moreover, the value of the dual will be the same as before since</p>
+<div class="eq">\[\sum_i\widehat y_i=\sum_i y_i+\sum_i\widehat p_i\cdot z=\sum_i y_i\]</div>
+<p>from the constraint for the producer.</p>
+<p>Note that \(p_0\cdot z=0\) is automatically derived from Lemma 1. After taking an optimal solution \((p_i,p_0)\) such that \(p_i\cdot z=0\) and \(p_0\cdot z=0\), we show how to interpret the dual constraints in terms of players’ and the supplier’s optimization problems.</p>
+<h4>Players’ Optimization</h4>
+<p>\(y_i\) is the dual variable for individual defined by his probability constraint; hence, it measures the value of the presence of individual \(i\).</p>
+<p>To illustrate how the first constraints are interpreted as optimization problem of players, sum the first dual constraints weighted by \(z_i(a)\) to get</p>
+<div class="eq">\[y_i\geq\lambda_i v_i\cdot z_i-p_i\cdot z_i.\]</div>
+<p>By the fundamental theorem of linear programming, if \(z_i\) were an optimal choice of the primal linear programming, we have the following.</p>
+<div class="eq">\[y_i=\lambda_i v_i\cdot z_i-p_i\cdot z_i.\]</div>
+<p>Since we have chosen \(p_i\) so that \(p_i\cdot z=0\), we get \(y_i=\lambda_i v_i\cdot z_i\). Therefore,</p>
+<ul>
+<li>if \(p_i\cdot z_i<0\), i.e. if player \(i\) saved some money by trading probability, his choice would not be optimal since</li>
+</ul>
+<div class="eq">\[y_i\geq\lambda_i v_i\cdot z_i-p_i\cdot z_i\geq\lambda_i v_i\cdot z_i.\]</div>
+<p>In other words, player \(i\) does not achieve utility level of \(y_i/\lambda_i\).</p>
+<ul><li>if \(p_i\cdot z_i>0\), \(z_i\) is not feasible to player \(i\).</li>
+<li>if \(p_i\cdot z_i=0\), and player \(i\) chooses other probability than the optimal probability,</li></ul>
+<div class="eq">\[y_i\geq\lambda_i v_i\cdot z_i.\]</div>
+<p>In other words, player \(i\) cannot get more utility by choosing a probability other than the optimal one solved by the planner.</p>
+<p>Therefore, we have shown that the first dual constraints are interpreted as players’ optimization problems as long as \(\lambda\gg0\).</p>
+<h4>Supplier’s Optimization</h4>
+<p>For the supplier, by adding the second constraints with a certain probability \(z_0(a)\), we get</p>
+<div class="eq">\[0\geq\sum_i p_i\cdot z_0.\]</div>
+<ul>
+<li>if \(z_0\notin\mathbb{R}^{|A|}_+\), then the inequality does not hold since the direction of inequality would not be guaranteed.</li>
+<li>if \(z_0\in\mathbb{R}^{|A|}_+\), and if the supplier chooses other probability than \(z\),</li>
+</ul>
+<div class="eq">\[0\geq\sum_i p_i\cdot z_0.\]</div>
+<p>In other words, the supplier cannot get more utility by choosing a probability other than the optimal one solved by the planner.</p>
+<p>We have shown that the choice of the supplier is consistent with the planner’s.</p>
+<h4>Proof of Welfare Theorems</h4>
+<p>Again by the fundamental theorem of linear programming, the value of the primal and the value of the dual are the same; hence we proved the second welfare theorem that the planner’s problem is decentralized by the Lindahl price. The proof of the first welfare theorem also follows from the proof of the second welfare theorem.</p>
+<p><strong>Remark:</strong> Note that the decentralization possibility does not depend upon weights \(\lambda\). In a private good economy, decentralization without transfer of money among agents is possible only when weights are carefully chosen. For example, in a two person trade economy with strictly concave utility functions, only one point on the contract curve can be decentralized without money transfers. However, in the public goods model, above, the entire frontier can be decentralized.</p>
+<p>The second constraint of the primal</p>
+<div class="eq">\[z_i(a)-z_0(a)=0,\quad\forall i,\forall a,\]</div>
+<p>makes the individual probability constraints redundant. For example, the value of the primal would be the same even if we have individual probability constraints only for one individual. This redundancy implies a considerable degree of freedom in choosing the value of the dual variables; hence, the entire utility frontier can be decentralized.</p>
+<p>[Note to Authors themselves] The crucial reason for decentralization of the entire utility frontier are: (i) public good situation and (ii) non-existing algebraic structure in the choice set.</p>
+
+<h3>2.2 Correlated Equilibrium: Examples</h3>
+<div class="definition"><p><span class="label">Definition 5</span> Correlated equilibrium is a probability distribution \(z_0\) on set \(A\) satisfying the following incentive compatibility conditions</p><div class="eq">\[\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\leq0,\quad\forall i,a_i,d_i.\]</div></div>
+<p>Typical interpretation of correlated equilibrium is: (i) there is a randomization device with probability distribution \(z_0\), (ii) when \(a=(a_i)_{i\in\{1,\ldots,n\}}\) is realized by the randomization device, player \(i\) is recommended to play \(a_i\) without knowing which actions were recommended to other players. Therefore, the incentive compatibility constraints (divided by \(\sum_{\tilde a:\tilde a_i=a_i}z_0(\tilde a)\)) describes that expected utility gain by deviating to \(d_i\) from recommended \(a_i\) is smaller or equal to zero; hence, there is no incentive to deviate.</p>
+<p>Before formulating a model with the incentive compatibility constraints of correlated equilibria, we present an example showing informally how correlated equilibrium can be decentralized.</p>
+<p>Let the game be the following.</p>
+<table class="game" aria-label="Normal-form game payoff matrix for Example in Section 2.2"><thead><tr><th></th><th>\(b_1\)</th><th>\(b_2\)</th></tr></thead><tbody><tr><th>\(a_1\)</th><td>5, 1</td><td>0, 0</td></tr><tr><th>\(a_2\)</th><td>4, 4</td><td>1, 5</td></tr></tbody></table>
+<p>Here, \(A=\{a_1,a_2\}\times\{b_1,b_2\}=\{(a_1,b_1),(a_1,b_2),(a_2,b_1),(a_2,b_2)\}\).</p>
+<p>All the possible correlated equilibria are illustrated in terms of payoff in the following graph.</p>
+<figure>
+<img class="source-figure" src="data:image/png;base64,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" alt="Original payoff plot from the PDF. Axes are v2 z2 vertically and v1 z1 horizontally. The outer quadrangle represents all randomized outcomes; the inner quadrangle represents correlated equilibria. Points F, H, and A are labelled.">
+<figcaption>Graph in the article: the outside quadrangle represents all possible outcomes by randomization; the inner quadrangle represents correlated equilibria. The labelled points are F, H, and A.</figcaption>
+</figure>
+<p>The outside quadrangle represents all the possible outcomes by randomization. The inner quadrangle represents all the correlated equilibria. Without asymmetric information, efficient allocation when weights on the two players are the same is \(z(a_2,b_1)=1\) that can achieve payoff \((4,4)\). However, the best correlated equilibrium with the same weights on the two players is A. We say that A is constrained efficient. Formal definition will follow in section 2.3.</p>
+<p>The points A, H, and F can be decentralized by the following prices.</p>
+<table class="data" aria-label="Payoffs, probabilities, and prices for points A, H and F">
+<thead><tr><th></th><th>A</th><th>H</th><th>F</th></tr></thead>
+<tbody>
+<tr><th>Payoffs</th><td>\((10/3,10/3)\)</td><td>\((13/6,25/6)\)</td><td>\((1,5)\)</td></tr>
+<tr><th>Probability</th><td class="matrix">\(\begin{smallmatrix}1/3&0\\1/3&1/3\end{smallmatrix}\)</td><td class="matrix">\(\begin{smallmatrix}1/6&0\\1/6&2/3\end{smallmatrix}\)</td><td class="matrix">\(\begin{smallmatrix}0&0\\0&1\end{smallmatrix}\)</td></tr>
+<tr><th>Price for 1</th><td>\(\begin{smallmatrix}5/3&-10/3\\2/3&-7/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}17/6&-13/6\\11/6&-7/6\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}4&-1\\3&0\end{smallmatrix}\)</td></tr>
+<tr><th>Price for 2</th><td>\(\begin{smallmatrix}-49/15&-14/3\\14/15&7/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-133/30&-35/6\\-7/30&7/6\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-28/5&-7\\-7/5&0\end{smallmatrix}\)</td></tr>
+<tr><th>Price for the supplier</th><td>\(\begin{smallmatrix}-8/5&-8\\8/5&0\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-8/5&-8\\8/5&0\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-8/5&-8\\8/5&0\end{smallmatrix}\)</td></tr>
+</tbody></table>
+<p>Note that the prices are normalized so that the marginal utility of income is 1 for player 1, and 7/5 for player 2. In other words, if any of them were given \(\epsilon\) amount of money, their utility will increase by \(\epsilon\) or \(7\epsilon/5\). Also note that the prices are such that the supplier’s profit is zero, i.e. actuarially fair prices, which could be argued through the competition of the suppliers.</p>
+<p>Player \(i\)’s problem is</p>
+<div class="eq">\[\max_{z_i}v_i\cdot z_i\quad\text{subject to}\quad\sum_a z_i(a)=1,\quad p_i\cdot z_i=0.\]</div>
+<p>For point A, it can be easily verified that \((z_i(a_1,b_1),z_i(a_1,b_2),z_i(a_2,b_1),z_i(a_2,b_2))=(1/3,0,1/3,1/3)\) is an optimal solution of player 1. The similar can be shown for point F and H.</p>
+<p>The supplier also would choose the same probability as players. For point A, the supplier wants to sell more \((a_2,b_1)\) since the profit is higher. However, if she sells more \((a_2,b_1)\), the incentive compatibility condition would break. Under the premise that the supplier gets very large negative utility when she sells incentive non-compatible probability, the supplier would not sell \((a_2,b_1)\) more than 1/3 amount. Rigorously, the supplier’s problem is</p>
+<div class="eq">\[\max_{z_0}p_0\cdot z_0\quad\text{subject to}\quad z_0(a)\geq0,\quad\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\leq0,\ \forall i,a_i,d_i.\]</div>
+<p>It is easily verified that \((z_0(a_1,b_1),z_0(a_1,b_2),z_0(a_2,b_1),z_0(a_2,b_2))=(1/3,0,1/3,1/3)\) is an optimal solution of the supplier. And the similar can be shown for point F and H.</p>
+
+<h3>2.3 Correlated equilibrium and public goods</h3>
+<p>The modeling is the same to that of section 2.1 with the important exception that the supplier can now sell only those \(z_0\) that are incentive compatible. To incorporate that restriction, the supplier’s cost function is redefined as,</p>
+<div class="eq">\[
+c_0^I(z)=\begin{cases}
+0 & \text{if }z\in\mathbb{R}^{|A|}_+,\quad\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\leq0,\ \forall i,a_i,d_i,\\
+\infty & \text{otherwise.}
+\end{cases}
+\]</div>
+<p>So the supplier’s maximization problem is</p>
+<div class="eq">\[(b')\qquad\max_{z_0}\ p_0\cdot z_0-C_0^I(z).\]</div>
+<div class="definition"><p><span class="label">Definition 6</span> A Lindahl equilibrium of correlated equilibrium game for \(v\) is a \(([z_i,p_i],z_0,p_0)\) satisfying (a), (b′), and (c)–(e).</p></div>
+<p>Define the set of incentive feasible probabilities for each \(i\)</p>
+<div class="eq">\[C_i(A):=\left\{z:\forall d_i,\quad\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z(a)\leq0\right\}.\]</div>
+<p>The set of incentive feasible probabilities is therefore,</p>
+<div class="eq">\[C(A):=\bigcap_{i\in I}C_i(A).\]</div>
+<p>The definition of constrained efficiency under the asymmetric information is stated.</p>
+<div class="definition"><p><span class="label">Definition 7</span> An incentive compatible \(z\in Z(A)\cap C(A)\) is constrained efficient for \(v\) if there is no incentive compatible \(z'\in Z(A)\cap C(A)\) such that \(v_i\cdot z'\geq v_i\cdot z\) for all \(i\) and at least one inequality is strict. Regarding \(v\) as an economic model to which a supplier added, the statement of constrained efficiency is: there exists \([(z_i),z_0]\) such that (i) \(z_i=z_0\) for all \(i\) and (ii) \(z_i\in Z(A)\cap C(A)\), and there is no \([(z_i'),z_0']\) satisfying (i) and (ii) for which utility is at least as large for all individuals and strictly greater for at least one \(i\).</p></div>
+<p>Lindahl equilibrium of correlated equilibrium game describes a decentralized way to establish constrained efficiency with games.</p>
+<div class="theorem"><p><span class="label">Theorem 2</span> [First Welfare Theorem] A Lindahl equilibrium of correlated equilibrium game is efficient. [Second Welfare Theorem] For any efficient \(z\) associated with \(\lambda\gg0\), there are prices \(p_i\) and \(p_0\) such that \(([p_i,z_i],p_0,z_0)\) is a Lindahl equilibrium of correlated equilibrium game with \(z=z_i=z_0\).</p></div>
+
+<h4>2.3.1 Proof of Theorem 2 and Characterization of Welfare Theorems</h4>
+<p>The primal linear programming (the planner’s problem) is</p>
+<div class="eq">\[
+\begin{aligned}
+\max_{z_i,z_0}\quad &\sum_i\lambda_i(v_i\cdot z_i)\\
+\text{subject to}\quad &\sum_a z_i(a)=1,\quad i=1,\ldots,n,\\
+&z_i(a)-z_0(a)=0,\quad\forall a,\\
+&\lambda_i\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\leq0,\quad\forall i,a_i,d_i,\\
+&z_i(a),z_0(a)\geq0.
+\end{aligned}
+\]</div>
+<p>The first constraint states that the probability allocation of outcomes for each player has to sum to one. The second constraint states that the probability choice of each player has to be the same since the outcome of a game is interpreted as a public good. The third is the incentive compatibility constraint. Note that \(z_0(a)\) was used instead of \(z_i(a)\) for the incentive compatibility constraints so that the supplier bears the cost of the incentive compatibility constraints.</p>
+<p>The dual linear programming (the decentralization) is</p>
+<div class="eq">\[
+\begin{aligned}
+\min_{y_i,p_i}\quad &\sum_i y_i\\
+\text{subject to}\quad &y_i\geq\lambda_i v_i(a)-p_i(a),\quad\forall i,a,\\
+&0\geq\sum_i p_i(a)-\sum_i\lambda_i\sum_{d_i}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]\alpha_i(d_i\mid a_i),\quad\forall a,\\
+&\alpha_i(d_i\mid a_i)\geq0.
+\end{aligned}
+\]</div>
+<p>The dual programming is identical to that of section 2.1 except for the last term of the second dual constraint.</p>
+<p>For the characterization of the welfare theorems, we prove a lemma.</p>
+<div class="lemma"><p><span class="label">Lemma 2</span> For each \(\lambda\gg0\) and an efficient \(z\) associated with the \(\lambda\), there exists a dual solution such that \(p_i\cdot z=0\) for all \(i\).</p></div>
+<div class="proof"><strong>Proof.</strong> Identical to that of Lemma 1.</div>
+<p>Note that \(p_0\cdot z=0\) is automatically derived from Lemma 2. After taking an optimal solution \((p_i,p_0)\) such that \(p_i\cdot z=0\) and \(p_0\cdot z=0\), we show how to interpret the dual constraints in terms of players’ and the supplier’s optimization problems.</p>
+<h4>Players’ Optimization</h4>
+<p>Identical to that of Section 2.1.1.</p>
+<h4>Supplier’s Optimization</h4>
+<p>We prove a lemma that will be useful to interpret the second constraints as the supplier’s optimization problem.</p>
+<div class="lemma"><p><span class="label">Lemma 3</span> If \(z_0(a)\) is incentive compatible,</p><div class="eq">\[\sum_a\sum_i\sum_{d_i}\lambda_i[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]\alpha_i(d_i\mid a_i)z_0(a)\leq0.\]</div><p>Moreover, if \(z_0(a)\) is an optimal solution of the primal, the inequality is equality.</p></div>
+<div class="proof"><strong>Proof.</strong> From the incentive compatibility constraints, we conclude</div>
+<div class="eq">\[
+\begin{aligned}
+&\sum_i\sum_{d_i}\lambda_i\sum_{a_i}\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]\alpha_i(d_i\mid a_i)z_0(a)\\
+&=\sum_i\lambda_i\sum_{a_i}\sum_{d_i}\alpha_i(d_i\mid a_i)
+\left[\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\right]\leq0.
+\end{aligned}
+\]</div>
+<p>Moreover, by the fundamental theorem of linear programming, we have</p>
+<div class="eq">\[\sum_{a_{-i}}\lambda_i[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\alpha_i(d_i\mid a_i)=0,\]</div>
+<p>which implies equality. Therefore, the result follows.</p>
+<p>The supplier’s optimization problem is illustrated by the following inequalities</p>
+<div class="eq">\[0\geq\sum_i p_i\cdot z_0-\sum_a\sum_i\sum_{d_i}\lambda_i[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]\alpha_i(d_i\mid a_i)z_0(a),\tag{**}\]</div>
+<p>which are derived by adding the second constraints with a certain probability \(z_0(a)\). By the fundamental theorem of linear programming and Lemma 3, if \(z_0\) were an optimal choice of the primal linear programming, we have</p>
+<div class="eq">\[0=\sum_i p_i\cdot z_0.\]</div>
+<p>Therefore,</p>
+<ul>
+<li>if \(z_0\in\mathbb{R}^{|A|}_+\) but \(z_0\notin C\), then \(z_0\) is infeasible to the supplier.</li>
+<li>if \(z_0\in\mathbb{R}^{|A|}_+\) and \(z_0\in C\), then \(z_0\) does not increase the supplier’s profit by the following inequalities derived from Lemma 3.</li>
+</ul>
+<div class="eq">\[0\geq\sum_i p_i\cdot z_0-\sum_a\sum_i\sum_{d_i}\lambda_i[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]\alpha_i(d_i\mid a_i)z_0(a)\geq\sum_i p_i\cdot z_0.\]</div>
+<p>In other words, the supplier cannot get more utility by choosing a probability other than the optimal one solved by the planner.</p>
+<p>We have shown that the choice of the supplier is consistent with the planner’s.</p>
+<p>Again by the fundamental theorem of linear programming, the value of the primal and the value of the dual are the same; hence we proved the second welfare theorem that the planner’s problem is decentralized by the Lindahl price. As in the last section, we also get the result that the decentralization is always possible for any weights \(\lambda\gg0\) as was in the case without incentive compatibility constraints. The proof of the first welfare theorem follows from the proof of the second welfare theorem.</p>
+</section>
+
+<section id="section-3">
+<h2>3 Monopolistic supplier of CE</h2>
+<p>In Section 2, we characterized the best correlated equilibria by Lindahl pricing; hence, proved the welfare theorems. In the classical monopoly problem, it is known that the efficient outcome is not obtained since the monopolist does not behave as a price-taker.</p>
+<p>The environment that the classical monopolist is situated in is characterized by the followings: (i) she is the sole producer, and (ii) her ability to price discriminate is constrained. Therefore, (iii) she ends up with producing inefficient quantity. Note that, if she was not constrained to put uniform price to consumers, she produces efficient quantity, and extracts all the gains from production by setting prices equal to consumers utilities.</p>
+<p>For an analogy to the above observation, we let a monopolistic supplier of correlated equilibrium to be situated in where (i) she is the sole supplier, and (ii) her ability to set price is limited by a regulation that will be described in the below. Therefore, (iii) she ends up with suppling inefficient correlated equilibrium. If her ability to set price is not constrained by a regulation, she will implement efficient correlated equilibrium, and will extract all the surplus from the players.</p>
+<p>Without assumption of quasi-linear utility, it is impossible for the monopolist to extract money from the consumers as in the classical monopolist problem. So, we will assume that players’ utility functions are quasi-linear.</p>
+<p>Formally, player \(i\)’s utility function is</p>
+<div class="eq">\[v_i\cdot z_i-p_i\cdot z_i.\]</div>
+<p>where \(p_i\cdot z_i\) is money expenditure. Also, money cannot be used for incentive compatibility constraints, i.e. incentive compatibility constraints remain the same, i.e.</p>
+<div class="eq">\[\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\leq0,\quad\forall i,a_i,d_i.\]</div>
+<p>We also assume individual rationality of players in the sense that monopolist cannot extract too much from the consumer.</p>
+<div class="assumption"><p><span class="label">Assumption 1 (Individual Rationality)</span> <em>Monopolist cannot extract too much so that players’ payoff becomes negative, i.e.</em></p><div class="eq">\[v_i\cdot z_i-p_i\cdot z_i\geq0.\]</div></div>
+<p>So, monopolist’s problem without constraint on price is</p>
+<div class="eq">\[
+\begin{aligned}
+\max_{p_i,z_0}\quad &\sum_i p_i\cdot z_0-c_0^I(z_0)\\
+\text{s.t.}\quad &z_0\in\arg\max_{z_i:\,\sum_a z_i(a)=1}\;v_i\cdot z_i-p_i\cdot z_i,\\
+&v_i\cdot z_i-p_i\cdot z_i\geq0.
+\end{aligned}
+\]</div>
+<p>We illustrate by an example how a monopolist without any constraint on price implements efficient correlated equilibrium, and extracts all the surplus from the players.</p>
+<p><strong>Example 1</strong> <em>Let the game be the following.</em></p>
+<table class="game" aria-label="Example 1 game"><thead><tr><th></th><th>\(b_1\)</th><th>\(b_2\)</th></tr></thead><tbody><tr><th>\(a_1\)</th><td>5, 1</td><td>0, 0</td></tr><tr><th>\(a_2\)</th><td>4, 4</td><td>1, 5</td></tr></tbody></table>
+<p><em>The following is zero profit price for the monopolist to implement the best correlated equilibrium.</em></p>
+<table class="data" aria-label="Actuarially fair prices in Example 1"><thead><tr><th>Payoffs</th><th>Probability</th><th>Price for 1</th><th>Price for 2</th><th>Price for the monopolist</th></tr></thead><tbody>
+<tr><th>\((10/3,10/3)\)</th><td>\(\begin{smallmatrix}1/3&0\\1/3&1/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}5/3&-5/3\\2/3&-7/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-7/3&-5/3\\2/3&5/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-2/3&-10/3\\4/3&-2/3\end{smallmatrix}\)</td></tr>
+</tbody></table>
+<p>It is trivial that the price implements the correlated equilibrium.</p>
+<p>However, the monopolist will set price as in the following, and extracts \(20/3=10/3+10/3\).</p>
+<table class="data" aria-label="Monopoly prices in Example 1"><thead><tr><th>Payoffs</th><th>Probability</th><th>Price for 1</th><th>Price for 2</th><th>Price for the monopolist</th></tr></thead><tbody>
+<tr><th>\((0,0)\)</th><td>\(\begin{smallmatrix}1/3&0\\1/3&1/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}15/3&5/3\\12/3&3/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}3/3&5/3\\12/3&15/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}18/3&10/3\\24/3&18/3\end{smallmatrix}\)</td></tr>
+</tbody></table>
+<p>In other words, monopolist will simply increase the price implementing the efficient correlated equilibrium by 10/3 for each of the players. Note that, if the monopolist implements less efficient correlated equilibrium, the amount that she can extract diminish. Therefore, she always implements the best correlated equilibrium.</p>
+<p>The intuition comes from the classical monopolist’s problem: the classical monopolist with price discrimination implements efficient quantity in terms of social welfare, then extract all the surplus from the consumer by charging higher prices.</p>
+
+<h3>3.1 The monopolist’s problem</h3>
+<p>If the classical monopolist loses freedom to charge different prices, she implements less efficient outcome, i.e. monopoly outcome. In the current context of correlated equilibrium, if the monopolistic correlated equilibrium supplier faces a constraint restricting certain prices, she would implement less efficient correlated outcome. The following assumption is one that restricts the freedom of price setting.</p>
+<div class="assumption"><p><span class="label">Assumption 2</span> Let \((p_i^{AF}(a;z))_{a\in A}\) be actuarially fair prices for correlated equilibrium \(z\), i.e. prices that gives zero profit for the monopolist. Define \(p_i(z)=\max_a p_i^{AF}(a;z)\). The monopolist cannot price any outcome \(a\) at more than \((1+\beta)p_i(z)\), i.e. \(p_i(a)\leq(1+\beta)p_i(z)\) for given \(\beta>0\).</p></div>
+<p>The assumption can be rationalized as ‘minimal consumer protection’, where a regulator limits “mark-up” not to be more than \(\beta\). Therefore, parameter \(\beta\) measures the strictness of the regulation. If \(\beta\) is too high, the regulation would not be meaningful, so implemented correlated equilibrium will be the best one, and the monopolist will extract all the surplus.</p>
+<p>Formally, monopolist’s problem with constraint on price is</p>
+<div class="eq">\[
+\begin{aligned}
+\max_{p_i,z_0}\quad &\sum_i p_i\cdot z_0-c_0^I(z_0)\\
+\text{s.t.}\quad &z_0\in\arg\max_{z_i:\,\sum_a z_i(a)=1}\;v_i\cdot z_i-p_i\cdot z_i,\\
+&v_i\cdot z_i-p_i\cdot z_i\geq0,\\
+&p_i(a)\leq(1+\beta)p_i(z_0).
+\end{aligned}
+\]</div>
+<p>Unlike a price-taker who chooses only quantity, a monopolist chooses price and quantity. Consequently, the monopolist’s problem is non-linear.</p>
+<p>An example illustrates how the monopolist implements less efficient correlated equilibrium.</p>
+<p><strong>Example 2</strong> <em>Again, let the game be the following.</em></p>
+<table class="game" aria-label="Example 2 game"><thead><tr><th></th><th>\(b_1\)</th><th>\(b_2\)</th></tr></thead><tbody><tr><th>\(a_1\)</th><td>5, 1</td><td>0, 0</td></tr><tr><th>\(a_2\)</th><td>4, 4</td><td>1, 5</td></tr></tbody></table>
+<p><em>All the possible correlated equilibria are illustrated in terms of payoff in the following graph.</em></p>
+<figure>
+<img class="source-figure" src="data:image/png;base64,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" alt="Original payoff plot from the PDF for Example 2. Axes are v2 z2 vertically and v1 z1 horizontally. Points A, B, C, and D are labelled within the correlated-equilibrium region.">
+<figcaption>Graph in the article: the points A, B, C and D are correlated equilibria plotted in payoff space; the axes are labelled \(v_1z_1\) and \(v_2z_2\).</figcaption>
+</figure>
+<p>Actuarially fair prices, payoffs, and probabilities for each correlated equilibrium are the followings.</p>
+<table class="data" aria-label="Actuarially fair prices, payoffs, and probabilities for correlated equilibria A through D">
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>
+<tr><th>Payoffs</th><td>\((10/3,10/3)\)</td><td>\((3,3)\)</td><td>\((2.5,2.5)\)</td><td>\((2,2)\)</td></tr>
+<tr><th>Probability</th><td>\(\begin{smallmatrix}1/3&0\\1/3&1/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}1/2&0\\0&1/2\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}1/4&1/4\\1/4&1/4\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}1/3&1/3\\0&1/3\end{smallmatrix}\)</td></tr>
+<tr><th>Price for 1</th><td>\(\begin{smallmatrix}5/3&-5/3\\2/3&-7/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}2&-3\\1&-2\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}5/2&-5/2\\3/2&-3/2\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}3&-2\\2&-1\end{smallmatrix}\)</td></tr>
+<tr><th>Price for 2</th><td>\(\begin{smallmatrix}-7/3&-5/3\\2/3&5/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-2&-3\\1&2\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-3/2&-5/2\\3/2&5/2\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-1&-2\\2&3\end{smallmatrix}\)</td></tr>
+<tr><th>Price for the supplier</th><td>\(\begin{smallmatrix}-2/3&-10/3\\4/3&-2/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}0&-6\\2&0\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}1&-5\\3&1\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}2&-4\\4&2\end{smallmatrix}\)</td></tr>
+</tbody></table>
+<p>We make three observations.</p>
+<p><strong>1:</strong> Except at point A that is on the utility frontier, the supplier is not selling the optimal probability under the given prices. For example, at point B, the supplier coulud sell more of \((a_2,b_1)\) to increase profit. The monopolist in the classical monopoly model limits the quantity of production to increase the price, we argue that the monopolist in our model limits the probability in a certain way to raise the prices. Detailed illustration will follow after the observations.</p>
+<p><strong>2:</strong> By shifting up the prices for the player by \(\epsilon\), the monopolist can make player \(i\) to choose the same \(z_0\); hence, incentive compatibility would be preserved.</p>
+<p><strong>3:</strong> The prices for \((a_1,b_1)\) are increasing as players’ utilities from the game decrease (from A to D). This is not coincidence. From the dual constraint, we had</p>
+<div class="eq">\[v_i\cdot z_0=y_i=v_i(a)-p_i(a),\quad\text{if }z_0(a)>0.\]</div>
+<p>Therefore, as \(y_i\) (expected utility) increases \(p_i(a)\) decreases. As a matter of fact, the prices were chosen to satisfy the above equality even when \(a\) is not in the support of \(z_0\).</p>
+<p>Now let us illustrate how a monopolist regulated by Assumption 2 extracts money from players. Let \(\beta=0.5\). At point A, the \(p_i^M(z)=5/3\) for both players. The highest price that the monopolist can charge is \((1+\beta)\frac{5}{3}=\frac{5}{2}\). Therefore, the amount of money that the monopolist can extract is at most \(5/2-5/3=5/6\) by increasing all the prices \(p_i(a)\) by 5/6. At point B, the monopolist can charge up to \(2(1+\beta)=3\); hence, she can extract up to \(3-2=1\). Eventually, the monopolist will implement correlated equilibrium D with the following prices and probability.</p>
+<table class="data" aria-label="Actuarially fair and monopoly prices and revenue at D">
+<thead><tr><th>Prob.</th><th>AF Price for 1</th><th>AF Price for 2</th><th>Price for 1</th><th>Price for 2</th><th>Revenue</th></tr></thead>
+<tbody><tr><td>\(\begin{smallmatrix}1/3&1/3\\0&1/3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}3&-2\\2&-1\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-1&-2\\1&3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}4.5&-0.5\\3.5&0.5\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}0.5&-0.5\\3.5&4.5\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}5&-1\\7&5\end{smallmatrix}\)</td></tr></tbody>
+</table>
+<p>Hence, the profit is \(1/3\cdot5+1/3\cdot5+1/3\cdot(-1)=3\). The utility each player gets is \((1/3\cdot5+1/3\cdot1+1/3\cdot0)-(1/3\cdot4.5+1/3\cdot0.5+1/3\cdot(-0.5))=0.5\). Note that individual rationality condition is not binding in this example.</p>
+<p>For simplicity of exposition, we ignore individual rationality condition for the time being, and state the main theorem. In the Section 3.3, we illustrate how individual rationality interacts with Assumption 2.</p>
+<div class="theorem"><p><span class="label">Theorem 3</span> The monopolist chooses the worst correlated equilibrium.</p></div>
+<div class="proof"><strong>Proof.</strong> See Section 3.2.</div>
+
+<h3>3.2 Proof of Theorem 3</h3>
+<p>Player \(i\)’s optimization can be represented by the following.</p>
+<div class="eq">\[
+v_i(a)-p_i(a)-\rho_i\leq0,\quad\text{equality if }z_i(a)>0,
+\qquad\sum_a z_0(a)=1,
+\]</div>
+<p>where \(\rho_i\) is the multiplier of the probability constraint.</p>
+<p>It is without loss of generality to have</p>
+<div class="eq">\[v_i(a)-p_i(a)-\rho_i=0,\quad\forall a\]</div>
+<p>since the monopolist can set \(p_i(a)\) lower to make the equality hold even when \(a\) is not on the support of the correlated equilibrium that the monopolist wants to set. Because the utility function is linear, player \(i\) would choose the correlated equilibrium that the monopolist wants to implement.</p>
+<p>Adding the FOC with weight \(z_0(a)\) that the monopolist wants to implement, we get</p>
+<div class="eq">\[v_i\cdot z_0-p_i\cdot z_0-\rho_i=0.\]</div>
+<p>Therefore,</p>
+<div class="eq">\[\rho_i=v_i\cdot z_0-p_i\cdot z_0=v_i(a)-p_i(a),\quad\forall a\in A.\]</div>
+<p>Actuarially fair price is defined as the zero profit prices for the monopolist. Therefore, actuarially fair price \(\widetilde p_i(a)\) is defined by</p>
+<div class="eq">\[v_i(a)-\widetilde p_i(a)=\rho_i=v_i\cdot z_0-\widetilde p_i\cdot z_0=v_i\cdot z_0.\]</div>
+<p>For the regulation of Assumption 2, we derive</p>
+<div class="eq">\[
+\begin{aligned}
+p_i(a)&\leq(1+\beta)p_i(z)=(1+\beta)\max_a\widetilde p_i(a)\\
+&=(1+\beta)\max_a[v_i(a)-v_i\cdot z_0]\\
+&=(1+\beta)\left[\max_a v_i(a)-v_i\cdot z_0\right].\tag{***}
+\end{aligned}
+\]</div>
+<p>Therefore, the program is equivalent to</p>
+<div class="eq">\[
+\begin{aligned}
+\max_{p_i,z_0}\quad &\sum_i p_i\cdot z_0\\
+\text{s.t.}\quad &v_i\cdot z_0-p_i\cdot z_0=v_i(a)-p_i(a),\\
+&\sum_a z_0(a)=1,\\
+&p_i(a)\leq(1+\beta)\left[\max_a v_i(a)-v_i\cdot z_0\right],\\
+&\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\leq0,\quad\forall i,\forall a_i,\forall d_i.
+\end{aligned}
+\]</div>
+<p>By substituting \(I_i=p_i\cdot z_0\) into the objective function and the first constraint, we get</p>
+<div class="eq">\[
+\begin{aligned}
+\max_{p_i,z_0,I_i}\quad &\sum_i I_i\\
+\text{s.t.}\quad &v_i\cdot z_0-I_i=v_i(a)-p_i(a),\\
+&I_i=p_i\cdot z_0,\\
+&\sum_a z_0(a)=1,\\
+&p_i(a)\leq(1+\beta)\left[\max_a v_i(a)-v_i\cdot z_0\right],\\
+&\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\leq0,\quad\forall i,\forall a_i,\forall d_i.
+\end{aligned}
+\]</div>
+<p>However, the second constraint is redundant since it can be derived from the first and the third constraints by adding the first constraints with weight \(z_0(a)\). Therefore, we get a linear programming formulation.</p>
+<div class="eq">\[
+\begin{aligned}
+\max_{p_i,z_0,I_i}\quad &\sum_i I_i\\
+\text{s.t.}\quad &v_i\cdot z_0-I_i=v_i(a)-p_i(a),\\
+&\sum_a z_0(a)=1,\\
+&p_i(a)\leq(1+\beta)\left[\max_a v_i(a)-v_i\cdot z_0\right],\\
+&\sum_{a_{-i}}[v_i(a_{-i},d_i)-v_i(a_{-i},a_i)]z_0(a)\leq0,\quad\forall i,\forall a_i,\forall d_i.
+\end{aligned}
+\]</div>
+<ul>
+<li><strong>(Step 1)</strong> For given correlated equilibrium \(z_0\), \(I_i=\beta[\max_a[v_i(a)]-v_i\cdot z_0]\) and \(p_i(a):=v_i(a)-v_i\cdot z_0+I_i\) are optimal.</li>
+</ul>
+<p>The first constraint is satisfied by the choice of \(p_i(a)\). The second constraint is also satisfied since \(z_0\) is a probability. The fourth is also satisfied since \(z_0\) is a correlated equilibrium. The third constraint is also satisfied by the following.</p>
+<div class="eq">\[
+\begin{aligned}
+p_i(a)&=v_i(a)-v_i\cdot z_0+I_i\\
+&=v_i(a)-v_i\cdot z_0+\beta\left[\max_{\tilde a}v_i(\tilde a)-v_i\cdot z_0\right]\\
+&\leq(1+\beta)\left[\max_{\tilde a}v_i(\tilde a)-v_i\cdot z_0\right].
+\end{aligned}
+\]</div>
+<p>Also, the third constraint is binding for \(a\in\arg\max_{\tilde a}v_i(\tilde a)\). It is impossible to increase \(I_i\) more without breaking any constraints; hence, the optimum is achieved.</p>
+<ul><li><strong>(Step 2)</strong> The worst equilibrium \(z_0\) (in the sense that \(\sum_i v_i\cdot z_0\) is minimized with incentive compatibility constraint) is an optimal solution to the monopolist’s program with \(I_i=\beta[\max_a[v_i(a)]-v_i\cdot z_0]\) and \(p_i(a):=v_i(a)-v_i\cdot z_0+I_i\).</li></ul>
+<p>The objective function of the monopolist is</p>
+<div class="eq">\[
+\begin{aligned}
+\sum_i I_i
+&=\beta\sum_i\max_a[v_i(a)]-\sum_i v_i\cdot z_0\\
+&=\beta\sum_i\max_a[v_i(a)]-\beta\sum_i v_i\cdot z_0.
+\end{aligned}
+\]</div>
+<p>Therefore, the optimality is shown.</p>
+
+<h3>3.3 Individual Rationality Condition – Revisited</h3>
+<p>For the monopolist without constraint on price setting, individual rationality condition was introduced as a mean to deter the monopolist to extract infinite amount of welfare from the players. Under Assumption 2, infinite amount of welfare extraction is already impossible because of condition (***) , i.e. there is upper bound for price.</p>
+<p>For the game that payoff of each outcome is high enough as in Example 2, individual rationality is not binding. Individual rationality matters only when payoff for some outcome is close to zero or negative as in the following example.</p>
+<p><strong>Example 3</strong> <em>Let the game be the following.</em></p>
+<table class="game" aria-label="Example 3 game"><thead><tr><th></th><th>\(b_1\)</th><th>\(b_2\)</th></tr></thead><tbody><tr><th>\(a_1\)</th><td>3, −1</td><td>−2, −2</td></tr><tr><th>\(a_2\)</th><td>2, 2</td><td>−1, 3</td></tr></tbody></table>
+<p>Each player’s payoff shifted down by 2 from Example 2. Let \(\beta=0.5\).</p>
+<p>The following price is actuarially fair.</p>
+<table class="data" aria-label="Actuarially fair price table for Example 3"><thead><tr><th>Payoffs</th><th>Probability</th><th>Price for 1</th><th>Price for 2</th><th>Price for the monopolist</th></tr></thead><tbody><tr><th>\((1,1)\)</th><td>\(\begin{smallmatrix}1/2&0\\0&1/2\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}2&-3\\1&-2\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-2&-3\\1&2\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}0&-6\\2&0\end{smallmatrix}\)</td></tr></tbody></table>
+<p>We show that the following correlated equilibrium is a solution of the monopolist.</p>
+<table class="data" aria-label="Monopoly price table for Example 3"><thead><tr><th>Payoffs</th><th>Probability</th><th>Price for 1</th><th>Price for 2</th><th>Price for the monopolist</th></tr></thead><tbody><tr><th>\((0,0)\)</th><td>\(\begin{smallmatrix}1/2&0\\0&1/2\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}3&-2\\2&-1\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}-1&-2\\2&3\end{smallmatrix}\)</td><td>\(\begin{smallmatrix}2&-4\\4&2\end{smallmatrix}\)</td></tr></tbody></table>
+<p>Since payoff is 0, individual rationality constraints are binding. Also note that condition of the regulation is binding too, i.e.</p>
+<div class="eq">\[
+3=p_1(a_1,b_1)=(1+\beta)\max_{(\widetilde a,\widetilde b)}p_1(\widetilde a,\widetilde b)=(1+\beta)p_1(a_1,b_1)=3,
+\]</div>
+<div class="eq">\[
+3=p_2(a_2,b_2)=(1+\beta)\max_{(\widetilde a,\widetilde b)}p_2(\widetilde a,\widetilde b)=(1+\beta)p_2(a_2,b_2)=3.
+\]</div>
+<p>Therefore, if there is a way to increase profit more, it must be by increasing \(v_i\cdot z_i\). However, if it is done, \(p_i(a)\) has to decrease further because of</p>
+<div class="eq">\[p_i(a)\leq(1+\beta)\left[\max_a v_i(a)-v_i\cdot z_0\right].\]</div>
+<p>Considering condition</p>
+<div class="eq">\[v_i\cdot z_0-I_i=v_i(a)-p_i(a)\quad\Leftrightarrow\quad I_i=v_i\cdot z_0-v_i(a)+p_i(a),\]</div>
+<p>the profit cannot go up since increase in \(v_i\cdot z\) is dwarfed by decrease in \(p_i(a)\) that \(I_i\) decreases.</p>
+<p>When individual rationality is binding, worst correlated equilibrium is (typically) not implemented. Formally, let us add individual rationality condition back to the monopolist’s problem in Section 3.2. If individual rationality is not binding, we are done. If individual rationality does not hold, we have to decrease \(p_i(a)\) since</p>
+<div class="eq">\[v_i\cdot z_0-I_i=v_i(a)-p_i(a).\]</div>
+<p>Now condition \(p_i(a)\leq[\max_a v_i(a)-v_i\cdot z_0](1+\beta)\) is relaxed. By increasing \(v_i\cdot z_0\), we make it tighter again. This procedure of binding the constraint is beneficial to the monopolist since she can extract larger \(I_i\) considering \(v_i\cdot z_0-I_i=v_i(a)-p_i(a)\). Therefore, we have shown that a correlated equilibrium better than the worst one is (typically<sup>2</sup>) implemented when individual rationality is binding.</p>
+<div class="proposition"><p><span class="label">Proposition 1</span> When individual rationality condition is binding, correlated equilibrium (typically) better than the worst one is implemented by the monopolist.</p></div>
+<p>We also note a relationship between \(\beta\) and \(v_i\cdot z_0\).</p>
+<div class="proposition"><p><span class="label">Proposition 2</span> When individual rationality condition is binding,</p><div class="eq">\[\beta=\frac{\max_a[v_i(a)]}{\max_a[v_i(a)]-v_i\cdot z_0}-1.\]</div></div>
+<div class="proof"><strong>Proof.</strong> For at least one \(a\), \(p_i(a)=(1+\beta)[\max_{\widetilde a}v_i(\widetilde a)-v_i\cdot z_0]\). Because of \(v_i\cdot z_0-I_i=v_i(a)-p_i(a)\), we have</div>
+<div class="eq">\[
+\begin{aligned}
+v_i(a)-v_i\cdot z_0+I_i&=(1+\beta)[v_i(a)-v_i\cdot z_0]\\
+\Rightarrow\quad 1+\beta&=\frac{v_i(a)-v_i\cdot z_0+I_i}{v_i(a)-v_i\cdot z_0}=1+\frac{I_i}{v_i(a)-v_i\cdot z_0}\\
+\Rightarrow\quad \beta&=\frac{I_i}{v_i(a)-v_i\cdot z_0}=\frac{v_i(a)}{v_i(a)-v_i\cdot z_0}-1,
+\end{aligned}
+\]</div>
+<p>because of \(v_i\cdot z_0-p_i\cdot z_0=0\), for \(a\in\arg\max_{\widetilde a}v_i(\widetilde a)\).</p>
+<p>Therefore, stricter regulation (smaller \(\beta\)) means worse correlated equilibrium from Proposition 2. However, note that when \(\beta=0\), the monopolist is indifferent between any correlated equilibrium since she cannot extract any surplus because of the regulation.</p>
+<div class="footnotes"><p><sup>2</sup> There are rare cases that individual rationality is binding, and the worst correlated equilibrium is implemented.</p></div>
+</section>
+
+<section id="references">
+<h2>References</h2>
+<ol class="references">
+<li>Aumann, R. J., “Subjectivity and Correlation in Randomized Strategies,” <em>Journal of Mathematical Economics</em> 1: 67-96 (1974)</li>
+<li>Hart, S., and D. Schmeidler, “Existence of Correlated Equilibria,” <em>Mathematics of Operations Research</em> 14: 18-25 (1989)</li>
+<li>Myerson, R. B., “Game Theory: Analysis of Conflict,” Harvard University Press (1991)</li>
+<li>Nau, R. F., and K. F. McCardle, “Coherent Hehavior in Noncooperative Games,” <em>Journal of Economic Theory</em> 50: 424-444 (1990)</li>
+<li>Shapley, L. S., “Utility Comparison and the Theory of Games”, <em>La Decision</em>: 251-263, Paris: Editions du Centre National de la Recherche Scientifique. (1969) (Reprinted on pp.307-319 of <em>The Shapley Value</em> (Alvin E. Roth, ed.), Cambridge: Cambridge University Press, 1989)</li>
+<li>Shapley, L. S. and M. Shubik, “The assignment game I: the core,” <em>International Journal of Game Theory</em> 1: 111-130 (1971)</li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>
