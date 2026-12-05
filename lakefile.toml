@@ -30,7 +30,9 @@ roots = ["LeanPlaneconProject", "LeanPlaneconProject.Sqrt2",
          "LeanPlaneconProject.OstroySong",
          "LeanPlaneconProject.LeontiefModel",
          "LeanPlaneconProject.DirectPlanning",
-         "LeanPlaneconProject.DemandChain"]
+         "LeanPlaneconProject.DemandChain",
+         "LeanPlaneconProject.DynamicClosure",
+         "LeanPlaneconProject.DemandChainConvergence"]
 
 [[lean_exe]]
 name = "leanplaneconproject"
