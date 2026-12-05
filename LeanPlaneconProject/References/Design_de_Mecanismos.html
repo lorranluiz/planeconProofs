@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Máquina de Estados e o Desenho de Mecanismos: Verificação de Novidade</title>
+<style>
+  @page { size: A4; margin: 2cm 2.2cm; }
+  html { font-size: 11pt; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1a1a1a;
+    line-height: 1.55;
+    max-width: 19cm;
+    margin: 0 auto;
+    padding: 1.2cm;
+    background: #fff;
+  }
+  h1 {
+    font-size: 1.6em;
+    color: #1a3d6d;
+    margin: 0 0 0.3em;
+    line-height: 1.25;
+  }
+  .subtitle {
+    font-style: italic;
+    color: #555;
+    margin: 0 0 1.4em;
+    border-bottom: 2px solid #333;
+    padding-bottom: 0.8em;
+  }
+  h2 {
+    font-size: 1.2em;
+    color: #1a3d6d;
+    margin: 1.6em 0 0.5em;
+    padding-bottom: 0.2em;
+    border-bottom: 1px solid #c9ced6;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 1.2em 0 0.4em;
+    break-after: avoid;
+  }
+  p { margin: 0.55em 0; text-align: justify; }
+  ul, ol { margin: 0.5em 0 0.8em; padding-left: 1.4em; }
+  li { margin: 0.3em 0; text-align: justify; }
+  strong { color: #000; }
+  em { font-style: italic; }
+  code, .mono {
+    font-family: "Consolas", "Courier New", monospace;
+    background: #f3f3f3;
+    padding: 0 0.2em;
+    border-radius: 2px;
+    font-size: 0.95em;
+  }
+  .box {
+    border-left: 3px solid #1a3d6d;
+    background: #f7f9fc;
+    padding: 0.7em 1em;
+    margin: 1em 0;
+  }
+  .box-title { font-weight: bold; color: #1a3d6d; margin-bottom: 0.3em; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.8em 0;
+    font-size: 0.95em;
+  }
+  th, td { border: 1px solid #bbb; padding: 0.45em 0.6em; text-align: left; vertical-align: top; }
+  th { background: #eef1f6; }
+  .no-print {
+    border: 1px dashed #c9ced6;
+    background: #fffbea;
+    padding: 0.6em 0.9em;
+    font-size: 0.9em;
+    color: #554;
+    margin: 0 0 1.2em;
+  }
+  hr { border: none; border-top: 1px solid #c9ced6; margin: 1.5em 0; }
+  .note { font-size: 0.92em; color: #555; }
+  @media print {
+    body { padding: 0; max-width: none; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <strong>Para salvar como PDF:</strong> use <em>Ctrl+P</em> (Windows/Linux) ou <em>Cmd+P</em> (macOS) e escolha “Salvar como PDF”.
+</div>
+
+<h1>A Máquina de Estados e o Desenho de Mecanismos</h1>
+<div class="subtitle">Verificação de novidade: sua abordagem à luz da literatura de <em>mechanism design</em></div>
+
+<p>Sua intuição está correta: a lógica central da sua máquina de estados — condicionar a liberação do pagamento (ou da remuneração) à confirmação de que a entrega ocorreu — não é um mecanismo inédito na teoria de desenho de mecanismos. Ela corresponde a uma família de mecanismos já bem estabelecida na literatura. O que pode ser original é a <em>aplicação</em> desse mecanismo a um problema de planificação em horas de trabalho, mas o <em>mecanismo em si</em> já é conhecido.</p>
+
+<h2>1. O mecanismo central: Escrow (Caução) com Confirmação de Entrega</h2>
+
+<p>O nome mais direto para o que sua máquina de estados faz é <strong>mecanismo de escrow</strong> (<em>escrow mechanism</em>). A literatura define esse mecanismo exatamente como você o descreveu: um intermediário confiável (no seu caso, a máquina de estados) retém o pagamento e só o repassa ao fornecedor <strong>após o comprador confirmar que o bem foi recebido nas condições prometidas</strong>.</p>
+
+<p>O artigo de referência é <strong>“Incentive-Compatible Escrow Mechanisms”</strong> (Witkowski, Seuken e Parkes, 2011). Ele projeta um mecanismo de escrow que é:</p>
+
+<ul>
+  <li><strong>Compatível com incentivos</strong> (<em>incentive compatible</em>): os agentes são induzidos a revelar a verdade e a cumprir o combinado.</li>
+  <li><strong>Eficiente</strong>.</li>
+  <li><strong>Individualmente racional</strong> (participar é melhor que não participar).</li>
+  <li><strong>Equilibrado do ponto de vista orçamentário</strong> (<em>ex ante budget-balanced</em>).</li>
+</ul>
+
+<p>A sua transição <code>s3 → s4</code> (handshake de confirmação) seguida de <code>s4 → s5</code> (liberação das horas) é a implementação exata dessa lógica.</p>
+
+<h2>2. Mecanismos relacionados na literatura</h2>
+
+<p>Além do escrow, sua abordagem dialoga com outros dois conceitos conhecidos:</p>
+
+<ol>
+  <li><strong>Delivery versus Payment (DvP)</strong>: É um mecanismo de liquidação em que a entrega de um ativo e o pagamento ocorrem de forma <strong>simultânea e condicional</strong>. A literatura descreve o DvP como um sistema que “vincula sincronamente” as duas pernas da transação: “os fundos só chegam à entrega final quando ambos os lados confirmam”. Sua máquina de estados é uma forma sequencial (não atômica) de DvP, adaptada para um ambiente de planejamento.</li>
+  <li><strong>Contingent Payment (Pagamento Contingente)</strong>: É a classe geral de mecanismos em que o pagamento é <strong>contingente a um evento observável</strong> (como a confirmação de entrega). A literatura modela esses protocolos como <strong>sistemas de transição de estados</strong> (<em>state transition systems</em>), que é precisamente o seu formalismo. O seu handshake é a condição de contingenciamento.</li>
+</ol>
+
+<h2>3. Sua contribuição vs. a literatura existente</h2>
+
+<p>A literatura de desenho de mecanismos já conhece e formaliza a <em>estrutura</em> (escrow, DvP, pagamento contingente). O que parece ser <strong>original na sua abordagem</strong> é o <em>contexto de aplicação</em> e a <em>natureza da “moeda”</em>:</p>
+
+<div class="box">
+  <div class="box-title">Onde está a novidade</div>
+  <ul>
+    <li><strong>Contexto</strong>: A literatura de escrow foca em mercados online, leilões, blockchain e comércio geral. Sua aplicação é em um modelo de <strong>planificação econômica direta</strong>, onde o “preço” é o tempo de trabalho e o objetivo é o fechamento reprodutivo, não o lucro.</li>
+    <li><strong>Moeda</strong>: Em vez de dinheiro, o que está em escrow são <strong>horas de trabalho</strong> (certificados de trabalho), o que conecta o mecanismo à tradição de cálculo em tempo de trabalho (Cockshott, Kantorovich).</li>
+  </ul>
+</div>
+
+<p>Portanto, você pode dizer com segurança que <strong>sua abordagem se alinha à família de mecanismos de escrow/pagamento contingente</strong>, mas que a <strong>aplicação específica</strong> a um sistema de planificação em horas de trabalho, com o objetivo de resolver o problema de <em>enforcement</em> (mobilização efetiva do trabalho) apontado por Ferrer-Hernández, é uma contribuição sua. Você não está reinventando a roda do desenho de mecanismos, mas a está usando para resolver um problema específico de economia política.</p>
+
+<hr>
+<p class="note">Se quiser aprofundar, posso detalhar como a literatura de escrow lida com o problema de <em>colusão</em> entre as partes ou com a <em>disputa</em> sobre a qualidade da entrega, que são desafios que sua máquina de estados também pode enfrentar.</p>
+
+</body>
+</html>
