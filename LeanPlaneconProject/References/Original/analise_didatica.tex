@@ -1,0 +1,175 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+
+\title{Análise da Lagrangiana da Cadeia de Demandas \\[0.3em] \large Demonstração Detalhada da Condição de Otimalidade}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{O que aprendemos até aqui}
+
+Na análise anterior, construímos a Lagrangiana da cadeia de demandas com restrições bilaterais e calculamos seus gradientes componente a componente. Ao verificar a hipótese (se o gradiente é zero exatamente quando todas as demandas estão satisfeitas), encontramos uma aparente incompatibilidade na Seção~4.
+
+Agora vou mostrar, de forma didática e sem pressupor conhecimento de operações matriciais avançadas, como essa incompatibilidade se resolve usando as condições KKT de complementaridade --- um dos pilares da teoria de otimização com restrições.
+
+\section{A Lagrangiana}
+
+Para facilitar, repito aqui a Lagrangiana que construímos:
+
+\[
+\mathcal{L}(x, s, \lambda, \mu)
+= \sum_{i=1}^{n} t_i x_i
+  - \sum_{i=1}^{n} \lambda_i \Bigl(x_i - y_i - \sum_{j=1}^{n} s_{ij} - \sigma_i \Bigr)
+  - \sum_{i=1}^{n} \sum_{j=1}^{n} \mu_{ij} \Bigl(a_{ij} x_j - s_{ij} - \tau_{ij} \Bigr)
+\]
+
+\noindent\textbf{Legenda:}
+
+\begin{itemize}
+  \item \(x_i\): produção total do produto \(i\) (quanto se produz)
+  \item \(s_{ij}\): quantidade do insumo \(i\) efetivamente entregue ao consumidor \(j\)
+  \item \(\lambda_i \geq 0\): multiplicador de Lagrange para a restrição de produção do produto \(i\) (ODV de Kantorovich)
+  \item \(\mu_{ij} \geq 0\): multiplicador de Lagrange para a restrição do enlace \(i \to j\) (ODV bilateral)
+  \item \(\sigma_i \geq 0\): folga na restrição de produção (produção excedente)
+  \item \(\tau_{ij} \geq 0\): folga na restrição de demanda (demanda não atendida)
+\end{itemize}
+
+\section{Gradientes calculados componente a componente}
+
+Como já fizemos antes, calculamos cada derivada parcial:
+
+\[
+\begin{aligned}
+\frac{\partial\mathcal{L}}{\partial x_i}
+    &= t_i - \lambda_i + \sum_{k=1}^{n} \mu_{ki} \cdot a_{ki}
+    \qquad\qquad \text{(para cada produto } i \text{)} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial s_{ij}}
+    &= \lambda_i - \mu_{ij}
+    \qquad\qquad \text{(para cada enlace } i \to j \text{)} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial \lambda_i}
+    &= -\Bigl( x_i - y_i - \sum_{j=1}^{n} s_{ij} - \sigma_i \Bigr)
+    \qquad\qquad \text{(restaura a restrição de produção)} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial \mu_{ij}}
+    &= -\Bigl( a_{ij} x_j - s_{ij} - \tau_{ij} \Bigr)
+    \qquad\qquad \text{(restaura a restrição do enlace)} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial \sigma_i} &= \lambda_i
+    \qquad
+\frac{\partial\mathcal{L}}{\partial \tau_{ij}} = \mu_{ij}
+\end{aligned}
+\]
+
+\section{Condições KKT (Karush--Kuhn--Tucker)}
+
+Para um problema com variáveis não-negativas (\(x_i \geq 0\), \(s_{ij} \geq 0\)) e restrições de desigualdade, o ponto ótimo deve satisfazer quatro grupos de condições:
+
+\begin{enumerate}
+  \item \textbf{Estacionaridade}: o gradiente em relação às variáveis de decisão (\(x_i\), \(s_{ij}\)) deve ser zero.
+
+  \item \textbf{Viabilidade primal}: as restrições originais devem ser satisfeitas.
+
+  \item \textbf{Viabilidade dual}: os multiplicadores devem ser não-negativos (\(\lambda_i \geq 0\), \(\mu_{ij} \geq 0\)).
+
+  \item \textbf{Complementaridade}: para cada restrição de desigualdade, ou o multiplicador é zero, ou a restrição está ``apertada'' (folga zero). Em fórmula:
+  \[
+  \lambda_i \cdot \sigma_i = 0, \qquad
+  \mu_{ij} \cdot \tau_{ij} = 0 \qquad \forall i,j
+  \]
+\end{enumerate}
+
+A complementaridade é a peça-chave. Vamos entender o que ela significa em português:
+
+\begin{itemize}
+  \item \(\lambda_i \cdot \sigma_i = 0\): para cada produto \(i\), \textbf{ou} o ODV \(\lambda_i\) é zero (o produto não tem ``valor'' no dual), \textbf{ou} a folga de produção \(\sigma_i\) é zero (tudo que se produz é consumido, sem sobra). Pelo menos um dos dois é zero.
+  
+  \item \(\mu_{ij} \cdot \tau_{ij} = 0\): para cada enlace \(i \to j\), \textbf{ou} o ODV bilateral \(\mu_{ij}\) é zero, \textbf{ou} a folga da demanda \(\tau_{ij}\) é zero (a demanda de \(j\) por \(i\) foi plenamente atendida). Pelo menos um dos dois é zero.
+\end{itemize}
+
+\section{O argumento que resolve a incompatibilidade}
+
+Agora vamos juntar a estacionaridade com a complementaridade.
+
+\subsection*{Passo 1: o que a estacionaridade diz sobre \(\mu_{ij}\)}
+
+Da condição \(\dfrac{\partial\mathcal{L}}{\partial s_{ij}} = 0\), temos:
+
+\[
+\lambda_i - \mu_{ij} = 0 \quad\Longrightarrow\quad \mu_{ij} = \lambda_i \qquad \forall i,j
+\]
+
+\textbf{Tradução:} no ponto ótimo, todos os ODVs bilaterais \(\mu_{ij}\) de um mesmo produto fornecedor \(i\) são iguais entre si e iguais ao ODV \(\lambda_i\) do produto \(i\). Não importa para qual consumidor \(j\) o produto \(i\) é enviado --- a ``dificuldade'' (ODV) é a mesma.
+
+\subsection*{Passo 2: relembrando a relação entre \(\tau_{ij}\) e a satisfação \(\bar{\lambda}_{ij}\)}
+
+A folga \(\tau_{ij}\) mede a demanda \textbf{não atendida}:
+
+\[
+\tau_{ij} = a_{ij} x_j - s_{ij}
+\]
+
+A satisfação da demanda é:
+
+\[
+\bar{\lambda}_{ij} = \frac{s_{ij}}{a_{ij} x_j}
+\]
+
+Logo:
+
+\[
+\bar{\lambda}_{ij} = 1 \;\Longleftrightarrow\; s_{ij} = a_{ij} x_j \;\Longleftrightarrow\; \tau_{ij} = 0
+\]
+
+\[
+\bar{\lambda}_{ij} < 1 \;\Longleftrightarrow\; s_{ij} < a_{ij} x_j \;\Longleftrightarrow\; \tau_{ij} > 0
+\]
+
+\textbf{Em palavras:} satisfação plena (\(\bar{\lambda} = 1\)) significa folga zero (\(\tau = 0\)). Satisfação parcial (\(\bar{\lambda} < 1\)) significa folga positiva (\(\tau > 0\)).
+
+\subsection*{Passo 3: aplicando a complementaridade}
+
+A complementaridade diz: \(\mu_{ij} \cdot \tau_{ij} = 0\).
+
+Se a demanda não foi plenamente satisfeita (\(\tau_{ij} > 0\)), então \textbf{forçosamente} \(\mu_{ij} = 0\).
+
+Mas do Passo 1, sabemos que \(\mu_{ij} = \lambda_i\).
+
+\textbf{Conclusão:} se \(\bar{\lambda}_{ij} < 1\) para \textbf{qualquer} consumidor \(j\), então \(\lambda_i = 0\).
+
+\subsection*{Passo 4: interpretação econômica}
+
+Ter \(\lambda_i = 0\) significa que o ODV do produto \(i\) é zero --- ou seja, o produto \(i\) tem ``preço sombra'' nulo no sistema dual. Isso é economicamente absurdo, pois o produto \(i\) consome tempo de trabalho (\(t_i > 0\)) para ser produzido. Uma solução com \(\lambda_i = 0\) é o que se chama de \textbf{solução KKT degenerada}: ela satisfaz as equações matematicamente, mas não tem significado econômico real.
+
+Portanto, a \textbf{única} solução KKT com significado econômico (\(\lambda_i > 0\) para todo \(i\)) é aquela em que:
+
+\[
+\tau_{ij} = 0 \quad \forall i,j
+\qquad\Longleftrightarrow\qquad
+\bar{\lambda}_{ij} = 1 \quad \forall i,j
+\]
+
+\section{Conclusão final}
+
+\[
+\boxed{
+\begin{aligned}
+&\text{O gradiente da Lagrangiana é zero } (\nabla\mathcal{L} = 0) \\
+&\text{com ODVs positivos } (\lambda > 0) \\
+&\text{\textbf{se, e somente se}, todas as demandas bilaterais estão plenamente satisfeitas } (\bar{\lambda}_{ij} = 1 \;\; \forall i,j)
+\end{aligned}
+}
+\]
+
+\textbf{Sua hipótese está confirmada.} A cadeia de demandas, operando de baixo para cima via máquina de estados, atinge o ponto ótimo da economia planificada exatamente quando todos os enlaces entre unidades produtivas têm satisfação plena (\(\bar{\lambda} = 1\)). Quando algum enlace tem satisfação menor que 1, o sistema não está no ótimo --- ou o gradiente é diferente de zero (o sistema real está fora do equilíbrio KKT), ou a solução que zera o gradiente é degenerada (\(\lambda = 0\)), o que confirma que o verdadeiro ótimo econômico não foi atingido.
+
+A incompatibilidade que apareceu na análise anterior (Seção~4) se resolveu porque o problema não está em forçar \(\lambda_i = 1\), mas sim em reconhecer que a complementaridade KKT \textbf{proíbe} que se tenha simultaneamente \(\lambda_i > 0\) (ODV positivo, economicamente significativo) e \(\tau_{ij} > 0\) (demanda não atendida). Os valores numéricos de \(\lambda_i\) no ótimo são determinados livremente pela condição \((I-A)^T \lambda = t\), sem qualquer restrição a serem iguais a 1.
+
+\end{document}

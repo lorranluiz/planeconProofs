@@ -1,0 +1,157 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Análise Matricial da Lagrangiana para a Cadeia de Demandas}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Refazendo o gradiente em notação matricial}
+
+Definimos as matrizes e vetores:
+
+\[
+\begin{aligned}
+x &\in \mathbb{R}^n_{\geq 0}      && \text{vetor de produção total} \\
+S &\in \mathbb{R}^{n \times n}_{\geq 0} && \text{matriz de fornecimentos } s_{ij} \\
+\lambda &\in \mathbb{R}^n_{\geq 0}   && \text{vetor dos ODVs (multiplicadores de Lagrange)} \\
+M &\in \mathbb{R}^{n \times n}_{\geq 0} && \text{matriz dos ODVs bilaterais } \mu_{ij} \\
+\sigma &\in \mathbb{R}^n_{\geq 0}   && \text{vetor de folgas da produção} \\
+T &\in \mathbb{R}^{n \times n}_{\geq 0} && \text{matriz de folgas das demandas } \tau_{ij}
+\end{aligned}
+\]
+
+A Lagrangiana em notação compacta:
+
+\[
+\boxed{
+\begin{aligned}
+\mathcal{L}(x, S, \lambda, M)
+\;=\; t^T x
+\; &-\; \lambda^T \bigl( x - y - S\,\mathbf{1}_n - \sigma \bigr) \\
+\; &-\; \tr\!\bigl( M^T ( A \cdot \diag(x) - S - T ) \bigr)
+\end{aligned}
+}
+\]
+
+Onde \(\mathbf{1}_n = (1,1,\dots,1)^T \in \mathbb{R}^n\) e \(\tr(\cdot)\) é o traço. O termo \(- \tr(M^T(\cdots))\) é exatamente \(-\sum_i \sum_j \mu_{ij}(a_{ij} x_j - s_{ij} - \tau_{ij})\), mas escrito de forma que a derivação matricial fique explícita.
+
+\section{Gradientes em forma matricial}
+
+\[
+\begin{aligned}
+\nabla_x \mathcal{L} &= t - \lambda + (A^T \odot M^T)\,\mathbf{1}_n \\[0.5em]
+\nabla_S \mathcal{L} &= \lambda \otimes \mathbf{1}_n^T - M \\[0.5em]
+\nabla_\lambda \mathcal{L} &= -\bigl( x - y - S\,\mathbf{1}_n - \sigma \bigr) \\[0.5em]
+\nabla_M \mathcal{L} &= -\bigl( A \cdot \diag(x) - S - T \bigr) \\[0.5em]
+\nabla_\sigma \mathcal{L} &= \lambda, \qquad
+\nabla_T \mathcal{L} = M
+\end{aligned}
+\]
+
+Onde \(\otimes\) denota o produto externo (outer product): \((\lambda \otimes \mathbf{1}_n^T)_{ij} = \lambda_i \cdot 1 = \lambda_i\).
+
+\subsection*{Verificação do gradiente em relação a \(S\)}
+
+O termo na Lagrangiana é \(-\lambda^T(-S\mathbf{1}_n) = \lambda^T S \mathbf{1}_n = \tr(S^T \lambda \mathbf{1}_n^T)\).
+
+A derivada \(\frac{\partial}{\partial S} \tr(S^T \lambda \mathbf{1}_n^T) = \lambda \otimes \mathbf{1}_n^T\).
+
+O termo em \(M\) é \(-\tr(M^T(-S)) = +\tr(M^T S)\). A derivada \(\frac{\partial}{\partial S} \tr(M^T S) = M\).
+
+Logo: \(\nabla_S \mathcal{L} = \lambda \otimes \mathbf{1}_n^T - M\). \(\checkmark\)
+
+\subsection*{Componente a componente (equivalência)}
+
+\[
+\begin{aligned}
+\frac{\partial\mathcal{L}}{\partial x_i} &= t_i - \lambda_i + \sum_{k=1}^{n} \mu_{ki}\, a_{ki} \\[0.4em]
+\frac{\partial\mathcal{L}}{\partial s_{ij}} &= \lambda_i - \mu_{ij} \\[0.4em]
+\frac{\partial\mathcal{L}}{\partial \lambda_i} &= -\bigl(x_i - y_i - \sum_{j} s_{ij} - \sigma_i\bigr) \\[0.4em]
+\frac{\partial\mathcal{L}}{\partial \mu_{ij}} &= -\bigl(a_{ij} x_j - s_{ij} - \tau_{ij}\bigr)
+\end{aligned}
+\]
+
+\section{Condições KKT e a resolução da incompatibilidade}
+
+As condições de otimalidade de primeira ordem (estacionaridade + complementaridade) são:
+
+\subsection*{Estacionaridade}
+
+\[
+\begin{aligned}
+\nabla_x \mathcal{L} = 0 \;&\Longrightarrow\; t - \lambda + (A^T \odot M^T)\,\mathbf{1}_n = 0 \\[0.4em]
+\nabla_S \mathcal{L} = 0 \;&\Longrightarrow\; M = \lambda \otimes \mathbf{1}_n^T \quad \text{ou seja, } \mu_{ij} = \lambda_i \;\; \forall i,j \\[0.4em]
+\nabla_\lambda \mathcal{L} = 0 \;&\Longrightarrow\; x = y + S\,\mathbf{1}_n + \sigma \\[0.4em]
+\nabla_M \mathcal{L} = 0 \;&\Longrightarrow\; S = A \cdot \diag(x) - T
+\end{aligned}
+\]
+
+\subsection*{Complementaridade}
+
+\[
+M \odot T = 0 \quad\text{(elemento a elemento)}, \qquad
+\lambda \odot \sigma = 0
+\]
+
+Ou seja: \(\mu_{ij} \cdot \tau_{ij} = 0\) para todo \((i,j)\) e \(\lambda_i \cdot \sigma_i = 0\) para todo \(i\).
+
+\section{O argumento central}
+
+Juntando \(\nabla_S \mathcal{L} = 0\) com a complementaridade \(M \odot T = 0\):
+
+\[
+\mu_{ij} = \lambda_i \quad \text{(da estacionaridade)}
+\]
+\[
+\mu_{ij} \cdot \tau_{ij} = 0 \quad \text{(da complementaridade)}
+\]
+
+Se para algum enlace \((i,j)\) a demanda não for plenamente satisfeita, temos:
+
+\[
+\bar{\lambda}_{ij} < 1 \;\Longrightarrow\; s_{ij} < a_{ij} x_j \;\Longrightarrow\; \tau_{ij} > 0
+\]
+
+Da complementaridade: \(\tau_{ij} > 0 \;\Longrightarrow\; \mu_{ij} = 0\).
+
+Da estacionaridade: \(\mu_{ij} = \lambda_i\).
+
+Logo: \(\lambda_i = 0\).
+
+Isto é, se \textbf{qualquer} demanda sobre o produto \(i\) tem satisfação menor que 1, então o ODV \(\lambda_i\) do produto \(i\) é forçado a zero --- uma solução KKT degenerada, pois \(\lambda_i = 0\) significa que o produto \(i\) tem ``preço sombra'' nulo, o que é economicamente absurdo (seria gratuito no dual, apesar de consumir tempo de trabalho).
+
+\section{Conclusão}
+
+A única solução KKT \textbf{não-degenerada} (\(\lambda > 0\), ODVs positivos) ocorre quando:
+
+\[
+T = 0 \quad\Longleftrightarrow\quad \bar{\lambda}_{ij} = 1 \;\; \forall i,j
+\]
+
+Ou seja: \textbf{todas} as demandas bilaterais estão plenamente satisfeitas.
+
+Portanto:
+
+\[
+\boxed{\;\nabla\mathcal{L} = 0 \;\text{ com }\; \lambda > 0 \;\Longleftrightarrow\; \bar{\lambda}_{ij} = 1 \;\; \forall i,j\;}
+\]
+
+\textbf{A hipótese está confirmada.} Quando a cadeia de demandas atinge satisfação plena em todos os enlaces (\(\bar{\lambda} = 1\)), o sistema está no ponto ótimo (\(\nabla\mathcal{L} = 0\) com ODVs positivos). Quando qualquer enlace tem satisfação menor que 1, ou o gradiente é não-nulo (sistema real fora do ótimo), ou a solução KKT que zera o gradiente é degenerada (\(\lambda = 0\)), sem significado econômico --- confirmando que o sistema \textbf{não} atingiu o verdadeiro ótimo.
+
+A forma matricial do gradiente, ao explicitar a relação \(M = \lambda \otimes \mathbf{1}_n^T\) e combiná-la com a complementaridade \(M \odot T = 0\), resolve a aparente incompatibilidade que surgia na análise anterior: não há exigência de que \(\lambda_i = 1\) quando \(\bar{\lambda}_i = 1\); os valores de \(\lambda_i\) no ótimo são determinados livremente pelas condições KKT como \((I - A)^T \lambda = t\), e a satisfação \(\bar{\lambda} = 1\) é a \textbf{condição} para que esses \(\lambda_i\) sejam positivos e economicamente significativos.
+
+\end{document}

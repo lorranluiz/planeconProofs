@@ -1,0 +1,54 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian,english]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+\usepackage{booktabs,multirow,array}
+\usepackage{algorithm2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes,fit,calc,automata,chains}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\addbibresource{references.bib}
+
+\title{Planificação Econômica por Cadeia de Demandas \\
+       {\large Com Suporte à Consultas com LP-IO Acoplado e AI}}
+
+\author{\IEEEauthorblockN{Lorran Luiz de Oliveira Neves}\\
+        \IEEEauthorblockA{Universidade Federal Fluminense (UFF)\\
+        \texttt{lorranluiz@id.uff.br}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+
+\newtheorem{corollary}{Corolário}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/definitions}
+\input{sections/demand_chain}
+\input{sections/consumption}
+\input{sections/auction}
+\input{sections/feedback}
+\input{sections/auxiliary_models}
+\input{sections/lagrangian}
+\input{sections/relations}
+\input{sections/ai}
+\input{sections/conclusion}
+
+\printbibliography
+\end{document}

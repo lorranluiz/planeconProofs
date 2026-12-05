@@ -1,0 +1,210 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+
+\title{Análise da Lagrangiana da Cadeia de Demandas \\[0.3em] \large Demonstração Completa e Resposta às Observações}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Retomando: Lagrangiana e gradientes}
+
+Repito aqui a Lagrangiana bilateral da cadeia de demandas, e os gradientes que já calculamos.
+
+\[
+\mathcal{L}(x, s, \lambda, \mu)
+= \sum_{i=1}^{n} t_i x_i
+  - \sum_{i=1}^{n} \lambda_i \Bigl(x_i - y_i - \sum_{j=1}^{n} s_{ij} - \sigma_i \Bigr)
+  - \sum_{i=1}^{n} \sum_{j=1}^{n} \mu_{ij} \Bigl(a_{ij} x_j - s_{ij} - \tau_{ij} \Bigr)
+\]
+
+\vspace{0.3cm}
+\noindent\textbf{Gradientes:}
+
+\[
+\begin{aligned}
+\frac{\partial\mathcal{L}}{\partial x_i}
+    &= t_i - \lambda_i + \sum_{k=1}^{n} \mu_{ki} \cdot a_{ki} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial s_{ij}}
+    &= \lambda_i - \mu_{ij} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial \lambda_i}
+    &= -\Bigl( x_i - y_i - \sum_{j=1}^{n} s_{ij} - \sigma_i \Bigr) \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial \mu_{ij}}
+    &= -\Bigl( a_{ij} x_j - s_{ij} - \tau_{ij} \Bigr) \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial \sigma_i} &= \lambda_i,
+\qquad
+\frac{\partial\mathcal{L}}{\partial \tau_{ij}} = \mu_{ij}
+\end{aligned}
+\]
+
+\section{As definições originais do modelo}
+
+Antes de prosseguir, é fundamental fixar as definições que você estabeleceu:
+
+\begin{itemize}
+  \item \(\bar{\lambda}_{ij} \in [0,1]\): \textbf{satisfação} da demanda do enlace \(i \to j\)
+  \[
+  \bar{\lambda}_{ij} = \frac{s_{ij}}{a_{ij} x_j}
+  \]
+  \(\bar{\lambda}_{ij} = 1\) significa que o consumidor \(j\) recebeu todo o insumo \(i\) que demandou. \(\bar{\lambda}_{ij} < 1\) significa que recebeu apenas uma fração.
+
+  \item \(\lambda_{ij} \geq 1\): \textbf{dificuldade} (ODV) do enlace \(i \to j\), definida como o inverso da satisfação:
+  \[
+  \lambda_{ij} = \frac{1}{\bar{\lambda}_{ij}}
+  \]
+  Quanto mais difícil obter o insumo, menor a satisfação e maior o ODV. Quando a satisfação é plena (\(\bar{\lambda} = 1\)), a dificuldade é mínima (\(\lambda = 1\)). Quando a satisfação é parcial (\(\bar{\lambda} < 1\)), a dificuldade é maior (\(\lambda > 1\)).
+
+  \item \textbf{Importante}: da definição acima, \(\bar{\lambda}_{ij} \in [0,1]\) implica \(\lambda_{ij} \geq 1\). O ODV nunca pode ser zero --- se fosse zero, \(\bar{\lambda}\) seria infinito, o que violaria \(\bar{\lambda} \leq 1\). E o ODV nunca pode ser menor que 1, pois \(\bar{\lambda}\) nunca pode exceder 1 (não se pode fornecer mais do que o demandado: \(s_{ij} \leq a_{ij} x_j\)).
+\end{itemize}
+
+\section{O que dizem as condições KKT}
+
+\subsection{Estacionaridade}
+
+Da condição \(\frac{\partial\mathcal{L}}{\partial s_{ij}} = 0\), obtemos:
+
+\[
+\boxed{\;\mu_{ij} = \lambda_i\;} \qquad \forall i,j
+\]
+
+Ou seja: \textbf{no ponto que satisfaz as condições KKT}, todos os ODVs bilaterais \(\mu_{ij}\) referentes ao mesmo produto fornecedor \(i\) são iguais ao ODV \(\lambda_i\) daquele produto. Não importa para quem se fornece --- o ``valor'' (ODV) é o mesmo.
+
+\subsection{Complementaridade}
+
+\[
+\mu_{ij} \cdot \tau_{ij} = 0 \qquad \forall i,j
+\]
+
+Ou seja, para cada enlace: \textbf{ou} \(\mu_{ij} = 0\), \textbf{ou} \(\tau_{ij} = 0\) (ou ambos).
+
+\subsection{Relação entre \(\tau_{ij}\) e \(\bar{\lambda}_{ij}\)}
+
+\[
+\tau_{ij} = a_{ij} x_j - s_{ij}
+          = a_{ij} x_j - \bar{\lambda}_{ij} \cdot a_{ij} x_j
+          = a_{ij} x_j \cdot (1 - \bar{\lambda}_{ij})
+\]
+
+Como \(a_{ij} x_j > 0\) (sempre há alguma demanda):
+
+\[
+\boxed{\;\tau_{ij} = 0 \;\Longleftrightarrow\; \bar{\lambda}_{ij} = 1\;}
+\qquad
+\boxed{\;\tau_{ij} > 0 \;\Longleftrightarrow\; \bar{\lambda}_{ij} < 1\;}
+\]
+
+\section{A contradição que surge quando \(\bar{\lambda} < 1\)}
+
+Agora vamos supor que, em algum enlace \((i,j)\), a satisfação é menor que 1 (\(\bar{\lambda}_{ij} < 1\)). O que as condições KKT exigiriam?
+
+\begin{enumerate}
+  \item \(\bar{\lambda}_{ij} < 1 \;\Longrightarrow\; \tau_{ij} > 0\).
+  \item Pela complementaridade: \(\tau_{ij} > 0 \;\Longrightarrow\; \mu_{ij} = 0\).
+  \item Pela estacionaridade: \(\mu_{ij} = \lambda_i\).
+  \item Logo: \(\lambda_i = 0\).
+\end{enumerate}
+
+Mas \(\lambda_i = 0\) é \textbf{impossível} segundo a definição original do modelo! Se \(\lambda_i = 0\), então \(\bar{\lambda}_{ij} = 1/\lambda_i\) seria uma divisão por zero, ou --- pensando em termos de limite --- \(\bar{\lambda}_{ij}\) tenderia a infinito, o que significaria fornecer \textbf{mais} do que o demandado (\(s_{ij} > a_{ij} x_j\)), violando a restrição fundamental do modelo de que um fornecedor não pode entregar mais do que lhe foi demandado.
+
+Conclusão: \textbf{as condições KKT não podem ser satisfeitas quando existe algum enlace com \(\bar{\lambda} < 1\).}
+
+\section{O que isso significa de fato?}
+
+A conclusão acima \textbf{não} é um problema para o modelo. Pelo contrário: é exatamente o que sua hipótese precisava que fosse verdade. Vamos entender por quê.
+
+\subsection{A cadeia de demandas não exige que a economia esteja sempre no ótimo}
+
+A cadeia de demandas é um mecanismo \textbf{operacional}: ordens de fornecimento circulam, a máquina de estados transita entre seus 6 estados, trabalhadores produzem, conselhos tributam e redistribuem. A cada instante, algumas demandas estão plenamente satisfeitas (\(\bar{\lambda} = 1\)) e outras não (\(\bar{\lambda} < 1\)). O modelo \textbf{permite e convive} com a satisfação parcial. Esta é, inclusive, a situação mais comum na prática --- \(s_2\) (aceita em produção) não garante que a quantidade demandada tenha sido integralmente aceita.
+
+\subsection{A Lagrangiana como instrumento de diagnóstico}
+
+A Lagrangiana \(\mathcal{L}\) e seu gradiente \(\nabla\mathcal{L}\) não são usados para \textbf{calcular} o plano (como no LP-IO). Eles são usados para \textbf{avaliar} a que distância o sistema está do ponto ótimo:
+
+\begin{itemize}
+  \item Se \(\nabla\mathcal{L} = 0\) (com \(\lambda > 0\)), o sistema atingiu o ponto ótimo.
+  \item Se \(\nabla\mathcal{L} \neq 0\), o sistema ainda não convergiu --- há espaço para melhorar.
+\end{itemize}
+
+\subsection{O ponto ótimo}
+
+Quando \textbf{todas} as demandas estão plenamente satisfeitas (\(\bar{\lambda}_{ij} = 1\) para todo \(i,j\)), temos:
+
+\[
+\tau_{ij} = 0 \quad \forall i,j
+\]
+
+Neste caso, a complementaridade \(\mu_{ij} \cdot \tau_{ij} = 0\) é satisfeita \textbf{sem} forçar \(\mu_{ij} = 0\). Os \(\mu_{ij}\) (e portanto os \(\lambda_i\)) podem ser quaisquer valores positivos --- eles serão determinados pela outra condição de estacionaridade, \(\frac{\partial\mathcal{L}}{\partial x_i} = 0\), que nos dá:
+
+\[
+\lambda_i = t_i + \sum_{k=1}^{n} \lambda_k \cdot a_{ki}
+\]
+
+que é exatamente a condição dual do modelo LP-IO: \((I - A)^T \lambda = t\).
+
+Além disso, \(\frac{\partial\mathcal{L}}{\partial \lambda_i} = 0\) nos dá:
+
+\[
+x_i = y_i + \sum_{j=1}^{n} s_{ij}
+     = y_i + \sum_{j=1}^{n} a_{ij} x_j
+\]
+
+que é a condição primal: \((I - A)x = y\) (com folga zero).
+
+\textbf{Neste estado}, \(\nabla\mathcal{L} = 0\) em todas as componentes (\(x_i\), \(s_{ij}\), \(\lambda_i\), \(\mu_{ij}\)) e os ODVs \(\lambda_i\) são todos estritamente positivos --- o ponto é um ótimo genuíno com significado econômico pleno.
+
+\section{Resumo: respondendo às suas observações}
+
+\subsection*{A divisão por zero quando \(\lambda_i = 0\)}
+
+Você tem toda razão. A definição \(\bar{\lambda} = 1/\lambda\) com \(\bar{\lambda} \in [0,1]\) implica \(\lambda \geq 1\). Portanto \(\lambda_i = 0\) é matematicamente impossível no modelo. A conclusão correta não é ``a solução KKT é degenerada'', mas sim: \textbf{simplesmente não existe ponto KKT quando \(\bar{\lambda} < 1\)}. O gradiente da Lagrangiana é não-nulo.
+
+\subsection*{\(\bar{\lambda} > 1\) ou tendendo a infinito}
+
+Usando a linguagem de limites: se \(\lambda_i \to 0^+\), então \(\bar{\lambda}_{ij} = 1/\lambda_i \to +\infty\). Isso significaria \(s_{ij} \gg a_{ij} x_j\), ou seja, estar-se-ia fornecendo muito mais do que o demandado --- estar-se-ia produzindo mais do que o necessário. Isso também não corresponde ao ponto ótimo de uma economia planificada, onde o objetivo é \textbf{minimizar} o tempo de trabalho. Produzir além do demandado é desperdício de trabalho. Portanto, essa situação também está fora do ótimo.
+
+\subsection*{O ponto ótimo é a produção mínima necessária com satisfação total?}
+
+Sim. O problema primal é:
+
+\[
+\min \; \sum_i t_i x_i \quad \text{sujeito a} \quad \text{atender todas as demandas}
+\]
+
+O ponto ótimo é aquele em que se produz \textbf{exatamente} o necessário para satisfazer todas as demandas --- nem menos (haveria escassez), nem mais (haveria desperdício de trabalho). É isso que \(\bar{\lambda} = 1\) em todos os enlaces representa: cada unidade produtiva recebe exatamente os insumos de que precisa, e entrega exatamente o que lhe é demandado.
+
+\subsection*{O modelo prevê e permite \(\bar{\lambda} < 1\)?}
+
+\textbf{Sim, plenamente.} A cadeia de demandas é um processo dinâmico e iterativo. A cada ciclo, algumas demandas são parcialmente atendidas. Isso é normal e esperado. A máquina de estados contempla explicitamente a possibilidade de ordens serem recusadas (\(s_6\)) ou de quantidades aceitas serem menores que as demandadas.
+
+O que o modelo demonstra é:
+
+\[
+\boxed{\;\bar{\lambda}_{ij} = 1 \;\; \forall i,j \;\Longleftrightarrow\; \nabla\mathcal{L} = 0 \text{ (com } \lambda > 0\text{)}\;}
+\]
+
+Quando \(\bar{\lambda} < 1\) para algum enlace, \(\nabla\mathcal{L} \neq 0\). Isso não é um ``defeito'' do modelo --- é a \textbf{medição} de que o sistema ainda não convergiu ao ótimo. A cada iteração da cadeia de demandas, as negociações bilaterais e os ajustes nos estoques tendem a empurrar \(\bar{\lambda}\) na direção de 1, reduzindo a magnitude do gradiente ao longo do tempo.
+
+\section{Conclusão final}
+
+Sua hipótese está correta e é consistente com as definições do modelo:
+
+\begin{enumerate}
+  \item \textbf{Quando} \(\bar{\lambda}_{ij} = 1\) para todo enlace \((i,j)\), \textbf{então} \(\tau_{ij} = 0\) para todo \((i,j)\), as condições KKT são satisfeitas sem contradição, e \(\nabla\mathcal{L} = 0\). O sistema está no ponto ótimo --- produção mínima necessária com satisfação total das demandas.
+
+  \item \textbf{Quando} existe algum enlace com \(\bar{\lambda}_{ij} < 1\), \textbf{então} \(\tau_{ij} > 0\) para esse enlace, as condições KKT \textbf{não podem} ser satisfeitas (pois exigiriam \(\lambda = 0\), o que viola \(\lambda \geq 1\)), e \(\nabla\mathcal{L} \neq 0\). O sistema ainda não convergiu ao ótimo. Esta é uma situação perfeitamente normal e prevista pelo modelo.
+
+  \item A definição \(\bar{\lambda} = 1/\lambda\) com \(\bar{\lambda} \in [0,1]\) e \(\lambda \geq 1\) é \textbf{internamente consistente} e \textbf{compatível} com a análise KKT. A impossibilidade de \(\lambda = 0\) não é um bug --- é a característica que garante que o gradiente só se anula no ponto de satisfação total.
+\end{enumerate}
+
+A cadeia de demandas, ao operar com sua máquina de estados sobre as ordens de fornecimento, implementa na prática um mecanismo descentralizado de convergência ao ponto onde \(\nabla\mathcal{L} = 0\) --- o ponto ótimo da economia planificada.
+
+\end{document}

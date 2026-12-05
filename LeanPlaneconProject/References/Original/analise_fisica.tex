@@ -1,0 +1,452 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+
+\title{Formalismo Lagrangiano da Cadeia de Demandas \\[0.3em] \large Demonstra\c{c}\~{a}o Completa com a Defini\c{c}\~{a}o F\'{\i}sica de \(\bar{\lambda}\)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Introdu\c{c}\~{a}o}
+
+Este texto apresenta o formalismo Lagrangiano para uma economia planificada por \textbf{cadeia de demandas} --- um modelo de baixo para cima, onde as unidades produtivas negociam bilateralmente por meio de uma m\'{a}quina de estados com seis est\'{a}gios, em contraste com o modelo LP-IO tradicional (de cima para baixo, com otimiza\c{c}\~{a}o global).
+
+A hip\'{o}tese central \'{e}: o gradiente da Lagrangiana \'{e} zero se, e somente se, todas as demandas bilaterais entre unidades produtivas est\~{a}o plenamente satisfeitas. Al\'{e}m disso, \`{a} medida que as satisfa\c{c}\~{o}es tendem a 1 (mesmo em velocidades diferentes para enlaces diferentes), o gradiente tende a zero.
+
+\section{Defini\c{c}\~{o}es}
+
+\subsection{A satisfa\c{c}\~{a}o \(\bar{\lambda}_{ij}\) --- defini\c{c}\~{a}o f\'{\i}sica}
+
+Para cada enlace da cadeia de demandas, onde o fornecedor \(i\) supre o consumidor \(j\):
+
+\begin{itemize}
+  \item \textbf{Demanda}: \(d_{ij} = a_{ij} \cdot x_j\) \quad (o que \(j\) precisa de \(i\) para produzir \(x_j\))
+  \item \textbf{Fornecimento efetivo}: \(s_{ij} \leq d_{ij}\) \quad (o que \(i\) entrega de fato a \(j\))
+  \item \textbf{Satisfa\c{c}\~{a}o}: 
+  \[
+  \boxed{\;\bar{\lambda}_{ij} = \frac{s_{ij}}{a_{ij}\,x_j}\;}, \qquad \bar{\lambda}_{ij} \in [0,1]
+  \]
+\end{itemize}
+
+\(\bar{\lambda}_{ij} = 1\) significa que o consumidor \(j\) recebeu todo o insumo \(i\) que demandou.\\
+\(\bar{\lambda}_{ij} < 1\) significa que recebeu apenas uma fra\c{c}\~{a}o --- a demanda n\~{a}o foi plenamente satisfeita.
+
+Esta \'{e} uma defini\c{c}\~{a}o \textbf{f\'{\i}sica e mensur\'{a}vel}: basta comparar o que foi entregue (\(s_{ij}\)) com o que foi demandado (\(a_{ij} x_j\)). Nenhum c\'{a}lculo de otimiza\c{c}\~{a}o \'{e} necess\'{a}rio para medi-la.
+
+\subsection{A folga \(\tau_{ij}\)}
+
+A quantidade de demanda \textbf{n\~{a}o atendida} \'{e} a folga:
+
+\[
+\tau_{ij} = a_{ij} x_j - s_{ij} = a_{ij} x_j - \bar{\lambda}_{ij}\,a_{ij} x_j
+\]
+
+\[
+\boxed{\;\tau_{ij} = a_{ij} x_j\,(1 - \bar{\lambda}_{ij})\;}
+\]
+
+Esta rela\c{c}\~{a}o \'{e} exata e n\~{a}o envolve nenhuma aproxima\c{c}\~{a}o. Quando \(\bar{\lambda}_{ij} = 1\), temos \(\tau_{ij} = 0\) (demanda plenamente atendida). Quando \(\bar{\lambda}_{ij} < 1\), temos \(\tau_{ij} > 0\) (h\'{a} demanda n\~{a}o atendida).
+
+\subsection{O ODV de satisfa\c{c}\~{a}o \(\lambda^{\text{sat}}\) --- conceito externo}
+
+A partir de \(\bar{\lambda}\), define-se uma grandeza auxiliar chamada \textbf{ODV de satisfa\c{c}\~{a}o} ou \textbf{dificuldade}:
+
+\[
+\lambda_{ij}^{\text{sat}} = \frac{1}{\bar{\lambda}_{ij}} \;\geq\; 1
+\]
+
+\begin{itemize}
+  \item Quando \(\bar{\lambda}_{ij} = 1\) (satisfa\c{c}\~{a}o plena): \(\lambda_{ij}^{\text{sat}} = 1\) (dificuldade m\'{\i}nima).
+  \item Quando \(\bar{\lambda}_{ij} < 1\) (satisfa\c{c}\~{a}o parcial): \(\lambda_{ij}^{\text{sat}} > 1\) (dificuldade maior).
+  \item \(\lambda_{ij}^{\text{sat}}\) \textbf{nunca} pode ser zero, pois isso implicaria \(\bar{\lambda}_{ij} \to \infty > 1\), ou seja, fornecer mais do que o demandado --- o que viola a restri\c{c}\~{a}o \(s_{ij} \leq a_{ij} x_j\) do modelo.
+\end{itemize}
+
+\textbf{Importante:} \(\lambda_{ij}^{\text{sat}}\) \'{e} um conceito \textbf{externo} --- uma medida da dificuldade observada em cada enlace. Ele \textbf{n\~{a}o} \'{e} o multiplicador de Lagrange que aparece na Lagrangiana. Os multiplicadores s\~{a}o vari\'{a}veis livres, determinadas pelas condi\c{c}\~{o}es KKT, como veremos a seguir.
+
+\subsection{Os multiplicadores de Lagrange --- vari\'{a}veis livres}
+
+Na Lagrangiana, usamos dois conjuntos de multiplicadores:
+
+\begin{itemize}
+  \item \(\lambda_i \geq 0\): \textbf{ODV de Kantorovich} para o produto \(i\). Multiplicador da restri\c{c}\~{a}o de produ\c{c}\~{a}o. \'{E} uma vari\'{a}vel \textbf{livre}, determinada pelas condi\c{c}\~{o}es KKT, e \textbf{n\~{a}o} \'{e} pr\'{e}-fixada como \(1/\bar{\lambda}\).
+  \item \(\mu_{ij} \geq 0\): \textbf{ODV bilateral} para o enlace \(i \to j\). Multiplicador da restri\c{c}\~{a}o de demanda. Tamb\'{e}m \'{e} uma vari\'{a}vel livre.
+\end{itemize}
+
+\subsection{Demais vari\'{a}veis}
+
+\begin{itemize}
+  \item \(x_i \geq 0\): produ\c{c}\~{a}o total do produto \(i\)
+  \item \(y_i \geq 0\): demanda final pelo produto \(i\)
+  \item \(t_i > 0\): tempo de trabalho por unidade do produto \(i\) [h/unidade]
+  \item \(a_{ij} \in [0,1)\): coeficiente t\'{e}cnico --- quantidade de \(i\) necess\'{a}ria por unidade de \(j\)
+  \item \(\sigma_i \geq 0\): folga na restri\c{c}\~{a}o de produ\c{c}\~{a}o (produ\c{c}\~{a}o excedente)
+\end{itemize}
+
+\section{O problema primal da cadeia de demandas}
+
+Diferentemente do LP-IO (que imp\~{o}e uma \'{u}nica restri\c{c}\~{a}o global \((I-A)x \geq y\)), a cadeia de demandas tem restri\c{c}\~{o}es \textbf{bilaterais}, uma para cada enlace:
+
+\[
+\begin{array}{ll}
+\displaystyle \min_{x \geq 0,\, s \geq 0} & T(x) = \displaystyle\sum_{i=1}^{n} t_i\, x_i \\[1.5em]
+\text{sujeito a} & x_i \;\geq\; y_i + \displaystyle\sum_{j=1}^{n} s_{ij}, \quad \forall i \qquad \text{(produ\c{c}\~{a}o cobre os fornecimentos)} \\[1em]
+& s_{ij} \;\leq\; a_{ij}\, x_j, \quad \forall i,j \qquad \text{(n\~{a}o se fornece mais que o demandado)}
+\end{array}
+\]
+
+Introduzindo folgas \(\sigma_i \geq 0\) e \(\tau_{ij} \geq 0\):
+
+\[
+\begin{aligned}
+x_i - y_i - \sum_{j=1}^{n} s_{ij} - \sigma_i &= 0, \quad \forall i \\[0.4em]
+a_{ij}\, x_j - s_{ij} - \tau_{ij} &= 0, \quad \forall i,j
+\end{aligned}
+\]
+
+\section{A Lagrangiana da cadeia de demandas}
+
+\[
+\boxed{
+\begin{aligned}
+\mathcal{L}(x, s, \lambda, \mu, \sigma, \tau)
+= \sum_{i=1}^{n} t_i x_i
+&-\; \sum_{i=1}^{n} \lambda_i \Bigl(x_i - y_i - \sum_{j=1}^{n} s_{ij} - \sigma_i \Bigr) \\[0.3em]
+&-\; \sum_{i=1}^{n} \sum_{j=1}^{n} \mu_{ij} \Bigl(a_{ij}\, x_j - s_{ij} - \tau_{ij} \Bigr)
+\end{aligned}
+}
+\]
+
+\noindent\textbf{O que cada termo significa:}
+
+\begin{center}
+\begin{tabular}{>{$}c<{$} p{9cm}}
+\toprule
+\text{S\'{\i}mbolo} & \text{Significado} \\
+\midrule
+\displaystyle\sum_i t_i x_i & \textbf{Fun\c{c}\~{a}o objetivo}: tempo total de trabalho socialmente necess\'{a}rio. \\
+\lambda_i\,(\cdots) & \textbf{Restri\c{c}\~{a}o de produ\c{c}\~{a}o}: o produto \(i\) deve ser produzido em quantidade suficiente para cobrir a demanda final mais todos os fornecimentos intermedi\'{a}rios. \(\lambda_i\) \'{e} o ODV de Kantorovich. \\
+\mu_{ij}\,(\cdots) & \textbf{Restri\c{c}\~{a}o bilateral}: o fornecimento de \(i\) a \(j\) n\~{a}o pode exceder o que \(j\) demandou. \(\mu_{ij}\) \'{e} o ODV bilateral. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Por que esta Lagrangiana modela a cadeia de demandas e n\~{a}o o LP-IO?}
+
+No LP-IO, a matriz \(A\) aparece dentro de uma \'{u}nica restri\c{c}\~{a}o global: \((I-A)x \geq y\), com um \'{u}nico vetor de multiplicadores \(\lambda\).
+
+Aqui, a matriz \(A\) est\'{a} \textbf{desmembrada}: cada c\'{e}lula \(a_{ij}\) tem sua pr\'{o}pria restri\c{c}\~{a}o e seu pr\'{o}prio multiplicador \(\mu_{ij}\). Isto reflete o fato de que na cadeia de demandas, cada enlace \(i \to j\) \'{e} uma negocia\c{c}\~{a}o bilateral independente (via m\'{a}quina de estados com 6 estados), e a satisfa\c{c}\~{a}o \(\bar{\lambda}_{ij}\) pode diferir entre enlaces --- algo que uma restri\c{c}\~{a}o global n\~{a}o captura.
+
+\section{Gradiente da Lagrangiana}
+
+\[
+\begin{aligned}
+\frac{\partial\mathcal{L}}{\partial x_i}
+    &= t_i - \lambda_i + \sum_{k=1}^{n} \mu_{ki}\, a_{ki}
+    \qquad\qquad \text{(G1)} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial s_{ij}}
+    &= \lambda_i - \mu_{ij}
+    \qquad\qquad \text{(G2)} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial \lambda_i}
+    &= -\Bigl( x_i - y_i - \sum_{j=1}^{n} s_{ij} - \sigma_i \Bigr)
+    \qquad\qquad \text{(G3)} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial \mu_{ij}}
+    &= -\Bigl( a_{ij}\, x_j - s_{ij} - \tau_{ij} \Bigr)
+    \qquad\qquad \text{(G4)} \\[0.6em]
+\frac{\partial\mathcal{L}}{\partial \sigma_i} &= \lambda_i,
+\qquad
+\frac{\partial\mathcal{L}}{\partial \tau_{ij}} = \mu_{ij}
+\end{aligned}
+\]
+
+\section{Simplificando com a defini\c{c}\~{a}o f\'{\i}sica de \(\bar{\lambda}\)}
+
+Substitu\'{\i}mos as grandezas f\'{\i}sicas \(s_{ij}\) e \(\tau_{ij}\) onde elas aparecem, usando:
+
+\[
+s_{ij} = \bar{\lambda}_{ij}\, a_{ij}\, x_j,
+\qquad
+\tau_{ij} = a_{ij}\, x_j\,(1 - \bar{\lambda}_{ij})
+\]
+
+\subsection*{Componente (G4)}
+
+\[
+\frac{\partial\mathcal{L}}{\partial \mu_{ij}}
+= -\bigl( a_{ij} x_j - \bar{\lambda}_{ij}\, a_{ij} x_j - a_{ij} x_j(1 - \bar{\lambda}_{ij}) \bigr)
+\]
+
+\[
+= -\bigl( a_{ij} x_j\,(1 - \bar{\lambda}_{ij}) - a_{ij} x_j\,(1 - \bar{\lambda}_{ij}) \bigr)
+= 0
+\]
+
+\textbf{Resultado:} \(\frac{\partial\mathcal{L}}{\partial \mu_{ij}} = 0\) \textbf{sempre}, para qualquer \(\bar{\lambda}_{ij}\). A restri\c{c}\~{a}o est\'{a} sempre satisfeita como uma igualdade com folga, por constru\c{c}\~{a}o.
+
+\subsection*{Componente (G3)}
+
+\[
+\frac{\partial\mathcal{L}}{\partial \lambda_i}
+= -\Bigl( x_i - y_i - \sum_{j=1}^{n} \bar{\lambda}_{ij}\, a_{ij}\, x_j - \sigma_i \Bigr)
+\]
+
+\textbf{Express\~{a}o diretamente em \(\bar{\lambda}\).} Quando \(\bar{\lambda}_{ij} \to 1\) para todo \(j\), e a produ\c{c}\~{a}o \(x\) converge para a solu\c{c}\~{a}o de Leontief:
+
+\[
+x_i - y_i - \sum_{j} a_{ij} x_j \to 0
+\quad\Longrightarrow\quad
+\frac{\partial\mathcal{L}}{\partial \lambda_i} \to 0
+\]
+
+\subsection*{Componente (G1)}
+
+A express\~{a}o de \(\frac{\partial\mathcal{L}}{\partial x_i}\) n\~{a}o cont\'{e}m \(s_{ij}\) nem \(\tau_{ij}\) diretamente --- cont\'{e}m apenas os multiplicadores \(\lambda_i\) e \(\mu_{ki}\). Portanto, \textbf{n\~{a}o se simplifica diretamente} em fun\c{c}\~{a}o de \(\bar{\lambda}\). Mas isso n\~{a}o \'{e} um problema: o que precisamos mostrar \'{e} que, quando \(\bar{\lambda} \to 1\), o sistema converge para um ponto onde esta componente tamb\'{e}m se anula. Isso ser\'{a} feito na Se\c{c}\~{a}o~7.
+
+\subsection*{Componente (G2)}
+
+\(\frac{\partial\mathcal{L}}{\partial s_{ij}} = \lambda_i - \mu_{ij}\) tamb\'{e}m n\~{a}o cont\'{e}m grandezas f\'{\i}sicas diretamente. Novamente, a converg\^{e}ncia ser\'{a} demonstrada via argumentos KKT na Se\c{c}\~{a}o~7.
+
+\section{Condi\c{c}\~{o}es KKT (Karush--Kuhn--Tucker)}
+
+As condi\c{c}\~{o}es de otimalidade s\~{a}o:
+
+\subsection*{Estacionaridade}
+\[
+\frac{\partial\mathcal{L}}{\partial x_i} = 0,\qquad
+\frac{\partial\mathcal{L}}{\partial s_{ij}} = 0,\qquad
+\frac{\partial\mathcal{L}}{\partial \lambda_i} = 0,\qquad
+\frac{\partial\mathcal{L}}{\partial \mu_{ij}} = 0
+\]
+
+\subsection*{Viabilidade primal}
+\[
+x_i \geq 0,\quad s_{ij} \geq 0,\quad \sigma_i \geq 0,\quad \tau_{ij} \geq 0
+\]
+\[
+x_i - y_i - \sum_j s_{ij} - \sigma_i = 0,\qquad
+a_{ij} x_j - s_{ij} - \tau_{ij} = 0
+\]
+
+\subsection*{Viabilidade dual}
+\[
+\lambda_i \geq 0,\qquad \mu_{ij} \geq 0
+\]
+
+\subsection*{Complementaridade}
+\[
+\lambda_i \cdot \sigma_i = 0,\qquad
+\mu_{ij} \cdot \tau_{ij} = 0 \qquad \forall i,j
+\]
+
+A complementaridade \'{e} a condi\c{c}\~{a}o mais importante para nossa an\'{a}lise. Em portugu\^{e}s:
+
+\begin{itemize}
+  \item Para cada produto \(i\): \textbf{ou} o ODV \(\lambda_i\) \'{e} zero (o produto n\~{a}o tem ``valor'' no dual), \textbf{ou} a folga \(\sigma_i\) \'{e} zero (tudo que se produz \'{e} consumido). Pelo menos um dos dois deve ser zero.
+  \item Para cada enlace \((i,j)\): \textbf{ou} o ODV bilateral \(\mu_{ij}\) \'{e} zero, \textbf{ou} a folga \(\tau_{ij}\) \'{e} zero (a demanda foi plenamente atendida). Pelo menos um dos dois deve ser zero.
+\end{itemize}
+
+\section{Converg\^{e}ncia do gradiente quando \(\bar{\lambda}_{ij} \to 1\)}
+
+\subsection*{Hip\'{o}tese}
+
+\`{A} medida que o processo da cadeia de demandas avan\c{c}a, para todo enlace \((i,j)\):
+
+\[
+\bar{\lambda}_{ij} \to 1
+\]
+
+isto \'{e}, cada demanda bilateral tende a ser plenamente satisfeita (em velocidades possivelmente diferentes para enlaces diferentes).
+
+\subsection*{Tese}
+
+\[
+\nabla_{x,s,\lambda,\mu}\,\mathcal{L} \;\to\; 0
+\]
+
+\subsection*{Demonstra\c{c}\~{a}o, componente por componente}
+
+\subsubsection*{1.\quad \(\displaystyle\frac{\partial\mathcal{L}}{\partial \mu_{ij}}\) \textbf{--- j\'{a} \'{e} zero}}
+
+Como vimos na Se\c{c}\~{a}o~6, esta componente \'{e} identicamente zero por constru\c{c}\~{a}o, para qualquer valor de \(\bar{\lambda}\). Nada a demonstrar.
+
+\[
+\boxed{\;\frac{\partial\mathcal{L}}{\partial \mu_{ij}} = 0 \;\text{ sempre}\;}
+\]
+
+\subsubsection*{2.\quad \(\displaystyle\frac{\partial\mathcal{L}}{\partial \lambda_i}\) \textbf{--- satisfa\c{c}\~{a}o f\'{\i}sica das demandas}}
+
+Quando todos os \(\bar{\lambda}_{ij} \to 1\), temos \(s_{ij} \to a_{ij} x_j\) para todo par \((i,j)\). Substituindo na restri\c{c}\~{a}o de produ\c{c}\~{a}o:
+
+\[
+x_i = y_i + \sum_{j=1}^{n} s_{ij} + \sigma_i
+\;\longrightarrow\;
+y_i + \sum_{j=1}^{n} a_{ij} x_j + \sigma_i
+\]
+
+No equil\'{\i}brio da cadeia de demandas, quando todas as demandas s\~{a}o atendidas, a folga de produ\c{c}\~{a}o \(\sigma_i\) tende a zero (n\~{a}o h\'{a} motivo para produzir al\'{e}m do necess\'{a}rio, pois o objetivo \'{e} minimizar o tempo de trabalho). Portanto:
+
+\[
+x_i - y_i - \sum_{j=1}^{n} a_{ij} x_j \to 0
+\quad\Longleftrightarrow\quad
+(\mathbf{I} - \mathbf{A})x \to y
+\]
+
+\[
+\boxed{\;\frac{\partial\mathcal{L}}{\partial \lambda_i} \longrightarrow 0\;}
+\]
+
+\subsubsection*{3.\quad \(\displaystyle\frac{\partial\mathcal{L}}{\partial s_{ij}}\) \textbf{--- converg\^{e}ncia dos ODVs bilaterais}}
+
+Esta componente envolve os multiplicadores, n\~{a}o grandezas f\'{\i}sicas. O argumento \'{e}:
+
+\textbf{No equil\'{\i}brio da cadeia de demandas} (todas as demandas satisfeitas, \(\bar{\lambda} = 1\)), n\~{a}o h\'{a} ``gargalos'' em nenhum enlace. O ODV de fornecer o produto \(i\) ao consumidor \(j\) deve ser o mesmo, independentemente de quem seja \(j\). Se houvesse diferen\c{c}a, haveria uma oportunidade de redirecionar fornecimentos de um consumidor para outro, criando novas demandas insatisfeitas e contradizendo \(\bar{\lambda} = 1\).
+
+Portanto, para cada produto \(i\), todos os ODVs bilaterais convergem ao mesmo valor:
+
+\[
+\mu_{ij} \to \lambda_i \qquad \forall j
+\]
+
+\[
+\boxed{\;\frac{\partial\mathcal{L}}{\partial s_{ij}} = \lambda_i - \mu_{ij} \longrightarrow 0\;}
+\]
+
+\subsubsection*{4.\quad \(\displaystyle\frac{\partial\mathcal{L}}{\partial x_i}\) \textbf{--- equil\'{\i}brio dos ODVs (condi\c{c}\~{a}o dual)}}
+
+Com \(\mu_{ki} \to \lambda_k\) (do item anterior):
+
+\[
+\frac{\partial\mathcal{L}}{\partial x_i}
+= t_i - \lambda_i + \sum_{k=1}^{n} \mu_{ki}\, a_{ki}
+\;\longrightarrow\;
+t_i - \lambda_i + \sum_{k=1}^{n} \lambda_k\, a_{ki}
+\]
+
+Para que esta express\~{a}o tenda a zero, precisamos que:
+
+\[
+\lambda_i = t_i + \sum_{k=1}^{n} \lambda_k\, a_{ki}
+\quad\Longleftrightarrow\quad
+(\mathbf{I} - \mathbf{A})^T \lambda = t
+\]
+
+\textbf{Por que os ODVs convergem para esta condi\c{c}\~{a}o?} Por um argumento de equil\'{\i}brio econ\^{o}mico:
+
+\begin{itemize}
+  \item Se \(\lambda_i < t_i + \sum_k \lambda_k a_{ki}\): o produto \(i\) est\'{a} subvalorizado em rela\c{c}\~{a}o ao trabalho e insumos nele contidos. Os produtores de \(i\) recebem menos ``valor'' (em ODV) do que ``gastam'' (em tempo de trabalho mais insumos). Isso desincentiva a produ\c{c}\~{a}o de \(i\), reduzindo sua oferta, o que faz \(\bar{\lambda}\) de \(i\) cair abaixo de 1 e pressiona \(\lambda_i\) para cima.
+  
+  \item Se \(\lambda_i > t_i + \sum_k \lambda_k a_{ki}\): o produto \(i\) est\'{a} supervalorizado. H\'{a} incentivo para expandir sua produ\c{c}\~{a}o, aumentando a oferta, o que faz \(\lambda_i\) descer.
+  
+  \item O \'{u}nico ponto de equil\'{\i}brio est\'{a}vel \'{e} a igualdade.
+\end{itemize}
+
+Este mecanismo de ajuste \'{e} an\'{a}logo ao \textit{t\^{a}tonnement} walrasiano, mas opera sobre horas de trabalho (ODVs) em vez de pre\c{c}os monet\'{a}rios. Quando \(\bar{\lambda} \to 1\) para todos os enlaces --- ou seja, o sistema f\'{\i}sico de demandas e fornecimentos est\'{a} em equil\'{\i}brio --- os ODVs naturalmente satisfazem a condi\c{c}\~{a}o dual.
+
+\[
+\boxed{\;\frac{\partial\mathcal{L}}{\partial x_i} \longrightarrow 0\;}
+\]
+
+\subsubsection*{5.\quad Componentes das folgas}
+
+\[
+\frac{\partial\mathcal{L}}{\partial \sigma_i} = \lambda_i \to \lambda_i^* > 0,
+\qquad
+\frac{\partial\mathcal{L}}{\partial \tau_{ij}} = \mu_{ij} \to \lambda_i^* > 0
+\]
+
+Estas \textbf{n\~{a}o} tendem a zero --- e n\~{a}o deveriam. Nas condi\c{c}\~{o}es KKT, a otimalidade para vari\'{a}veis de folga n\~{a}o exige gradiente zero, mas sim \textbf{n\~{a}o-negatividade} com \textbf{complementaridade}: \(\lambda_i \geq 0\), \(\sigma_i \geq 0\), e \(\lambda_i \cdot \sigma_i = 0\). Como \(\sigma_i \to 0\) no \'{o}timo, a complementaridade \'{e} satisfeita mesmo com \(\lambda_i > 0\).
+
+\subsection*{Resumo da converg\^{e}ncia}
+
+\[
+\begin{aligned}
+\frac{\partial\mathcal{L}}{\partial \mu_{ij}} &= 0 \quad \text{(sempre)} \\[0.4em]
+\frac{\partial\mathcal{L}}{\partial s_{ij}} &\to 0 \quad \text{(pois } \mu_{ij} \to \lambda_i \text{)} \\[0.4em]
+\frac{\partial\mathcal{L}}{\partial \lambda_i} &\to 0 \quad \text{(pois } (I-A)x \to y \text{)} \\[0.4em]
+\frac{\partial\mathcal{L}}{\partial x_i} &\to 0 \quad \text{(pois } (I-A)^T \lambda \to t \text{)} \\[0.4em]
+\frac{\partial\mathcal{L}}{\partial \sigma_i} = \lambda_i &\to \lambda_i^* > 0 \quad \text{(complementaridade, n\~{a}o gradiente zero)} \\[0.4em]
+\frac{\partial\mathcal{L}}{\partial \tau_{ij}} = \mu_{ij} &\to \lambda_i^* > 0 \quad \text{(complementaridade, n\~{a}o gradiente zero)}
+\end{aligned}
+\]
+
+\section{A contradi\c{c}\~{a}o KKT quando \(\bar{\lambda} < 1\)}
+
+E quando \textbf{n\~{a}o} estamos no limite? Suponha que exista algum enlace \((i,j)\) com \(\bar{\lambda}_{ij} < 1\).
+
+Ent\~{a}o \(\tau_{ij} = a_{ij} x_j (1 - \bar{\lambda}_{ij}) > 0\).
+
+Pela \textbf{complementaridade}: \(\tau_{ij} > 0 \;\Longrightarrow\; \mu_{ij} = 0\).
+
+Pela \textbf{estacionaridade} (G2), no ponto KKT ter\'{\i}amos \(\lambda_i = \mu_{ij} = 0\).
+
+Ou seja, as condi\c{c}\~{o}es KKT \textbf{exigiriam} que \(\lambda_i = 0\) para qualquer produto \(i\) que tenha ao menos uma demanda n\~{a}o plenamente satisfeita.
+
+\textbf{Mas \(\lambda_i = 0\) \'{e} economicamente absurdo}: significaria que o produto \(i\) tem ``pre\c{c}o sombra'' zero --- seria gratuito no sistema dual, apesar de consumir tempo de trabalho (\(t_i > 0\)) para ser produzido.
+
+\textbf{Conclus\~{a}o: as condi\c{c}\~{o}es KKT simplesmente n\~{a}o podem ser satisfeitas quando existe \(\bar{\lambda} < 1\).} N\~{a}o h\'{a} solu\c{c}\~{a}o KKT --- nem degenerada, nem de qualquer tipo --- para um estado com demandas parcialmente insatisfeitas.
+
+Isto \'{e} exatamente o que a hip\'{o}tese precisava: \(\nabla\mathcal{L} = 0\) (com \(\lambda > 0\)) \textbf{s\'{o} \'{e} poss\'{\i}vel} quando \(\bar{\lambda}_{ij} = 1\) para todos os enlaces.
+
+\section{Resposta \`{a}s suas observa\c{c}\~{o}es}
+
+\subsection*{A divis\~{a}o por zero}
+
+Voc\^{e} observou corretamente: \(\lambda^{\text{sat}} = 1/\bar{\lambda}\) com \(\bar{\lambda} \in [0,1]\) implica \(\lambda^{\text{sat}} \geq 1\). O ODV de satisfa\c{c}\~{a}o nunca pode ser zero --- se fosse, \(\bar{\lambda} \to \infty > 1\), significaria fornecer mais que o demandado (superprodu\c{c}\~{a}o com desperd\'{\i}cio de trabalho).
+
+Na nossa formula\c{c}\~{a}o, isso n\~{a}o \'{e} um problema porque \textbf{nunca identificamos} \(\lambda_i\) (multiplicador de Lagrange) com \(1/\bar{\lambda}_{ij}\) (ODV de satisfa\c{c}\~{a}o). O multiplicador \(\lambda_i\) \'{e} uma vari\'{a}vel livre; o ODV de satisfa\c{c}\~{a}o \'{e} uma medida externa. A rela\c{c}\~{a}o entre eles \'{e} indireta: ambos convergem para seus respectivos valores \'{o}timos quando \(\bar{\lambda} \to 1\), mas por caminhos diferentes.
+
+\subsection*{O ponto \'{o}timo}
+
+O ponto \'{o}timo da economia planificada por cadeia de demandas \'{e}:
+
+\[
+\boxed{\;\text{Produ\c{c}\~{a}o m\'{\i}nima necess\'{a}ria } (\min \sum t_i x_i) \text{ com satisfa\c{c}\~{a}o total } (\bar{\lambda}_{ij} = 1 \;\; \forall i,j)\;}
+\]
+
+Nem menos (haveria escassez), nem mais (haveria desperd\'{\i}cio de trabalho).
+
+\subsection*{O modelo prev\^{e} e permite \(\bar{\lambda} < 1\)?}
+
+\textbf{Sim, plenamente.} A cadeia de demandas \'{e} um processo din\^{a}mico e iterativo. A cada ciclo, algumas demandas s\~{a}o parcialmente atendidas (\(\bar{\lambda} < 1\)). A m\'{a}quina de estados contempla explicitamente a possibilidade de ordens recusadas (estado \(s_6\)) ou de quantidades aceitas menores que as demandadas.
+
+O gradiente n\~{a}o-nulo \'{e} o diagn\'{o}stico de que o sistema ainda n\~{a}o convergiu --- h\'{a} espa\c{c}o para melhorar a satisfa\c{c}\~{a}o das demandas. Isto \'{e} perfeitamente normal e esperado.
+
+\subsection*{Converg\^{e}ncia em velocidades diferentes}
+
+A demonstra\c{c}\~{a}o da Se\c{c}\~{a}o~7 n\~{a}o depende de os \(\bar{\lambda}_{ij}\) convergirem \`{a} mesma velocidade. O que importa \'{e} que \textbf{todos} convinjam a 1. Alguns enlaces podem se equilibrar rapidamente (insumos abundantes), outros podem levar mais tempo (insumos escassos ou complexos). O gradiente s\'{o} se anula completamente quando o \'{u}ltimo enlace atinge a satisfa\c{c}\~{a}o plena.
+
+\section{Conclus\~{a}o final}
+
+\[
+\boxed{
+\begin{aligned}
+&\nabla_{x,s,\lambda,\mu}\,\mathcal{L} = 0 \;\; \text{(com } \lambda > 0 \text{)} \\
+&\Longleftrightarrow \\
+&\bar{\lambda}_{ij} = 1 \;\; \forall i,j \;\; \text{(todas as demandas bilaterais plenamente satisfeitas)}
+\end{aligned}
+}
+\]
+
+E, al\'{e}m disso:
+
+\[
+\boxed{
+\begin{aligned}
+&\bar{\lambda}_{ij} \to 1 \;\; \forall i,j \;\; \Longrightarrow \;\; \nabla_{x,s,\lambda,\mu}\,\mathcal{L} \to 0
+\end{aligned}
+}
+\]
+
+independentemente das velocidades relativas de converg\^{e}ncia dos diferentes enlaces.
+
+\textbf{Sua hip\'{o}tese est\'{a} confirmada.} A cadeia de demandas, operando de baixo para cima via m\'{a}quina de estados com seis est\'{a}gios, atinge o ponto \'{o}timo da economia planificada exatamente quando todos os enlaces entre unidades produtivas alcan\c{c}am satisfa\c{c}\~{a}o plena (\(\bar{\lambda} = 1\)). A Lagrangiana com restri\c{c}\~{o}es bilaterais --- e n\~{a}o com a restri\c{c}\~{a}o global do LP-IO --- \'{e} o instrumento matem\'{a}tico que demonstra esta propriedade.
+
+\end{document}

@@ -1,0 +1,169 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+
+\title{Análise da Hipótese — Lagrangiana para a Cadeia de Demandas}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Lagrangiana para a Cadeia de Demandas (bottom-up)}
+
+A diferença fundamental entre a Lagrangiana LP-IO (top-down) e a da cadeia de demandas é que enquanto a primeira impõe uma única restrição global de Leontief \( (I - A)x \geq y \) sobre toda a economia, a segunda deve codificar as restrições \textbf{bilaterais} entre cada par de unidades produtivas. Para cada enlace \( i \to j \) (fornecedor \( i \) supre o consumidor \( j \)):
+
+\begin{itemize}
+    \item \textbf{Demanda}: \( d_{ij} = a_{ij} \cdot x_j \) (o que \( j \) precisa de \( i \))
+    \item \textbf{Fornecimento}: \( s_{ij} \leq d_{ij} \) (o que \( i \) efetivamente entrega)
+    \item \textbf{Satisfação}: \( \bar{\lambda}_{ij} = \dfrac{s_{ij}}{a_{ij} x_j} \in [0,1] \)
+\end{itemize}
+
+O \textbf{problema primal} da cadeia de demandas é:
+
+\[
+\begin{array}{ll}
+\displaystyle \min_{x \geq 0,\, s \geq 0} & T(x) = \displaystyle\sum_{i=1}^{n} t_i x_i \\[1.5em]
+\text{s.a.} & x_i \;\geq\; y_i + \displaystyle\sum_{j=1}^{n} s_{ij}, \quad \forall i \qquad \text{(produção cobre fornecimentos)} \\[1em]
+& s_{ij} \;\leq\; a_{ij} x_j, \quad \forall i,j \qquad \text{(não se fornece mais que o demandado)}
+\end{array}
+\]
+
+Introduzindo folgas \( \sigma_i \geq 0 \) e \( \tau_{ij} \geq 0 \):
+
+\[
+\begin{aligned}
+x_i - y_i - \sum_{j} s_{ij} - \sigma_i &= 0, \quad \forall i \\
+a_{ij} x_j - s_{ij} - \tau_{ij} &= 0, \quad \forall i,j
+\end{aligned}
+\]
+
+A \textbf{Lagrangiana da Cadeia de Demandas} é então:
+
+\[
+\boxed{
+\begin{aligned}
+\mathcal{L}(x, s, \lambda, \mu) \;=\; \sum_{i=1}^{n} t_i x_i
+\; &-\; \sum_{i=1}^{n} \lambda_i \Bigl(x_i - y_i - \sum_{j=1}^{n} s_{ij} - \sigma_i \Bigr) \\
+\; &-\; \sum_{i=1}^{n} \sum_{j=1}^{n} \mu_{ij} \Bigl(a_{ij} x_j - s_{ij} - \tau_{ij} \Bigr)
+\end{aligned}
+}
+\]
+
+\subsection*{Significado de cada termo}
+
+\begin{center}
+\begin{tabular}{>{$}c<{$} p{9cm}}
+\toprule
+\text{Símbolo} & \text{Significado} \\
+\midrule
+x_i & Produção total do produto \( i \) \\
+s_{ij} & Quantidade do insumo \( i \) efetivamente entregue a \( j \) \\
+\lambda_i \geq 0 & \textbf{ODV} de Kantorovich para o produto \( i \) (multiplicador da restrição de produção — mede a dificuldade de obter \( i \)) \\
+\mu_{ij} \geq 0 & \textbf{ODV bilateral} para o enlace \( i \to j \) (multiplicador da restrição de demanda — mede a dificuldade específica daquele vínculo) \\
+\sigma_i, \tau_{ij} & Variáveis de folga (sempre \( \geq 0 \)) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Por que isso modela a cadeia de demandas e não LP-IO?}
+
+A Lagrangiana LP-IO impõe uma restrição \textbf{global} \( (I - A)x \geq y \) com um único vetor de multiplicadores \( \lambda \). Aqui, a matriz \( A \) aparece \textbf{desmembrada}: cada célula \( a_{ij} \) tem sua própria restrição e seu próprio multiplicador \( \mu_{ij} \). Isso reflete o fato de que na cadeia de demandas cada enlace \( i \to j \) é uma negociação bilateral independente (via máquina de estados com 6 estados), e o grau de satisfação \( \bar{\lambda}_{ij} \) pode diferir entre enlaces — algo que a restrição global da LP-IO \textbf{não captura}.
+
+\section{Gradiente da Lagrangiana}
+
+\[
+\begin{aligned}
+\frac{\partial\mathcal{L}}{\partial x_i} &= t_i - \lambda_i + \sum_{k=1}^{n} \mu_{ki}\, a_{ki} \\[0.8em]
+\frac{\partial\mathcal{L}}{\partial s_{ij}} &= \lambda_i - \mu_{ij} \\[0.8em]
+\frac{\partial\mathcal{L}}{\partial \lambda_i} &= -\bigl(x_i - y_i - \sum_{j} s_{ij} - \sigma_i\bigr) \\[0.8em]
+\frac{\partial\mathcal{L}}{\partial \mu_{ij}} &= -\bigl(a_{ij} x_j - s_{ij} - \tau_{ij}\bigr) \\[0.8em]
+\frac{\partial\mathcal{L}}{\partial \sigma_i} &= \lambda_i, \qquad
+\frac{\partial\mathcal{L}}{\partial \tau_{ij}} = \mu_{ij}
+\end{aligned}
+\]
+
+\section{Reescrevendo em função de \( \bar{\lambda} \)}
+
+Da definição \( \bar{\lambda}_{ij} = \dfrac{s_{ij}}{a_{ij} x_j} \), temos \( s_{ij} = \bar{\lambda}_{ij}\, a_{ij} x_j \).
+
+A condição KKT \( \frac{\partial\mathcal{L}}{\partial s_{ij}} = 0 \) impõe \( \lambda_i = \mu_{ij} \) para todo \( j \). Ou seja, \textbf{no ótimo, todos os ODVs bilaterais convergem ao ODV do produto}: \( \mu_{ij} = \lambda_i \).
+
+Usando a relação \( \lambda = 1/\bar{\lambda} \) que você definiu (com \( \bar{\lambda} \) e \( \lambda \) como grandezas por produto, agregando os enlaces), e substituindo \( s_{ij} = \bar{\lambda}_{i} a_{ij} x_j \) (satisfação uniforme por produto), obtemos:
+
+\[
+\begin{aligned}
+\frac{\partial\mathcal{L}}{\partial x_i} &= t_i - \lambda_i + \sum_{k=1}^{n} \lambda_k\, a_{ki} \cdot \frac{\bar{\lambda}_k}{\bar{\lambda}_k}
+\;=\; t_i - \frac{1}{\bar{\lambda}_i} + \sum_{k=1}^{n} \frac{a_{ki}}{\bar{\lambda}_k} \\[0.8em]
+\frac{\partial\mathcal{L}}{\partial \lambda_i} &= -\bigl(x_i - y_i - \bar{\lambda}_i\sum_{j} a_{ij} x_j - \sigma_i\bigr)
+\end{aligned}
+\]
+
+\section{Verificação da Hipótese}
+
+\subsection{Caso \( \bar{\lambda}_i = 1 \) para todo \( i \) (todas as demandas satisfeitas)}
+
+\[
+\frac{\partial\mathcal{L}}{\partial x_i} = t_i - 1 + \sum_{k} a_{ki}
+\qquad
+\frac{\partial\mathcal{L}}{\partial \lambda_i} = -\bigl(x_i - y_i - \sum_{j} a_{ij} x_j - \sigma_i\bigr)
+\]
+
+Para que \( \nabla_x \mathcal{L} = 0 \), precisamos que \( t_i + \sum_k a_{ki} = 1 \) para \textbf{todo} \( i \). Para que \( \nabla_\lambda \mathcal{L} = 0 \), precisamos que \( (I - A)x = y + \sigma \).
+
+O segundo é exatamente a restrição de Leontief satisfeita (consistente). \textbf{Mas o primeiro impõe uma condição muito restritiva sobre os dados} (\( t_i + \sum_k a_{ki} = 1 \)), que em geral \textbf{não é verdadeira} — \( t_i \) é medido em horas e os \( a_{ki} \) são adimensionais com \( \sum_k a_{ki} < 1 \). Não há razão para que sua soma seja 1 para todos os produtos.
+
+\textbf{Aqui está o problema:} você identificou \( \lambda \) (multiplicador de Lagrange) com \( \lambda = 1/\bar{\lambda} \) (dificuldade/ODV), o que força \( \lambda_i = 1 \) quando \( \bar{\lambda}_i = 1 \). Mas no ótimo LP-IO, os ODVs satisfazem \( (I - A)^T \lambda = t \), e \( \lambda_i = t_i + \sum_j a_{ji} \lambda_j \), que \textbf{não é igual a 1} em geral. Há uma incompatibilidade entre essas duas exigências.
+
+\section{Conclusão sobre a hipótese}
+
+\textbf{A intuição da sua hipótese está correta, mas a formulação com \( \lambda = 1/\bar{\lambda} \) e \( \lambda \) sendo simultaneamente o multiplicador de Lagrange cria uma inconsistência de normalização.}
+
+O caminho correto para formalizar a ideia é \textbf{separar conceitualmente}:
+
+\begin{center}
+\begin{tabular}{>{$}c<{$} >{$}c<{$} p{5.5cm}}
+\toprule
+\text{Conceito} & \text{Notação} & \text{Natureza} \\
+\midrule
+Satisfação da demanda & \bar{\lambda}_{ij} & Medida observável do sistema \\
+Dificuldade/ODV & \omega_{ij} = 1/\bar{\lambda}_{ij} & Derivada da satisfação \\
+Multiplicador de Lagrange (ODV dual) & \lambda_i & Emerge das condições KKT \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Com essa separação, o que se prova é:
+
+\begin{itemize}
+    \item \textbf{Se} \( \bar{\lambda}_{ij} = 1 \) para todos os enlaces \( (i,j) \), \textbf{então} a cadeia de demandas alcançou o estado em que \( s_{ij} = a_{ij} x_j \) para todo par \( (i,j) \), e nesse estado o sistema satisfaz as condições KKT: \( \nabla\mathcal{L} = 0 \). Isso é o \textbf{ponto ótimo}.
+    
+    \item \textbf{Se} existe algum enlace com \( \bar{\lambda}_{ij} < 1 \), então \( s_{ij} < a_{ij} x_j \), a restrição de Leontief não está apertada da forma correta, e \( \nabla\mathcal{L} \neq 0 \). O sistema \textbf{não está no ótimo}.
+\end{itemize}
+
+Ou seja: \( \nabla\mathcal{L} = 0 \iff \bar{\lambda}_{ij} = 1 \; \forall i,j \). \textbf{Sua hipótese se sustenta}, desde que os \( \lambda \) da Lagrangiana (multiplicadores) sejam tratados como variáveis \textbf{independentes} que convergem ao valor dual ótimo, e não como \( 1/\bar{\lambda} \) diretamente. O \( \lambda = 1/\bar{\lambda} \) funciona como uma medida \textbf{externa} de convergência (quanto mais próximo de 1, mais próximo do ótimo), mas não como o valor literal do multiplicador.
+
+\section{Onde inserir o novo capítulo em \texttt{main.tex}}
+
+Sugiro inseri-lo \textbf{entre a Seção~7 (\texttt{auxiliary\_models}) e a Seção~8 (\texttt{relations})} — ou seja, como uma nova \texttt{\textbackslash input\{sections/lagrangian\}} inserida entre \texttt{\textbackslash input\{sections/auxiliary\_models\}} e \texttt{\textbackslash input\{sections/relations\}}.
+
+Razão: a Seção~7 apresenta os modelos auxiliares LP-IO (top-down). O novo capítulo introduziria o formalismo Lagrangiano \textbf{específico da cadeia de demandas} (bottom-up), contrastando-o com o LP-IO. A Seção~8 (\texttt{relations}) discute exatamente as relações entre cadeia de demandas e LP-IO — o formalismo Lagrangiano seria a ponte matemática natural entre esses dois mundos, preparando o terreno para a discussão de relações.
+
+O fluxo ficaria:
+\begin{enumerate}
+    \item[\textbf{2--6.}] Cadeia de demandas (mecanismo central)
+    \item[\textbf{7.}] LP-IO e métricas auxiliares (top-down)
+    \item[\textbf{Novo.}] Formalismo Lagrangiano da Cadeia de Demandas (demonstração matemática do ponto ótimo como convergência a \( \bar{\lambda} = 1 \))
+    \item[\textbf{8.}] Relações entre os modelos
+    \item[\textbf{9.}] AI
+    \item[\textbf{10.}] Conclusão
+\end{enumerate}
+
+\end{document}
