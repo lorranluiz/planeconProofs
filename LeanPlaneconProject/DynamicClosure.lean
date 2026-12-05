@@ -1,7 +1,9 @@
 import LeanPlaneconProject.LeontiefModel
 import Mathlib.Tactic
+import Mathlib.Topology.Order.MonotoneConvergence
 
 open scoped BigOperators Matrix
+open Filter
 
 /-! # Fechamento dinâmico — gap reprodutivo e dinâmica de H (Artigo 1, II.E e III.F)
 
@@ -44,7 +46,7 @@ lemma reproductiveGap_mul (H L J : ℝ) (hL : L ≠ 0) :
   rw [mul_sub, mul_div_cancel₀ _ hL]
 
 /-- **Identidade estática** (Eq. 3→12): com `J = H/L`, o gap é nulo. No plano
-    estático, `e = 0` é identidade, pois `J* := H*/L` é definido como quociente. -/
+    estático, `e = 0` é identidade, pois `J* := Hlim/L` é definido como quociente. -/
 lemma reproductiveGap_self (H L : ℝ) (hL : L ≠ 0) :
     reproductiveGap H L (H / L) = 0 := by
   dsimp [reproductiveGap]
@@ -141,6 +143,46 @@ lemma reproductiveGap_self_leontief {n : ℕ} (t : Fin n → ℝ)
     [Invertible (leontiefMatrix a)] (hL : L ≠ 0) :
     reproductiveGap (totalLabor t a y) L (totalLabor t a y / L) = 0 :=
   reproductiveGap_self (totalLabor t a y) L hL
+
+/-! ## Convergência a partir da dinâmica monotônica (Eq. 14) -/
+
+/-- A **dinâmica monotônica** da máquina de estados (Eq. 14): `H` é não-crescente
+    (`H(t+1) ≤ H(t)`) e sempre positivo (`H(t) > 0`). -/
+def MonotoneDynamics (H : ℕ → ℝ) : Prop :=
+  Antitone H ∧ (∀ t, 0 < H t)
+
+/-- `Nonincreasing` (a forma da Eq. 14) implica `Antitone`. -/
+lemma antitone_of_nonincreasing {H : ℕ → ℝ} (h : Nonincreasing H) : Antitone H :=
+  antitone_nat_of_succ_le h
+
+/-- **Convergência monotônica**: uma sequência não-crescente e limitada por baixo
+    (por `0`) converge. -/
+theorem monotone_convergence (H : ℕ → ℝ) (h : MonotoneDynamics H) :
+    ∃ Hlim : ℝ, Tendsto H atTop (nhds Hlim) := by
+  rcases h with ⟨hanti, hpos⟩
+  rcases tendsto_atTop_of_antitone hanti with hbot | ⟨l, hl⟩
+  · exfalso
+    have hle : ∀ᶠ t in atTop, H t ≤ (-1 : ℝ) := (tendsto_atBot.mp hbot) (-1)
+    have hgt : ∀ᶠ t in atTop, (-1 : ℝ) < H t :=
+      Eventually.of_forall (fun t => lt_trans (by norm_num : (-1 : ℝ) < 0) (hpos t))
+    rcases (hle.and hgt).exists with ⟨t, hle_t, hgt_t⟩
+    exact (not_lt_of_ge hle_t) hgt_t
+  · exact ⟨l, hl⟩
+
+/-- **Convergência do gap**: se `H(t) → Hlim`, o gap `e(t) = H(t) − L·J` converge a
+    `e(Hlim,L,J) = Hlim − L·J`. -/
+theorem gap_convergence (H : ℕ → ℝ) (L J Hlim : ℝ) (hH : Tendsto H atTop (nhds Hlim)) :
+    Tendsto (fun t : ℕ => reproductiveGap (H t) L J) atTop (nhds (reproductiveGap Hlim L J)) := by
+  dsimp [reproductiveGap]
+  exact hH.sub (tendsto_const_nhds (x := L * J))
+
+/-- **Gap tende a zero sob escolha informada de `J`**: se `J = Hlim/L` (o teto
+    endógeno no limite), então `e(t) → 0`. -/
+theorem gap_tendsto_zero_of_informed (H : ℕ → ℝ) (L Hlim : ℝ) (hH : Tendsto H atTop (nhds Hlim))
+    (hL : L ≠ 0) :
+    Tendsto (fun t : ℕ => reproductiveGap (H t) L (Hlim / L)) atTop (nhds 0) := by
+  have h0 : reproductiveGap Hlim L (Hlim / L) = 0 := reproductiveGap_self Hlim L hL
+  simpa [h0] using (gap_convergence H L (Hlim / L) Hlim hH)
 
 end
 
