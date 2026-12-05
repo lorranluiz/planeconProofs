@@ -1,0 +1,38 @@
+name = "leanPlaneconProject"
+version = "0.1.0"
+defaultTargets = ["leanplaneconproject"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.30.0"
+
+[[require]]
+name = "EconCSLib"
+git = "https://github.com/gametheoryinlean/EconCSLib.git"
+rev = "v0.1.0"
+
+[[lean_lib]]
+name = "LeanPlaneconProject"
+roots = ["LeanPlaneconProject", "LeanPlaneconProject.Sqrt2",
+         "LeanPlaneconProject.SeparatingHyperplane", "LeanPlaneconProject.Farkas",
+         "LeanPlaneconProject.StrongDuality",
+         "LeanPlaneconProject.ComplementarySlackness",
+         "LeanPlaneconProject.FundamentalTheoremLP",
+         "LeanPlaneconProject.WelfareTheorems",
+         "LeanPlaneconProject.OstroySongModel",
+         "LeanPlaneconProject.OstroySongLindahlWelfare",
+         "LeanPlaneconProject.OstroySongLindahlCEWelfare",
+         "LeanPlaneconProject.OstroySongMonopolyCE",
+         "LeanPlaneconProject.OstroySongICDuality",
+         "LeanPlaneconProject.OstroySongIR",
+         "LeanPlaneconProject.OstroySongUnweightedLindahl",
+         "LeanPlaneconProject.OstroySong"]
+
+[[lean_exe]]
+name = "leanplaneconproject"
+root = "Main"
+
+[[lean_exe]]
+name = "calculator"
+root = "Calculator"
