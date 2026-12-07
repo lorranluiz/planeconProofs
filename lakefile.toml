@@ -35,6 +35,7 @@ roots = ["LeanPlaneconProject", "LeanPlaneconProject.Sqrt2",
          "LeanPlaneconProject.DemandChainConvergence",
          "LeanPlaneconProject.StateMachine",
          "LeanPlaneconProject.MechanismDesignGrounding",
+         "LeanPlaneconProject.CorrelatedEquilibrium",
          "LeanPlaneconProject.Unification"]
 
 [[lean_exe]]

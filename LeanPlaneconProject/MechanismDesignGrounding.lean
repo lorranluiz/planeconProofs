@@ -38,8 +38,10 @@ open Filter
        `DynamicClosure`.
 
     A **mediação / equilíbrio correlacionado** (a quarta âncora, o coração de
-    Ostroy–Song) fica **adiada**: a EconCSLib só tem o CE *degenerado* (`nash_iff_degenerate_ce`);
-    o CE geral (distribuição + *obedience constraints*) é um esforço separado. -/
+    Ostroy–Song) é formalizada no módulo `CorrelatedEquilibrium.lean`: o CE geral
+    (Aumann), `nash_iff_pointMass_ce`, a convexidade do conjunto de CEs (o mediador
+    mistura), e a ponte `correlatedEquilibrium_iff_isCE` que identifica o CE de
+    Ostroy–Song ao CE geral do jogo retangular. -/
 
 namespace LeanPlaneconProject
 
@@ -387,8 +389,9 @@ lemma tatonnement_nonincreasing (T : ℝ → ℝ) (hT : TatonnementOperator T) (
     * o **tâtonnement** (`tatonnement_converges`) é a dinâmica que leva o gap a
       fechar, no lugar da renormalização arbitrária dos pesos `λ` de Ostroy–Song.
 
-    (A quarta âncora — mediação / equilíbrio correlacionado — fica como apêndice
-    futuro: o CE geral não está formalizado na EconCSLib.) -/
+    (A quarta âncora — mediação / equilíbrio correlacionado — é o CE geral de
+    Aumann, formalizado em `CorrelatedEquilibrium.lean`, com a ponte
+    `correlatedEquilibrium_iff_isCE` para Ostroy–Song.) -/
 
 end
 

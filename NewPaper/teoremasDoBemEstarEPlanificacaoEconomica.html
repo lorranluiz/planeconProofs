@@ -260,7 +260,11 @@ eficientes. De outro, a <em>planifica&ccedil;&atilde;o econ&ocirc;mica direta</e
 economia planificada socialista, com leil&atilde;o e uma m&aacute;quina de estados, em que
 os mesmos teoremas s&atilde;o realizados por <em>valora&ccedil;&otilde;es objetivamente
 determinadas (ODV)</em>, sem pre&ccedil;os de mercado, sem manipula&ccedil;&atilde;o estrat&eacute;gica e
-sem monop&oacute;lio. A tese &eacute; que a planifica&ccedil;&atilde;o direta &eacute; um
+sem monop&oacute;lio. A m&aacute;quina de estados &eacute; decomposta em tr&ecirc;s mecanismos
+conhecidos do <em>desenho de mecanismos</em>, o <em>escrow</em>, o <em>leil&atilde;o reverso de
+Vickrey</em> e o <em>t&acirc;tonnement</em> dirigido por pre&ccedil;os, e o equil&iacute;brio
+correlacionado de Ostroy &amp; Song &eacute; identificado formalmente ao equil&iacute;brio
+correlacionado geral de Aumann. A tese &eacute; que a planifica&ccedil;&atilde;o direta &eacute; um
 &ldquo;lar&rdquo; matematicamente mais fiel para esses teoremas do que a economia capitalista de
 mercado.</div>
 
@@ -339,10 +343,10 @@ em Lean.</p>
     <td><code>lindahlPrice_dot_zero</code> / <code>odv_dual_condition</code> + <code>demand_chain_full_satisfaction</code></td></tr>
 <tr><td>Equil&iacute;brio correlacionado (compatibilidade de incentivos)</td>
     <td>Handshake (libera \(q\cdot t\) s&oacute; no estado \(s_5\))</td>
-    <td><code>CorrelatedEquilibrium</code> / <code>releaseValue_eq_zero_of_not_released</code></td></tr>
+    <td><code>IsCorrelatedEquilibrium</code> / <code>correlatedEquilibrium_iff_isCE</code> / <code>releaseValue_eq_zero_of_not_released</code></td></tr>
 <tr><td>Monop&oacute;lio \(\Rightarrow\) pior CE (mark-up \((1+\beta)\))</td>
     <td>Leil&atilde;o (menor lance) \(\Rightarrow\) &oacute;timo</td>
-    <td><code>third_theorem</code> / <code>winningBid_le</code> + <code>monotone_convergence</code></td></tr>
+    <td><code>third_theorem</code> / <code>winningBid_le</code> + <code>mechanism_isDSIC</code> + <code>monotone_convergence</code></td></tr>
 <tr><td>Bem-estar: eficiente \(\Leftrightarrow\) Lindahl</td>
     <td>&Oacute;timo \(\Leftrightarrow\) solu&ccedil;&atilde;o de Leontief \((I-A)^{-1}y\)</td>
     <td><code>first/second_welfare_theorem</code> / <code>feasible_limit_optimal</code> + <code>leontief_optimal_value_lower_bound</code></td></tr>
@@ -479,8 +483,111 @@ monot&ocirc;nica da m&aacute;quina de estados (Eq. 14, \(H(t+1)\leq H(t)\), \(H(
 monopolista, do resultado de Ostroy&ndash;Song.</p>
 </section>
 
+<section id="mecanismos">
+<h2>V.&ensp;A m&aacute;quina de estados como desenho de mecanismos</h2>
+
+<p>Os tr&ecirc;s componentes da m&aacute;quina de estados (<code>StateMachine.lean</code>) s&atilde;o
+inst&acirc;ncias de mecanismos j&aacute; conhecidos do desenho de mecanismos, formalizados no
+m&oacute;dulo <code>MechanismDesignGrounding.lean</code> reusando a biblioteca EconCSLib [4]
+(<code>Mechanism</code>, <code>IsDSIC</code>, <code>IsExPostIR</code>, <code>IsWeaklyDominant</code>).
+A quarta &acirc;ncora, a media&ccedil;&atilde;o, &eacute; o equil&iacute;brio correlacionado geral,
+formalizado em <code>CorrelatedEquilibrium.lean</code>.</p>
+
+<h3>A.&ensp;Escrow (pagamento contingente &agrave; confirma&ccedil;&atilde;o)</h3>
+<p>O <em>handshake</em> \(s_3\to s_4\to s_5\) libera \(q\cdot t\) horas somente ap&oacute;s a
+confirma&ccedil;&atilde;o de recebimento. Esse &eacute; o <em>mecanismo de escrow</em> [17]: um
+intermedi&aacute;rio ret&eacute;m o pagamento e s&oacute; o repassa ao fornecedor ap&oacute;s o
+comprador confirmar a entrega. Em Lean, <code>escrowPayment q t d c</code> &eacute; o pagamento
+contingente, e <code>escrowPayment_eq_releaseValue</code> mostra que ele &eacute; exatamente o
+<code>releaseValue</code> da m&aacute;quina avaliado no estado alcan&ccedil;&aacute;vel.</p>
+
+<div class="theorem">
+<p><span class="label">Teorema 4 (o escrow &eacute; incentivo-compat&iacute;vel).</span>
+No jogo do escrow, para o fornecedor, &ldquo;entregar&rdquo; domina fracamente
+&ldquo;reter&rdquo;: sem entrega confirmada o pagamento &eacute; zero, e entregar com
+confirma&ccedil;&atilde;o libera \(q\cdot t \geq 0\).
+</p>
+</div>
+<p>Em Lean [15]: <code>escrowPayment_no_delivery</code>, <code>escrowPayment_full</code> e
+<code>escrow_deliver_dominates</code> (via <code>IsWeaklyDominant</code>). &Eacute; a
+&ldquo;IC nativa&rdquo; da Se&ccedil;&atilde;o III-A, que dispensa o equil&iacute;brio
+correlacionado corretivo de Ostroy&ndash;Song.</p>
+
+<h3>B.&ensp;Leil&atilde;o reverso de Vickrey</h3>
+<p>O &ldquo;menor lance vence&rdquo; &eacute; um leil&atilde;o de <em>procurement</em>. Para que
+seja compat&iacute;vel com incentivos, a regra de pagamento correta &eacute; a de <em>Vickrey
+reverso</em> [16]: o vencedor (menor custo em horas) recebe o <em>segundo menor</em> lance, e
+n&atilde;o o pr&oacute;prio. (Pagar o pr&oacute;prio lance &eacute; primeiro pre&ccedil;o reverso,
+que <em>n&atilde;o</em> &eacute; DSIC.)</p>
+
+<div class="theorem">
+<p><span class="label">Teorema 5 (o Vickrey reverso &eacute; DSIC).</span>
+No leil&atilde;o reverso de Vickrey, reportar o custo verdadeiro &eacute; estrat&eacute;gia
+fracamente dominante: para todo fornecedor \(i\), custo \(c_i\) e perfil de lances \(b\),
+\[
+\mathrm{utility}(c,b,i) \;\leq\; \mathrm{utility}(c,\,b[i\mapsto c_i],\,i).
+\]
+</p>
+</div>
+<p>Em Lean [15]: <code>cost_is_dominant</code>, <code>truthful_weakly_dominant</code> e
+<code>mechanism_isDSIC</code> (via <code>MechanismWithTransfers</code> da EconCSLib). O leil&atilde;o
+da m&aacute;quina (<code>winningBid</code>) &eacute; o m&iacute;nimo, e
+<code>winningBid_eq_minBid</code> o identifica ao <code>minBid</code> do leil&atilde;o reverso.</p>
+
+<h3>C.&ensp;T&acirc;tonnement dirigido por pre&ccedil;os</h3>
+<p>O leil&atilde;o &ldquo;reduz \(H\) ao longo do tempo&rdquo; (Eq. 14). Formalizamos um
+<em>operador de t&acirc;tonnement</em> \(T:\mathbb{R}\to\mathbb{R}\) [18], que nunca aumenta o
+n&iacute;vel (\(T H\leq H\)) e preserva a n&atilde;o-negatividade, e provamos a converg&ecirc;ncia
+da itera&ccedil;&atilde;o.</p>
+
+<div class="theorem">
+<p><span class="label">Teorema 6 (converg&ecirc;ncia do t&acirc;tonnement).</span>
+Se \(T\) &eacute; um operador de t&acirc;tonnement e \(H_0\geq 0\), ent&atilde;o a sequ&ecirc;ncia
+definida por \(H_{k+1}=T(H_k)\) &eacute; n&atilde;o-crescente, limitada por baixo, e converge.
+</p>
+</div>
+<p>Em Lean [15]: <code>TatonnementOperator</code>, <code>tatonnement_converges</code>,
+<code>tatonnement_nonincreasing</code> (que &eacute; a forma da Eq. 14), e o passo concreto
+<code>auctionStep</code> com <code>auctionStep_tatonnement</code> (o m&iacute;nimo do n&iacute;vel
+atual e do menor lance). Reusa a converg&ecirc;ncia monot&ocirc;nica de
+<code>DynamicClosure</code>.</p>
+
+<h3>D.&ensp;Media&ccedil;&atilde;o (equil&iacute;brio correlacionado geral)</h3>
+<p>O <em>equil&iacute;brio correlacionado</em> de Aumann [6] &eacute; uma distribui&ccedil;&atilde;o
+conjunta \(\mu\) sobre perfis em que <em>obedecer &agrave; recomenda&ccedil;&atilde;o do mediador &eacute;
+&oacute;timo</em>. Formalizamos o CE geral para um jogo estrat&eacute;gico finito (sobre
+\(\mathbb{R}\)) e provamos seus resultados estruturais.</p>
+
+<div class="theorem">
+<p><span class="label">Teorema 7 (Nash &harr; CE degenerado; o mediador mistura).</span>
+Um perfil puro \(\sigma\) &eacute; equil&iacute;brio de Nash se e somente se sua massa pontual
+&eacute; um CE. Al&eacute;m disso, o conjunto dos CEs &eacute; convexo: se \(\mu,\nu\) s&atilde;o
+CEs e \(a,b\geq 0\) com \(a+b=1\), ent&atilde;o \(a\,\mu+b\,\nu\) &eacute; CE.
+</p>
+</div>
+
+<div class="theorem">
+<p><span class="label">Teorema 8 (a ponte).</span>
+O equil&iacute;brio correlacionado de Ostroy&ndash;Song (Defini&ccedil;&atilde;o 5) &eacute;
+exatamente o CE geral do jogo retangular: para todo \(v\) e \(z\),
+\[
+\small
+\begin{gathered}
+\mathrm{CorrelatedEquilibrium}(v,z) \\[2pt]
+\Longleftrightarrow\;\mathrm{IsCorrelatedEquilibrium}\bigl(\mathrm{rectangularGame}(v),\,z\bigr)
+\end{gathered}
+\]
+</p>
+</div>
+<p>Em Lean [15]: <code>IsCorrelatedEquilibrium</code>, <code>pointMass</code>,
+<code>nash_iff_pointMass_ce</code>, <code>isCorrelatedEquilibrium_convex</code>,
+<code>rectangularGame</code> e <code>correlatedEquilibrium_iff_isCE</code>. Isto fecha a quarta
+&acirc;ncora: a media&ccedil;&atilde;o de Myerson [9] e o CE de Ostroy&ndash;Song s&atilde;o o
+mesmo objeto matem&aacute;tico, e a m&aacute;quina de estados o realiza sem dinheiro.</p>
+</section>
+
 <section id="conclusao">
-<h2>V.&ensp;Conclus&atilde;o</h2>
+<h2>VI.&ensp;Conclus&atilde;o</h2>
 <p>Os teoremas de bem-estar da literatura (EconCSLib, via hiperplano separador) e a espinha de
 programa&ccedil;&atilde;o linear (Farkas &rarr; dualidade forte &rarr; complementaridade
 &rarr; teorema fundamental) s&atilde;o o mesmo fato matem&aacute;tico no caso linear. Os
@@ -513,6 +620,9 @@ competitivo), determina objetivamente os pesos (ODV) e realiza o
 <li>J. Ferrer-Hern&aacute;ndez, &ldquo;On the limits of planning in labor time from the standpoint of the theory of value,&rdquo; <em>Rev. Evol. Polit. Econ.</em>, vol. 4, no. 3, pp. 515&ndash;535, 2023.</li>
 <li>R. T. Rockafellar, <em>Convex Analysis</em>. Princeton, NJ: Princeton University Press, 1970.</li>
 <li>L. Neves, &ldquo;planeconProofs: formaliza&ccedil;&atilde;o em Lean 4 dos teoremas de bem-estar e da planifica&ccedil;&atilde;o econ&ocirc;mica direta,&rdquo; [Online]. Available: https://github.com/lorranluiz/planeconProofs.</li>
+<li>W. Vickrey, &ldquo;Counterspeculation, auctions, and competitive sealed tenders,&rdquo; <em>J. Finance</em>, vol. 16, no. 1, pp. 8&ndash;37, 1961.</li>
+<li>J. Witkowski, S. Seuken, and D. C. Parkes, &ldquo;Incentive-compatible escrow mechanisms,&rdquo; in <em>Proc. 25th AAAI Conf. Artificial Intelligence</em>, San Francisco, CA, USA, 2011, pp. 751&ndash;757.</li>
+<li>K. J. Arrow and L. Hurwicz, &ldquo;Decentralization and computation in resource allocation,&rdquo; in <em>Essays in Economics and Econometrics</em>, R. W. Pfouts, Ed. Chapel Hill, NC, USA: University of North Carolina Press, 1960, pp. 34&ndash;104.</li>
 </ol>
 </section>
 
@@ -520,7 +630,8 @@ competitivo), determina objetivamente os pesos (ODV) e realiza o
 <p>Formaliza&ccedil;&atilde;o em Lean 4 (Mathlib [5]), dispon&iacute;vel em [15]. M&oacute;dulos: <code>Unification.lean</code>,
 <code>OstroySong*.lean</code>, <code>LeontiefModel.lean</code>, <code>DirectPlanning.lean</code>,
 <code>DemandChain.lean</code>, <code>DemandChainConvergence.lean</code>,
-<code>StateMachine.lean</code>, <code>DynamicClosure.lean</code>; espinha
+<code>StateMachine.lean</code>, <code>DynamicClosure.lean</code>,
+<code>MechanismDesignGrounding.lean</code>, <code>CorrelatedEquilibrium.lean</code>; espinha
 <code>SeparatingHyperplane</code>, <code>Farkas</code>, <code>StrongDuality</code>,
 <code>ComplementarySlackness</code>, <code>FundamentalTheoremLP</code>,
 <code>WelfareTheorems</code>.</p>
