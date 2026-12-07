@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Teoremas de Bem Estar e um Desenho de Mecanismo para a Planificação Econômica: síntese matemática da dualidade de programação linear aplicada à planificação direta.">
+<meta name="author" content="Lorran Neves">
+<title>Teoremas de Bem Estar e um Desenho de Mecanismo para a Planifica&ccedil;&atilde;o Econ&ocirc;mica</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    packages: {'[+]': ['ams', 'mathtools']},
+    tags: 'ams'
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  chtml: { matchFontHeight: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+/* ===== IEEE conference paper layout ===== */
+:root {
+  --ink: #000;
+  --soft: #f3f4f6;
+  --rule: #9aa4af;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #808080;
+  color: var(--ink);
+  font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  font-size: 10pt;
+  line-height: 1.28;
+  text-align: justify;
+}
+
+.page {
+  width: 8.5in;
+  margin: 0.4in auto;
+  padding: 0.75in 0.65in;
+  background: #fff;
+  box-shadow: 0 0 18px rgba(0,0,0,.35);
+}
+
+.title {
+  font-size: 22pt;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.18;
+  margin: 0 0 0.16in 0;
+}
+.authors {
+  text-align: center;
+  font-size: 11pt;
+  margin: 0 0 0.06in 0;
+}
+.affiliations {
+  text-align: center;
+  font-size: 9.5pt;
+  font-style: italic;
+  margin: 0 0 0.12in 0;
+}
+.abstract {
+  font-size: 9pt;
+  text-align: justify;
+  margin: 0 0 0.06in 0;
+}
+.abstract .label {
+  font-weight: bold;
+  font-style: italic;
+}
+.keywords {
+  font-size: 9pt;
+  text-align: justify;
+  margin: 0 0 0.18in 0;
+}
+.keywords .label {
+  font-weight: bold;
+  font-style: italic;
+}
+
+.columns {
+  column-count: 2;
+  column-gap: 0.22in;
+  column-rule: 0.5pt solid var(--ink);
+  text-align: justify;
+  orphans: 2;
+  widows: 2;
+}
+
+section > h2 {
+  font-size: 10pt;
+  font-variant: small-caps;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: .02em;
+  margin: 0.14in 0 0.06in 0;
+  break-after: avoid;
+}
+
+section > h3 {
+  font-size: 10pt;
+  font-style: italic;
+  font-weight: normal;
+  text-align: left;
+  margin: 0.10in 0 0.03in 0;
+  break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.06in 0;
+  text-indent: 0;
+}
+
+.eq {
+  text-align: center;
+  margin: 0.08in 0;
+  overflow: visible;
+}
+.eq mjx-container {
+  max-width: 100%;
+}
+.eq .eqnum {
+  display: inline-block;
+  float: right;
+}
+
+.theorem, .definition, .lemma, .proposition, .remark {
+  margin: 0.08in 0;
+  padding: 0.05in 0.08in;
+  border-left: 2pt solid #8795a6;
+  background: var(--soft);
+  break-inside: avoid;
+}
+.theorem p, .definition p, .lemma p, .proposition p, .remark p {
+  margin: 0.04in 0;
+}
+.label {
+  font-weight: bold;
+  font-variant: small-caps;
+}
+.proof {
+  margin: 0.06in 0 0.10in 0;
+  break-inside: avoid;
+}
+.proof > .plabel {
+  font-style: italic;
+  font-weight: bold;
+}
+
+.data {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin: 0.08in 0;
+  font-size: 8.5pt;
+  break-inside: avoid;
+}
+.data th, .data td {
+  border: 0.5pt solid var(--rule);
+  padding: 0.04in 0.05in;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.data thead th {
+  background: #eceff3;
+  font-weight: bold;
+}
+.caption {
+  font-size: 8.5pt;
+  text-align: center;
+  margin: 0.02in 0 0.10in 0;
+  break-after: avoid;
+}
+.caption .label {
+  font-weight: bold;
+}
+
+code {
+  font-family: "Liberation Mono", Consolas, "Courier New", monospace;
+  font-size: 8.5pt;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.footnotes {
+  border-top: 0.5pt solid var(--ink);
+  margin-top: 0.14in;
+  padding-top: 0.05in;
+  font-size: 8.5pt;
+}
+
+.references {
+  font-size: 9pt;
+  text-align: left;
+  margin: 0 0 0.1in 0;
+  padding-left: 1.5em;
+}
+.references li {
+  margin: 0 0 0.05in 0;
+  line-height: 1.28;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .page {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  @page {
+    size: letter;
+    margin: 0.75in 0.6in;
+  }
+  .columns {
+    column-count: 2;
+  }
+  .eq, .data, .columns, mjx-container {
+    overflow: visible !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="title">Teoremas de Bem Estar e um Desenho de Mecanismo para a Planifica&ccedil;&atilde;o Econ&ocirc;mica</div>
+<div class="authors">Lorran Neves</div>
+<div class="affiliations">Universidade Federal Fluminense</div>
+
+<div class="abstract">
+<span class="label">Resumo,</span>
+Apresenta-se a s&iacute;ntese matem&aacute;tica de duas linhas de pesquisa sobre uma mesma
+espinha: a <em>dualidade de programa&ccedil;&atilde;o linear</em> e o <em>teorema do hiperplano
+separador</em>. De um lado, os <em>teoremas de bem-estar</em> no arcabou&ccedil;o de Ostroy
+&amp; Song, em que pre&ccedil;os de Lindahl, equil&iacute;brio correlacionado e monop&oacute;lio
+descrevem como uma economia de mercado descentraliza (ou distorce) aloca&ccedil;&otilde;es
+eficientes. De outro, a <em>planifica&ccedil;&atilde;o econ&ocirc;mica direta</em>, uma economia
+planificada com leil&atilde;o e uma m&aacute;quina de estados, em que os mesmos teoremas s&atilde;o
+realizados por <em>valora&ccedil;&otilde;es objetivamente determinadas</em>, sem pre&ccedil;os de
+mercado, sem manipula&ccedil;&atilde;o estrat&eacute;gica e sem monop&oacute;lio. Apresenta-se a
+proposta de uma m&aacute;quina de estados composta de tr&ecirc;s mecanismos cl&aacute;ssicos do
+desenho de mecanismos, o <em>escrow</em>, o <em>leil&atilde;o reverso de Vickrey</em> e o
+<em>t&acirc;tonnement</em> dirigido por pre&ccedil;os, a partir da qual se demonstra que o
+equil&iacute;brio correlacionado de Ostroy &amp; Song coincide com o equil&iacute;brio correlacionado
+geral de Aumann. A tese &eacute; que uma planifica&ccedil;&atilde;o econ&ocirc;mica direta &eacute;
+matematicamente mais coerente para aplicação desses teoremas do que a economia capitalista de mercado que
+originalmente eles tentaram modelar.</div>
+
+<div class="keywords">
+<span class="label">&Iacute;ndice de termos,</span>
+Teoremas de bem-estar, dualidade de programa&ccedil;&atilde;o linear, hiperplano separador,
+Lema de Farkas, Leontief, valora&ccedil;&otilde;es objetivamente determinadas, planifica&ccedil;&atilde;o
+econ&ocirc;mica, equil&iacute;brio correlacionado, pre&ccedil;os de Lindahl, desenho de
+mecanismos.</div>
+
+<div class="columns">
+
+<section id="introducao">
+<h2>I.&ensp;Introdu&ccedil;&atilde;o</h2>
+<p>Os teoremas do bem-estar da teoria econ&ocirc;mica respondem a uma pergunta fundamental: quando
+uma aloca&ccedil;&atilde;o eficiente pode ser descentralizada por um sistema de pre&ccedil;os? O
+primeiro teorema afirma que todo equil&iacute;brio competitivo &eacute; eficiente; o segundo, que toda
+aloca&ccedil;&atilde;o eficiente &eacute; sustent&aacute;vel por pre&ccedil;os. A espinha matem&aacute;tica
+de ambos &eacute; o teorema do hiperplano separador e, no caso linear/poliedral, a dualidade de
+programa&ccedil;&atilde;o linear.</p>
+<p>Este artigo confronta duas formula&ccedil;&otilde;es desses teoremas. De um lado, a economia de
+mercado, na vers&atilde;o de Ostroy &amp; Song [1] para bens p&uacute;blicos: pre&ccedil;os de Lindahl,
+equil&iacute;brio correlacionado e monop&oacute;lio descrevem como o mercado descentraliza (ou
+distorce) a efici&ecirc;ncia. De outro, a planifica&ccedil;&atilde;o econ&ocirc;mica direta [2], [3]:
+uma economia planificada, com uma m&aacute;quina de estados e um leil&atilde;o, em que os mesmos
+teoremas s&atilde;o realizados por valora&ccedil;&otilde;es objetivamente determinadas (ODV), sem
+pre&ccedil;os de mercado, sem manipula&ccedil;&atilde;o estrat&eacute;gica e sem monop&oacute;lio.</p>
+<p>A tese &eacute; que uma planifica&ccedil;&atilde;o econ&ocirc;mica direta &eacute; mais
+matematicamente coerente com esses teoremas do que a economia capitalista de mercado que esses
+teoremas originalmente tentaram modelar. Apresenta-se a proposta de uma m&aacute;quina de estados
+composta de tr&ecirc;s mecanismos cl&aacute;ssicos, o escrow, o leil&atilde;o reverso de Vickrey e o
+t&acirc;tonnement (Se&ccedil;&atilde;o V), a partir da qual se demonstra que o equil&iacute;brio
+correlacionado de Ostroy &amp; Song coincide com o equil&iacute;brio correlacionado geral de Aumann
+[5] (Se&ccedil;&otilde;es III e V); demonstra-se tamb&eacute;m, com prova completa, que o ODV &eacute;
+literalmente a solu&ccedil;&atilde;o dual do programa linear do planejador (Se&ccedil;&atilde;o IV). A
+Se&ccedil;&atilde;o II estabelece os preliminares, e a Se&ccedil;&atilde;o VI organiza a
+correspond&ecirc;ncia entre as duas teorias.</p>
+</section>
+
+<section id="preliminares">
+<h2>II.&ensp;Preliminares: hiperplano separador e dualidade de programa&ccedil;&atilde;o linear</h2>
+
+<h3>A.&ensp;Nota&ccedil;&atilde;o e conjuntos convexos</h3>
+<p>Para um conjunto finito \(S\), escrevemos \(\mathbb R^{S}=\{x=(x_{s})_{s\in S}: x_{s}\in\mathbb R\}\).
+O produto interno can&ocirc;nico &eacute; \(\langle x,y\rangle=\sum_{s\in S}x_{s}y_{s}\). Escrevemos
+\(x\ge 0\) quando \(x_{s}\ge 0\) para todo \(s\), e \(\mathbb R^{S}_{+}=\{x\in\mathbb R^{S}: x\ge 0\}\).
+O <em>simplex</em> de probabilidade &eacute; \(\Delta(S)=\{z\in\mathbb R^{S}_{+}:\sum_{s}z_{s}=1\}\). Para
+uma matriz \(A\in\mathbb R^{m\times n}\), a desigualdade \(Ax\ge b\) significa
+\((Ax)_{i}=\sum_{j}A_{ij}x_{j}\ge b_{i}\) para todo \(i\).</p>
+<p>Um conjunto \(C\subseteq\mathbb R^{n}\) &eacute; <em>convexo</em> se
+\((1-\lambda)x+\lambda y\in C\) para todos \(x,y\in C\) e \(\lambda\in[0,1]\). Um <em>cone</em>
+&eacute; um conjunto convexo fechado sob multiplica&ccedil;&atilde;o por escalares n&atilde;o-negativos. O
+<em>cone gerado</em> por \(v_{1},\dots,v_{k}\) &eacute;
+\(\mathrm{cone}(v_{1},\dots,v_{k})=\{\sum_{r}\lambda_{r}v_{r}:\lambda_{r}\ge 0\}\), um cone convexo
+fechado (pois &eacute; uma imagem afim do ortante n&atilde;o-negativo). Um <em>hiperplano</em> de vetor
+normal \(p\) e constante \(\alpha\) &eacute; o conjunto \(\{x:\langle p,x\rangle=\alpha\}\); ele
+<em>separa</em> dois conjuntos \(A,B\) quando \(\langle p,a\rangle\le\alpha\le\langle p,b\rangle\)
+(ou a desigualdade oposta) para todo \(a\in A\), \(b\in B\).</p>
+
+<h3>B.&ensp;O teorema do hiperplano separador</h3>
+<div class="theorem">
+<p><span class="label">Teorema 1 (hiperplano separador).</span>
+Sejam \(C\subseteq\mathbb R^{n}\) convexo e fechado e \(x_{0}\notin C\). Ent&atilde;o existem
+\(p\in\mathbb R^{n}\), \(p\neq 0\), e \(\alpha\in\mathbb R\) tais que
+\[
+\langle p,y\rangle \le \alpha < \langle p,x_{0}\rangle, \qquad \forall\, y\in C . \tag{1}
+\]
+</p>
+</div>
+<p>Este &eacute; o teorema geom&eacute;trico de Hahn&ndash;Banach, que tomamos como fato
+padr&atilde;o (ver [4]). Duas variantes ser&atilde;o usadas: a <em>separa&ccedil;&atilde;o
+estrita entre um convexo fechado e um ponto</em> (acima) e a <em>separa&ccedil;&atilde;o entre um
+convexo e um convexo aberto disjunto</em>, que &eacute; o motor do segundo teorema do bem-estar na
+economia de troca. Enunciamo-lo, sem prova, pois as demonstra&ccedil;&otilde;es deste artigo se
+concentram no caso linear.</p>
+<div class="theorem">
+<p><span class="label">Teorema 2 (segundo teorema do bem-estar, economia de troca).</span>
+Sejam \(N\) consumidores, \(L\) mercadorias, utilidades \(u_{i}:\mathbb R^{L}_{+}\to\mathbb R\)
+cont&iacute;nuas, c&ocirc;ncavas e estritamente monot&ocirc;nicas, dota&ccedil;&otilde;es
+\(e_{i}\in\mathbb R^{L}_{+}\), e uma aloca&ccedil;&atilde;o fact&iacute;vel
+\(x=(x_{1},\dots,x_{N})\) (isto &eacute;, \(\sum_{i}x_{i}\le\sum_{i}e_{i}\)). Se \(x\) &eacute;
+Pareto-&oacute;timo, ent&atilde;o existe um pre&ccedil;o \(p\in\mathbb R^{L}\), \(p\ge 0\),
+\(p\neq 0\), tal que, para todo \(i\) e todo \(y\in\mathbb R^{L}_{+}\) com \(u_{i}(y)&gt;u_{i}(x_{i})\),
+vale \(\langle p,y\rangle\ge\langle p,x_{i}\rangle\).</p>
+</div>
+<p>A prova obt&eacute;m, do conjunto de utilidades ating&iacute;veis (o &ldquo;conjunto de
+possibilidades&rdquo;), um convexo aberto disjunto da imagem de \(x\) e aplica a separa&ccedil;&atilde;o
+entre convexo e convexo aberto [4, Thm. 11.3]. &Eacute; este o &ldquo;guarda-chuva&rdquo;
+de todo o artigo: no caso linear, os teoremas seguintes mostram que o mesmo pre&ccedil;o-suporte surge
+de um <em>certificado dual</em> expl&iacute;cito (o Lema de Farkas).</p>
+
+<h3>C.&ensp;O Lema de Farkas</h3>
+<p>O Lema de Farkas &eacute; a tradu&ccedil;&atilde;o linear do teorema do hiperplano separador: a
+impossibilidade de um sistema de desigualdades lineares corresponde &agrave; exist&ecirc;ncia de um
+<em>certificado</em> n&atilde;o-negativo. Provamos duas formas, ambas deduzidas da separa&ccedil;&atilde;o.</p>
+
+<div class="lemma">
+<p><span class="label">Lema 1 (Farkas, forma de inviabilidade).</span>
+Sejam \(A\in\mathbb R^{m\times n}\) e \(b\in\mathbb R^{m}\). O sistema \(\{x\in\mathbb R^{n}: Ax\ge b\}\)
+&eacute; invi&aacute;vel se, e somente se, existem \(u\in\mathbb R^{m}\), \(u\ge 0\), tais que
+\(u^{\top}A=0\) e \(\langle u,b\rangle&gt;0\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+<strong>Passo 1 (dire&ccedil;&atilde;o &ldquo;somente se&rdquo;).</strong>
+Se \(Ax\ge b\) e \(u\ge 0\) com \(u^{\top}A=0\), ent&atilde;o \(\langle u,b\rangle\le
+\langle u,Ax\rangle=\langle u^{\top}A,x\rangle=0\), de modo que \(\langle u,b\rangle&gt;0\) &eacute;
+imposs&iacute;vel. <strong>Passo 2 (defini&ccedil;&atilde;o de \(K\)).</strong> Reciprocamente, suponha o sistema invi&aacute;vel e considere o conjunto
+\[
+K = \{Ax - b - s : x\in\mathbb R^{n},\ s\in\mathbb R^{m}_{+}\}\subseteq\mathbb R^{m}, \tag{2}
+\]
+que &eacute; convexo e fechado (imagem afim de um poliedro). <strong>Passo 3.</strong> Afirmamos que \(0\notin K\): se
+\(0=Ax-b-s\) com \(s\ge 0\), ent&atilde;o \(Ax=b+s\ge b\), uma solu&ccedil;&atilde;o, contradi&ccedil;&atilde;o. <strong>Passo 4 (separa&ccedil;&atilde;o).</strong> Pelo Teorema 1 existem \(p\neq 0\) e \(\alpha\) com \(\langle p,y\rangle\le\alpha&lt;\langle p,0\rangle=0\)
+para todo \(y\in K\). <strong>Passo 5 (\(p\ge 0\)).</strong> Como \(K\) &eacute; <em>decrescente</em> (se \(y\in K\) e \(s\ge 0\), ent&atilde;o
+\(y-s\in K\)), para todo \(s\ge 0\) vale \(\langle p,y-s\rangle\le\alpha&lt;0\); fazendo \(s=te_{k}\)
+com \(t\to\infty\), conclu&iacute;mos que \(p\ge 0\) componente a componente (se \(p_{k}&lt;0\), a
+desigualdade falharia para \(t\) grande). <strong>Passo 6 (\(p^{\top}A=0\)).</strong> Em particular, para cada \(x\), o vetor \(Ax-b\in K\)
+(com \(s=0\)), donde \(\langle p,Ax-b\rangle\le\alpha&lt;0\), isto &eacute;, \(\langle p,Ax\rangle&lt;\langle p,b\rangle\)
+para todo \(x\). Substituindo \(x\) por \(\lambda x\) com \(\lambda\in\mathbb R\) e fazendo
+\(\lambda\to\pm\infty\), obtemos \(\langle p,Ax\rangle=0\) para todo \(x\), logo \(p^{\top}A=0\).
+<strong>Passo 7 (conclus&atilde;o).</strong> Finalmente, em \(x=0\), temos \(0&lt;\langle p,b\rangle\). Tomando \(u=p\), obtemos o certificado.&nbsp;\(\blacksquare\)</p>
+</div>
+
+<div class="lemma">
+<p><span class="label">Lema 2 (Farkas, forma de cota).</span>
+Sejam \(A\in\mathbb R^{m\times n}\), \(b\in\mathbb R^{m}\), \(c\in\mathbb R^{n}\) e \(d\in\mathbb R\),
+com \(\{x:Ax\ge b\}\neq\emptyset\). Ent&atilde;o s&atilde;o equivalentes:
+(i)&ensp;todo \(x\) com \(Ax\ge b\) satisfaz \(\langle c,x\rangle\ge d\);
+(ii)&ensp;existem \(u\in\mathbb R^{m}\), \(u\ge 0\), com \(u^{\top}A=c\) e \(\langle u,b\rangle\ge d\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span> <strong>Passo 1.</strong>
+(ii)\(\Rightarrow\)(i) &eacute; imediato: para \(x\) vi&aacute;vel, \(\langle c,x\rangle=(u^{\top}A)x=\langle u,Ax\rangle\ge\langle u,b\rangle\ge d\).
+<strong>Passo 2.</strong> Para (i)\(\Rightarrow\)(ii), suponha (i). Ent&atilde;o o sistema \(\{x: Ax\ge b,\ \langle c,x\rangle&lt;d\}\)
+&eacute; invi&aacute;vel. Considere o cone convexo fechado
+\[
+\small
+\begin{gathered}
+K = \{(Ax-tb-s,\; td-\langle c,x\rangle)\in\mathbb R^{m}\times\mathbb R :\\
+\qquad x\in\mathbb R^{n},\ t\ge 0,\ s\in\mathbb R^{m}_{+}\}.
+\end{gathered}
+\tag{3}
+\]
+<strong>Passo 3.</strong> Para \(t=1\), um ponto da forma \((0,r)\) com \(r&gt;0\) em \(K\) significaria \(Ax=b+s\ge b\)
+(vi&aacute;vel) e \(r=d-\langle c,x\rangle&gt;0\) (isto &eacute;, \(\langle c,x\rangle&lt;d\)), o que &eacute;
+proibido por (i). <strong>Passo 4.</strong> Como \(K\) &eacute; um cone, nenhum ponto \((0,r)\) com \(r&gt;0\) pertence a \(K\); em
+particular \((0,1)\notin K\). <strong>Passo 5.</strong> Pela separa&ccedil;&atilde;o estrita (Teorema 1, aplicado a \(K\) fechado e
+convexo e ao ponto \((0,1)\)), existem \((u,w)\in\mathbb R^{m}\times\mathbb R\), n&atilde;o nulos, com
+\(\langle(u,w),z\rangle\le 0\) para todo \(z\in K\) e \(w=\langle(u,w),(0,1)\rangle&gt;0\). Como \(K\)
+&eacute; decrescente em \(s\) e cont&eacute;m a origem, segue \(u\ge 0\). <strong>Passo 6.</strong> Substituindo \(z=(Ax-tb-s,\,
+td-\langle c,x\rangle)\) e \(s=0\), obtemos, para todo \(x\) e todo \(t\ge 0\),
+\[
+\small
+\begin{gathered}
+\langle u,Ax-tb\rangle + w\,(td-\langle c,x\rangle) \le 0,\\
+\text{isto &eacute;,}\quad
+\langle u^{\top}A-w c^{\top},\, x\rangle + t\,(wd-\langle u,b\rangle)\le 0 .
+\end{gathered}
+\tag{4}
+\]
+<strong>Passo 7.</strong> Fazendo \(x\) variar (e escalando), obtemos \(u^{\top}A=w c^{\top}\); fazendo \(t\) variar,
+obtemos \(\langle u,b\rangle\ge wd\). Como \(w&gt;0\), pondo \(\tilde u=u/w\ge 0\), temos
+\(\tilde u^{\top}A=c^{\top}\) e \(\langle\tilde u,b\rangle\ge d\).&nbsp;\(\blacksquare\)</p>
+</div>
+
+<h3>D.&ensp;Dualidade de programa&ccedil;&atilde;o linear</h3>
+<p>Fixamos o par primal/dual em forma padr&atilde;o:</p>
+<div class="eq">
+\[
+\small
+\begin{gathered}
+(P)\quad \min\ \langle c,x\rangle\ \text{s.a.}\ Ax\ge b,\ x\ge 0\\
+(D)\quad \max\ \langle u,b\rangle\ \text{s.a.}\ u^{\top}A\le c^{\top},\ u\ge 0 .
+\end{gathered}
+\tag{5}
+\]
+</div>
+<div class="lemma">
+<p><span class="label">Lema 3 (dualidade fraca).</span>
+Se \(x\) &eacute; primal-vi&aacute;vel e \(u\) &eacute; dual-vi&aacute;vel, ent&atilde;o
+\(\langle u,b\rangle\le\langle c,x\rangle\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Como \(u\ge 0\) e \(Ax\ge b\), temos \(\langle u,b\rangle\le\langle u,Ax\rangle\); como \(x\ge 0\) e
+\(u^{\top}A\le c^{\top}\), temos \(\langle u,Ax\rangle=\langle u^{\top}A,x\rangle\le\langle c,x\rangle\).
+Juntando as duas desigualdades, \(\langle u,b\rangle\le\langle c,x\rangle\).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 3 (dualidade forte).</span>
+Se o primal (P) &eacute; vi&aacute;vel e o objetivo \(\langle c,x\rangle\) &eacute; limitado
+inferiormente por \(d\) sobre os pontos vi&aacute;veis, ent&atilde;o existe \(u\) dual-vi&aacute;vel com
+\(\langle u,b\rangle\ge d\). Em particular, no &oacute;timo os valores de (P) e (D) coincidem.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span> <strong>Passo 1.</strong>
+Incorporemos a n&atilde;o-negatividade \(x\ge 0\) ao sistema, formando o sistema aumentado
+\[
+\tilde A = \begin{pmatrix} A \\ I \end{pmatrix}\in\mathbb R^{(m+n)\times n},\qquad
+\tilde b = \begin{pmatrix} b \\ 0 \end{pmatrix}\in\mathbb R^{m+n}, \tag{6}
+\]
+para o qual \(\{x:\tilde A x\ge \tilde b\}=\{x:Ax\ge b,\ x\ge 0\}\). <strong>Passo 2.</strong> Por hip&oacute;tese, todo
+vi&aacute;vel satisfaz \(\langle c,x\rangle\ge d\). Aplicando o Lema 2 a \((\tilde A,\tilde b,c,d)\),
+existem \((\tilde u)_{r}\ge 0\) (indexados por \(r\in\{1,\dots,m+n\}\)) com \(\tilde u^{\top}\tilde A=c^{\top}\)
+e \(\langle\tilde u,\tilde b\rangle\ge d\). <strong>Passo 3.</strong> Escrevendo \(\tilde u=(u,v)\) com \(u\in\mathbb R^{m}\) e
+\(v\in\mathbb R^{n}\), temos \(u\ge 0\), \(v\ge 0\), e
+\[
+u^{\top}A + v^{\top} = c^{\top},
+\qquad
+\langle u,b\rangle = \langle\tilde u,\tilde b\rangle \ge d . \tag{7}
+\]
+<strong>Passo 4.</strong> Como \(v\ge 0\), segue \(u^{\top}A\le c^{\top}\), ou seja, \(u\) &eacute; dual-vi&aacute;vel, e
+\(\langle u,b\rangle\ge d\). A igualdade dos &oacute;timos segue combinando com a dualidade fraca
+(Lema 3).&nbsp;\(\blacksquare\)</p>
+</div>
+
+<h3>E.&ensp;Folgas complementares</h3>
+<p>A folga da dualidade decomp&otilde;e-se em uma soma de termos n&atilde;o-negativos; quando os valores
+coincidem, cada termo &eacute; nulo.</p>
+<div class="lemma">
+<p><span class="label">Lema 4 (identidade da folga).</span>
+Para \(x,u\) arbitr&aacute;rios,
+\[
+\small
+\begin{aligned}
+&\sum_{i}u_{i}\bigl((Ax)_{i}-b_{i}\bigr)+\sum_{j}x_{j}\bigl(c_{j}-(u^{\top}A)_{j}\bigr)\\
+&\qquad =\langle c,x\rangle-\langle u,b\rangle .
+\end{aligned}
+\tag{8}
+\]
+</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Desenvolvendo, o lado esquerdo &eacute;
+\[
+\small
+\begin{aligned}
+&\Bigl(\sum_{i,j}u_{i}A_{ij}x_{j}-\sum_{i}u_{i}b_{i}\Bigr)\\
+&\quad+\Bigl(\sum_{j}c_{j}x_{j}-\sum_{i,j}u_{i}A_{ij}x_{j}\Bigr)\\
+&\qquad =\sum_{j}c_{j}x_{j}-\sum_{i}u_{i}b_{i}
+=\langle c,x\rangle-\langle u,b\rangle,
+\end{aligned}
+\tag{9}
+\]
+onde os termos cruzados \(\sum_{i,j}u_{i}A_{ij}x_{j}\) se cancelam.&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 4 (folgas complementares).</span>
+Sejam \(x\) primal-vi&aacute;vel e \(u\) dual-vi&aacute;vel com \(\langle c,x\rangle=\langle u,b\rangle\).
+Ent&atilde;o
+\[
+\small
+\begin{gathered}
+u_{i}\bigl((Ax)_{i}-b_{i}\bigr)=0\ \ \forall i,\\
+\text{e}\qquad x_{j}\bigl(c_{j}-(u^{\top}A)_{j}\bigr)=0\ \ \forall j .
+\end{gathered}
+\tag{10}
+\]
+</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Por viabilidade, cada termo do somat&oacute;rio do Lema 4 &eacute; n&atilde;o-negativo: \(u_{i}\ge 0\) e
+\((Ax)_{i}\ge b_{i}\); \(x_{j}\ge 0\) e \((u^{\top}A)_{j}\le c_{j}\). Pelo Lema 4, a soma desses termos
+&eacute; \(\langle c,x\rangle-\langle u,b\rangle=0\). Uma soma de termos n&atilde;o-negativos &eacute;
+nula se, e somente se, cada termo &eacute; nulo.&nbsp;\(\blacksquare\)</p>
+</div>
+
+<h3>F.&ensp;O teorema fundamental da programa&ccedil;&atilde;o linear</h3>
+<div class="theorem">
+<p><span class="label">Teorema 5 (teorema fundamental da PL).</span>
+Para o par (P)/(D), exatamente uma das tr&ecirc;s alternativas ocorre:
+(1)&ensp;o primal &eacute; invi&aacute;vel;
+(2)&ensp;o primal &eacute; vi&aacute;vel e ilimitado inferiormente (caso em que o dual &eacute; invi&aacute;vel);
+(3)&ensp;o primal &eacute; vi&aacute;vel e limitado inferiormente (caso em que o dual &eacute; vi&aacute;vel e os
+&oacute;timos coincidem).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Se o primal &eacute; invi&aacute;vel, estamos em (1); pelo Lema 1 (aplicado a \(\tilde A,\tilde b\)), isso
+equivale a existir \(u\ge 0\) com \(u^{\top}A\le 0\) e \(\langle u,b\rangle&gt;0\), o que por sua vez
+inviabiliza o dual. Se o primal &eacute; vi&aacute;vel, ent&atilde;o ou &eacute; limitado inferiormente, ou
+n&atilde;o. No primeiro caso, a dualidade forte (Teorema 3) fornece um dual-vi&aacute;vel com valor igual;
+no segundo, nenhum \(u\) dual-vi&aacute;vel pode existir, pois a dualidade fraca (Lema 3) limitaria o
+objetivo primal por baixo. As tr&ecirc;s alternativas s&atilde;o mutuamente exclusivas por constru&ccedil;&atilde;o.&nbsp;\(\blacksquare\)</p>
+</div>
+</section>
+
+<section id="ostroy-song">
+<h2>III.&ensp;Ostroy&ndash;Song: pre&ccedil;os de Lindahl, equil&iacute;brio correlacionado e monop&oacute;lio</h2>
+
+<h3>A.&ensp;O modelo e a efici&ecirc;ncia</h3>
+<p>H&aacute; \(n\) agentes e um conjunto finito \(A\) de resultados puros. Cada agente \(i\)
+tem um payoff \(v_{i}:A\to\mathbb R\). Um <em>resultado misto</em> &eacute; uma distribui&ccedil;&atilde;o
+\(z\in\Delta(A)\), e o payoff esperado do agente \(i\) &eacute;
+\(v_{i}\cdot z=\sum_{a\in A}v_{i}(a)\,z_{a}\). Escrevemos \(v\cdot z=(v_{1}\cdot z,\dots,v_{n}\cdot z)\in\mathbb R^{n}\).</p>
+<div class="definition">
+<p><span class="label">Defini&ccedil;&atilde;o 1 (efici&ecirc;ncia).</span>
+\(z\in\Delta(A)\) &eacute; <em>eficiente</em> (Pareto-&oacute;timo) se n&atilde;o existe
+\(z'\in\Delta(A)\) com \(v_{i}\cdot z\le v_{i}\cdot z'\) para todo \(i\) e \(v_{i}\cdot z&lt;v_{i}\cdot z'\)
+para algum \(i\). Dados pesos \(w\in\mathbb R^{n}_{+}\), \(z\) &eacute; <em>maximizador ponderado</em> se
+\(z\in\Delta(A)\) e \(\sum_{i}w_{i}\,v_{i}\cdot z'\le\sum_{i}w_{i}\,v_{i}\cdot z\) para todo
+\(z'\in\Delta(A)\).</p>
+</div>
+
+<h3>B.&ensp;Caracteriza&ccedil;&atilde;o da efici&ecirc;ncia</h3>
+<div class="theorem">
+<p><span class="label">Teorema 1.</span>
+(i)&ensp;Se \(w\gg 0\) (isto &eacute;, \(w_{i}&gt;0\) para todo \(i\)) e \(z\) &eacute; maximizador
+ponderado, ent&atilde;o \(z\) &eacute; eficiente. (ii)&ensp;Se \(z\) &eacute; eficiente e \(n\ge 1\),
+ent&atilde;o existem pesos \(w\in\mathbb R^{n}_{+}\), \(w\neq 0\), tais que \(z\) &eacute; maximizador
+ponderado.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+<strong>Passo 1 (parte (i)).</strong>
+(i)&ensp;Seja \(z'\) tal que \(v_{i}\cdot z\le v_{i}\cdot z'\) para todo \(i\). Como \(w_{i}&gt;0\),
+\(\sum_{i}w_{i}v_{i}\cdot z\le\sum_{i}w_{i}v_{i}\cdot z'\). Mas \(z\) maximiza a soma ponderada, logo vale a
+igualdade. Se algum \(v_{i}\cdot z&lt;v_{i}\cdot z'\), ent&atilde;o, por \(w_{i}&gt;0\),
+\(\sum_{i}w_{i}v_{i}\cdot z&lt;\sum_{i}w_{i}v_{i}\cdot z'\), contradi&ccedil;&atilde;o. Logo
+\(v\cdot z=v\cdot z'\), e \(z\) &eacute; eficiente.</p>
+<p><strong>Passo 2 (parte (ii): separa&ccedil;&atilde;o).</strong>
+(ii)&ensp;Ponha \(p^{*}=v\cdot z\) e seja \(P=\{v\cdot z':z'\in\Delta(A)\}\subseteq\mathbb R^{n}\) o
+conjunto dos vetores de payoff ating&iacute;veis. \(P\) &eacute; convexo e compacto (imagem afim do
+simplexo). Seja \(U=\{x\in\mathbb R^{n}:x_{i}&gt;p^{*}_{i}\ \forall i\}\), um convexo aberto n&atilde;o-vazio.
+Pela efici&ecirc;ncia de \(z\), temos \(U\cap P=\emptyset\): se \(x=v\cdot z'\in U\), ent&atilde;o
+\(v\cdot z'\) domina estritamente \(v\cdot z\). Pelo teorema de Hahn&ndash;Banach na forma de
+separa&ccedil;&atilde;o entre um convexo aberto e um convexo (Teorema 2 da Se&ccedil;&atilde;o II),
+existem um funcional linear n&atilde;o-nulo \(f:\mathbb R^{n}\to\mathbb R\) e um escalar \(\alpha\) com
+\(f(x)&lt;\alpha\le f(p)\) para todo \(x\in U\) e todo \(p\in P\). Escreva
+\(f(x)=\sum_{i}\ell_{i}x_{i}\). Como \(p^{*}\in P\), temos \(\alpha\le f(p^{*})\); e como
+\(p^{*}+\varepsilon\mathbf 1\in U\) para todo \(\varepsilon&gt;0\) e \(f\) &eacute; cont&iacute;nuo, obtemos
+\(f(p^{*})\le\alpha\). Logo \(f(p^{*})=\alpha\).</p>
+<p><strong>Passo 3 (os pesos).</strong>
+Afirmamos que \(\ell_{i}\le 0\) para todo \(i\). De fato, \(f(\mathbf 1)&lt;0\): como
+\(p^{*}+\mathbf 1\in U\), \(f(p^{*})+f(\mathbf 1)=f(p^{*}+\mathbf 1)&lt;\alpha=f(p^{*})\), donde
+\(f(\mathbf 1)&lt;0\). Se algum \(\ell_{k}&gt;0\), tome \(t&gt;-f(\mathbf 1)/\ell_{k}\). Ent&atilde;o
+\(p^{*}+\mathbf 1+t e_{k}\in U\), mas
+\(f(p^{*}+\mathbf 1+t e_{k})=f(p^{*})+f(\mathbf 1)+t\ell_{k}&gt;f(p^{*})=\alpha\), contradizendo
+\(f(x)&lt;\alpha\) para \(x\in U\). Logo \(\ell\le 0\). Como \(\sum_{i}\ell_{i}=f(\mathbf 1)&lt;0\),
+existe \(i\) com \(\ell_{i}&lt;0\). Ponha \(w_{i}=-\ell_{i}\ge 0\); ent&atilde;o \(w\neq 0\). Para todo
+\(z'\), como \(v\cdot z'\in P\), temos \(f(v\cdot z')\ge\alpha=f(v\cdot z)\), isto &eacute;,
+\(\sum_{i}\ell_{i}v_{i}\cdot z'\ge\sum_{i}\ell_{i}v_{i}\cdot z\), ou seja,
+\(\sum_{i}w_{i}v_{i}\cdot z'\le\sum_{i}w_{i}v_{i}\cdot z\). Portanto \(z\) &eacute; maximizador
+ponderado.&nbsp;\(\blacksquare\)</p>
+</div>
+
+<h3>C.&ensp;Equil&iacute;brio de Lindahl e os teoremas do bem-estar</h3>
+<p>Um <em>pre&ccedil;o de Lindahl</em> &eacute; um pre&ccedil;o personalizado \(p_{i}:A\to\mathbb R\) por
+agente. A forma que emerge da dualidade &eacute; ponderada pelas utilidades marginais da renda
+\(w_{i}\).</p>
+<div class="definition">
+<p><span class="label">Defini&ccedil;&atilde;o 2 (equil&iacute;brio de Lindahl ponderado).</span>
+\((z,p)\) &eacute; um <em>equil&iacute;brio de Lindahl ponderado</em> se:
+(i)&ensp;\(z\in\Delta(A)\);
+(ii)&ensp;para todo \(i\) e todo \(z'\in\Delta(A)\),
+\(w_{i}\,v_{i}\cdot z'-p_{i}\cdot z'\le w_{i}\,v_{i}\cdot z-p_{i}\cdot z\);
+(iii)&ensp;para todo \(a\in A\), \(\sum_{i}p_{i}(a)\le 0\);
+(iv)&ensp;para todo \(i\), \(p_{i}\cdot z=0\).</p>
+</div>
+<div class="lemma">
+<p><span class="label">Lema 1.</span>
+Para \(z\in\Delta(A)\), o pre&ccedil;o expl&iacute;cito \(p_{i}(a)=w_{i}\,(v_{i}(a)-v_{i}\cdot z)\)
+satisfaz \(p_{i}\cdot z=0\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+\[
+\small
+\begin{gathered}
+p_{i}\cdot z=\sum_{a}w_{i}\bigl(v_{i}(a)-v_{i}\cdot z\bigr)z_{a}\\
+=w_{i}\Bigl(\sum_{a}v_{i}(a)z_{a}-(v_{i}\cdot z)\sum_{a}z_{a}\Bigr)\\
+=w_{i}(v_{i}\cdot z-v_{i}\cdot z)=0,
+\end{gathered}
+\]
+pois \(\sum_{a}z_{a}=1\).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 2 (segundo teorema do bem-estar).</span>
+Se \(z\) &eacute; maximizador ponderado com pesos \(w\), ent&atilde;o existe \(p\) tal que \((z,p)\)
+&eacute; um equil&iacute;brio de Lindahl ponderado, a saber
+\(p_{i}(a)=w_{i}(v_{i}(a)-v_{i}\cdot z)\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span> <strong>Passo 1.</strong>
+(i) &eacute; dado. (iv) &eacute; o Lema 1. <strong>Passo 2.</strong> Para (ii), para todo \(z'\in\Delta(A)\),
+\[
+\small
+\begin{gathered}
+p_{i}\cdot z'=w_{i}\sum_{a}\bigl(v_{i}(a)-v_{i}\cdot z\bigr)z'_{a}\\
+=w_{i}\bigl(v_{i}\cdot z'-v_{i}\cdot z\bigr),
+\end{gathered}
+\tag{11}
+\]
+logo \(w_{i}v_{i}\cdot z'-p_{i}\cdot z'=w_{i}v_{i}\cdot z\), independente de \(z'\), donde vale (ii) com
+igualdade. <strong>Passo 3.</strong> Para (iii), para todo \(a\in A\), denotando por \(\delta_{a}\) a massa pontual em \(a\),
+\[
+\small
+\begin{aligned}
+\sum_{i}p_{i}(a)&=\sum_{i}w_{i}v_{i}(a)-\sum_{i}w_{i}v_{i}\cdot z\\
+&=\sum_{i}w_{i}v_{i}\cdot\delta_{a}-\sum_{i}w_{i}v_{i}\cdot z\le 0,
+\end{aligned}
+\tag{12}
+\]
+pois \(z\) maximiza a soma ponderada sobre \(\Delta(A)\).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 3 (primeiro teorema do bem-estar).</span>
+Se \((z,p)\) &eacute; um equil&iacute;brio de Lindahl ponderado com \(w\gg 0\), ent&atilde;o \(z\) &eacute;
+eficiente.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Seja \(z'\) com \(v_{i}\cdot z\le v_{i}\cdot z'\) para todo \(i\). Por (ii) e (iv),
+\(w_{i}v_{i}\cdot z'-p_{i}\cdot z'\le w_{i}v_{i}\cdot z-p_{i}\cdot z=w_{i}v_{i}\cdot z\). Somando em \(i\),
+\[
+\sum_{i}w_{i}v_{i}\cdot z'-\sum_{i}p_{i}\cdot z'\le\sum_{i}w_{i}v_{i}\cdot z . \tag{13}
+\]
+Mas \(\sum_{i}p_{i}\cdot z'=\sum_{a}(\sum_{i}p_{i}(a))z'_{a}\le 0\) por (iii) e \(z'_{a}\ge 0\). Logo
+\(\sum_{i}w_{i}v_{i}\cdot z'\le\sum_{i}w_{i}v_{i}\cdot z\). Por outro lado, \(z'\) domina fracamente \(z\)
+e \(w\gg 0\), logo \(\sum_{i}w_{i}v_{i}\cdot z\le\sum_{i}w_{i}v_{i}\cdot z'\). As duas desigualdades d&atilde;o a
+igualdade, e o argumento estrito de (i) do Teorema 1 (usando \(w\gg 0\)) conclui \(v\cdot z=v\cdot z'\).
+Portanto \(z\) &eacute; eficiente.&nbsp;\(\blacksquare\)</p>
+</div>
+
+<h3>D.&ensp;Equil&iacute;brio correlacionado e bem-estar com incentivos</h3>
+<p>Especializemos \(A=M^{n}\), com \(M=\{1,\dots,m\}\), de modo que um resultado puro &eacute; um perfil de
+a&ccedil;&otilde;es \(p=(p_{1},\dots,p_{n})\). Escreva \(p[i\mapsto d_{i}]\) para o perfil obtido trocando a
+a&ccedil;&atilde;o do jogador \(i\) por \(d_{i}\).</p>
+<div class="definition">
+<p><span class="label">Defini&ccedil;&atilde;o 3 (equil&iacute;brio correlacionado).</span>
+\(z\in\Delta(M^{n})\) &eacute; um <em>equil&iacute;brio correlacionado</em> (CE) se, para todo jogador
+\(i\) e todos \(a_{i},d_{i}\in M\),
+\[
+\small
+\begin{gathered}
+\mathrm{IC}_{i}(a_{i},d_{i};z):=\sum_{p\in M^{n}:\,p_{i}=a_{i}}\\
+\qquad\bigl(v_{i}(p[i\mapsto d_{i}])-v_{i}(p)\bigr)\,z_{p}\ \le\ 0 .
+\end{gathered}
+\tag{14}
+\]
+</p>
+</div>
+<p>A interpreta&ccedil;&atilde;o &eacute; a do mediador de Myerson: um mediador sorteia um perfil
+\(p\sim z\) e recomenda privadamente a a&ccedil;&atilde;o \(p_{i}\) a cada jogador \(i\); a condi&ccedil;&atilde;o
+acima diz que, condicionado a receber a recomenda&ccedil;&atilde;o \(a_{i}\), o jogador \(i\) n&atilde;o ganha
+desviando para \(d_{i}\).</p>
+<p>A exist&ecirc;ncia de equil&iacute;brios correlacionados pode ser demonstrada diretamente por dualidade
+linear [6], [7].</p>
+
+<div class="lemma">
+<p><span class="label">Lema 2 (termo de incentivo).</span>
+Se \(z\) &eacute; um CE e \(\alpha_{i}(d_{i}\mid a_{i})\ge 0\) para todo \(i,a_{i},d_{i}\), ent&atilde;o
+\(\sum_{i,a_{i},d_{i}}\alpha_{i}(d_{i}\mid a_{i})\,\mathrm{IC}_{i}(a_{i},d_{i};z)\le 0\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Imediato: cada \(\mathrm{IC}_{i}(a_{i},d_{i};z)\le 0\) por defini&ccedil;&atilde;o de CE, e multiplicar por
+\(\alpha\ge 0\) preserva a n&atilde;o-positividade.&nbsp;\(\blacksquare\)</p>
+</div>
+
+<div class="lemma">
+<p><span class="label">Lema 3 (folga complementar dos incentivos).</span>
+Se \(z\) &eacute; um CE que maximiza \(\sum_{i}w_{i}v_{i}\cdot z\) sobre o conjunto dos CEs, ent&atilde;o
+existem \(\alpha_{i}(d_{i}\mid a_{i})\ge 0\) tais que
+\(\alpha_{i}(d_{i}\mid a_{i})\cdot\mathrm{IC}_{i}(a_{i},d_{i};z)=0\) para todo \(i,a_{i},d_{i}\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Formulamos o problema do planejador como um PL. As vari&aacute;veis s&atilde;o \(z\in\mathbb R^{M^{n}}\);
+as restri&ccedil;&otilde;es s&atilde;o \(-\mathrm{IC}_{i}(a_{i},d_{i};z)\ge 0\) (isto &eacute;,
+\(\mathrm{IC}_{i}\le 0\)) para todo \(i,a_{i},d_{i}\), juntamente com as duas restri&ccedil;&otilde;es de
+simplexo \(\sum_{p}z_{p}\ge 1\) e \(-\sum_{p}z_{p}\ge -1\), e \(z\ge 0\). O objetivo &eacute; minimizar
+\(-\sum_{i}w_{i}v_{i}\cdot z\) (equivalente a maximizar a soma ponderada). Por hip&oacute;tese, \(z\) &eacute;
+vi&aacute;vel (pois &eacute; CE) e &oacute;timo. Aplicando a folga complementar (Teorema 4 da
+Se&ccedil;&atilde;o II) a este PL, a vari&aacute;vel dual \(\alpha_{i}(d_{i}\mid a_{i})\ge 0\) associada
+&agrave; restri&ccedil;&atilde;o \(-\mathrm{IC}_{i}(a_{i},d_{i};z)\ge 0\) satisfaz a condi&ccedil;&atilde;o de
+folga complementar \(\alpha_{i}(d_{i}\mid a_{i})\cdot(-\mathrm{IC}_{i}(a_{i},d_{i};z))=0\), isto &eacute;,
+\(\alpha_{i}(d_{i}\mid a_{i})\cdot\mathrm{IC}_{i}(a_{i},d_{i};z)=0\).&nbsp;\(\blacksquare\)</p>
+</div>
+
+<div class="definition">
+<p><span class="label">Defini&ccedil;&atilde;o 4 (equil&iacute;brio de Lindahl com CE).</span>
+\((z,p)\) &eacute; um <em>equil&iacute;brio de Lindahl do jogo com equil&iacute;brio correlacionado</em> se
+\(z\) &eacute; um CE, e valem (ii) e (iv) da Defini&ccedil;&atilde;o 2, com a condi&ccedil;&atilde;o do
+ofertante restrita aos CEs: \(\sum_{i}p_{i}\cdot z'\le 0\) para todo CE \(z'\).</p>
+</div>
+
+<div class="theorem">
+<p><span class="label">Teorema 4 (bem-estar com incentivos).</span>
+(i)&ensp;Se \(z\) &eacute; um CE que maximiza \(\sum_{i}w_{i}v_{i}\cdot z\) sobre os CEs, ent&atilde;o
+existe \(p\) com \((z,p)\) equil&iacute;brio de Lindahl com CE, a saber
+\(p_{i}(a)=w_{i}(v_{i}(a)-v_{i}\cdot z)\). (ii)&ensp;Se \((z,p)\) &eacute; equil&iacute;brio de Lindahl com
+CE e \(w\gg 0\), ent&atilde;o \(z\) &eacute; eficiente dentro do conjunto dos CEs (n&atilde;o existe CE \(z'\)
+que o domine fracamente e melhore algu&eacute;m estritamente).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+(i)&ensp;Id&ecirc;ntica &agrave; do Teorema 2, com (iii) agora sobre CEs: para todo CE \(z'\),
+\(\sum_{i}p_{i}\cdot z'=\sum_{i}w_{i}v_{i}\cdot z'-\sum_{i}w_{i}v_{i}\cdot z\le 0\), pois \(z\) maximiza a
+soma ponderada sobre os CEs. (ii)&ensp;Id&ecirc;ntica &agrave; do Teorema 3, com \(z'\) restrito aos CEs
+e a conclus&atilde;o de n&atilde;o-domina&ccedil;&atilde;o dentro do conjunto dos CEs.&nbsp;\(\blacksquare\)</p>
+</div>
+
+<h3>E.&ensp;Monop&oacute;lio e racionalidade individual</h3>
+<p>Um ofertante monopolista de equil&iacute;brio correlacionado cobra um pre&ccedil;o personalizado regulado por
+\(\beta&gt;0\). Sejam \(\bar v_{i}=\max_{a}v_{i}(a)\) o maior payoff puro do agente \(i\), e
+\[
+\small
+\begin{gathered}
+I_{i}=\beta\,(\bar v_{i}-v_{i}\cdot z),\\
+p_{i}(a)=v_{i}(a)-v_{i}\cdot z+I_{i}
+\end{gathered}
+\tag{15}
+\]
+a receita extra&iacute;da e o pre&ccedil;o de monop&oacute;lio. Note que \(p_{i}\cdot z=I_{i}\): a receita
+&eacute; exatamente o pre&ccedil;o cobrado em expectativa.</p>
+<div class="theorem">
+<p><span class="label">Teorema 5 (monop&oacute;lio implementa o pior CE).</span>
+Para \(\beta&gt;0\), maximizar a receita total \(\sum_{i}I_{i}\) &eacute; equivalente a minimizar
+\(\sum_{i}v_{i}\cdot z\), isto &eacute;, a implementar o <em>pior</em> equil&iacute;brio correlacionado para os
+consumidores.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+\[
+\small
+\begin{gathered}
+\sum_{i}I_{i}=\sum_{i}\beta(\bar v_{i}-v_{i}\cdot z)\\
+=\beta\Bigl(\sum_{i}\bar v_{i}-\sum_{i}v_{i}\cdot z\Bigr).
+\end{gathered}
+\tag{16}
+\]
+Como \(\beta&gt;0\) e \(\sum_{i}\bar v_{i}\) &eacute; constante (independe de \(z\)), maximizar
+\(\sum_{i}I_{i}\) &eacute; maximizar \(-\sum_{i}v_{i}\cdot z\), isto &eacute;, minimizar
+\(\sum_{i}v_{i}\cdot z\).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="proposition">
+<p><span class="label">Proposi&ccedil;&atilde;o 1 (racionalidade individual ativa).</span>
+Se a racionalidade individual &eacute; ativa para todos (isto &eacute;, \(v_{i}\cdot z-p_{i}\cdot z=0\), o
+que equivale a \(I_{i}=v_{i}\cdot z\)), ent&atilde;o a receita total &eacute; o excedente total:
+\(\sum_{i}I_{i}=\sum_{i}v_{i}\cdot z\), <em>crescente</em> na utilidade total, o oposto do Teorema 5.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+De \(p_{i}(a)=v_{i}(a)-v_{i}\cdot z+I_{i}\) e \(z\in\Delta(M^{n})\),
+\(p_{i}\cdot z=v_{i}\cdot z-v_{i}\cdot z+I_{i}=I_{i}\). Logo a IR ativa
+\(v_{i}\cdot z-p_{i}\cdot z=0\) equivale a \(v_{i}\cdot z=I_{i}\), e somando em \(i\) obtemos
+\(\sum_{i}I_{i}=\sum_{i}v_{i}\cdot z\).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="proposition">
+<p><span class="label">Proposi&ccedil;&atilde;o 2 (regula&ccedil;&atilde;o sob IR ativa).</span>
+Sob IR ativa para o agente \(i\) (isto &eacute;, \(I_{i}=v_{i}\cdot z\)), se \(\bar v_{i}-v_{i}\cdot z\neq 0\),
+ent&atilde;o
+\[
+\beta=\frac{\bar v_{i}}{\bar v_{i}-v_{i}\cdot z}-1 . \tag{17}
+\]
+</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+De \(I_{i}=v_{i}\cdot z\) e \(I_{i}=\beta(\bar v_{i}-v_{i}\cdot z)\), temos
+\(\beta(\bar v_{i}-v_{i}\cdot z)=v_{i}\cdot z\). Dividindo por \(\bar v_{i}-v_{i}\cdot z\neq 0\),
+\[
+\small
+\begin{aligned}
+\beta&=\frac{v_{i}\cdot z}{\bar v_{i}-v_{i}\cdot z}\\
+&=\frac{\bar v_{i}}{\bar v_{i}-v_{i}\cdot z}-\frac{\bar v_{i}-v_{i}\cdot z}{\bar v_{i}-v_{i}\cdot z}\\
+&=\frac{\bar v_{i}}{\bar v_{i}-v_{i}\cdot z}-1 .
+\end{aligned}
+\tag{18}
+\]
+&nbsp;\(\blacksquare\)</p>
+</div>
+
+<h3>F.&ensp;Renormaliza&ccedil;&atilde;o pela utilidade marginal da renda</h3>
+<p>A forma ponderada do equil&iacute;brio de Lindahl (que emerge da dualidade) &eacute; equivalente &agrave;
+forma n&atilde;o-ponderada pela renormaliza&ccedil;&atilde;o dos pre&ccedil;os \(p_{i}\mapsto p_{i}/w_{i}\);
+o peso \(w_{i}\) &eacute; a utilidade marginal da renda do agente \(i\).</p>
+<div class="theorem">
+<p><span class="label">Teorema 6 (renormaliza&ccedil;&atilde;o).</span>
+Para \(w\gg 0\), \((z,p)\) &eacute; equil&iacute;brio de Lindahl ponderado se, e somente se, \((z,p/w)\) &eacute;
+equil&iacute;brio de Lindahl n&atilde;o-ponderado com a condi&ccedil;&atilde;o do ofertante ponderada por
+\(w\), isto &eacute;, em que o agente \(i\) maximiza \(v_{i}\cdot z-(p_{i}/w_{i})\cdot z\) e o ofertante
+satisfaz \(\sum_{i}w_{i}\,(p_{i}/w_{i})(a)=\sum_{i}p_{i}(a)\le 0\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Para todo \(z'\), a utilidade l&iacute;quida ponderada &eacute;
+\[
+w_{i}v_{i}\cdot z'-p_{i}\cdot z'=w_{i}\Bigl(v_{i}\cdot z'-(p_{i}/w_{i})\cdot z'\Bigr), \tag{19}
+\]
+pois \((p_{i}/w_{i})\cdot z'=(p_{i}\cdot z')/w_{i}\) (por \(w_{i}\neq 0\)). Multiplicar por \(w_{i}&gt;0\) n&atilde;o
+altera a maximiza&ccedil;&atilde;o. A condi&ccedil;&atilde;o do ofertante
+\(\sum_{i}w_{i}(p_{i}/w_{i})(a)=\sum_{i}p_{i}(a)\le 0\) coincide com (iii), e
+\((p_{i}/w_{i})\cdot z=0\iff p_{i}\cdot z=0\).&nbsp;\(\blacksquare\)</p>
+</div>
+</section>
+
+<section id="planificacao">
+<h2>IV.&ensp;Planifica&ccedil;&atilde;o direta: Leontief, valora&ccedil;&otilde;es objetivamente determinadas e a cadeia de demandas</h2>
+
+<h3>A.&ensp;O modelo de Leontief e as valora&ccedil;&otilde;es objetivamente determinadas</h3>
+<p>H&aacute; \(n\) mercadorias. A matriz de coeficientes t&eacute;cnicos \(A=(a_{ij})\) [13] tem
+\(a_{ij}\ge 0\) igual &agrave; quantidade da mercadoria \(i\) necess&aacute;ria para produzir uma
+unidade da mercadoria \(j\). Os tempos de trabalho diretos s&atilde;o \(t=(t_{i})\) com
+\(t_{i}\ge 0\), e a demanda final &eacute; \(y=(y_{i})\). A matriz de Leontief &eacute;
+\(L=I-A\), onde \(I\) &eacute; a identidade.</p>
+<div class="definition">
+<p><span class="label">Defini&ccedil;&atilde;o 1 (produ&ccedil;&atilde;o e valora&ccedil;&otilde;es).</span>
+A <em>produ&ccedil;&atilde;o total</em> que atende a demanda final &eacute; \(x=L^{-1}y\). O
+<em>esfor&ccedil;o de trabalho total</em> &eacute; \(H=t\cdot x=\sum_{i}t_{i}x_{i}\), e as
+<em>valora&ccedil;&otilde;es objetivamente determinadas</em> (ODV, ou pre&ccedil;os-trabalho) s&atilde;o o
+vetor-linha \(p=t^{\top}L^{-1}\), isto &eacute;, \(p_{j}=\sum_{i}t_{i}(L^{-1})_{ij}\), o trabalho
+total (direto e indireto) incorporado numa unidade da mercadoria \(j\).</p>
+</div>
+<div class="proposition">
+<p><span class="label">Proposi&ccedil;&atilde;o 1.</span>
+(i)&ensp;\(L x=y\), isto &eacute;, \(x=A x+y\): a produ&ccedil;&atilde;o bruta iguala a demanda
+intermedi&aacute;ria mais a demanda final. (ii)&ensp;\(H=p\cdot y\): o esfor&ccedil;o total &eacute; o produto
+das valora&ccedil;&otilde;es pela cesta de demanda final.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+(i)&ensp;\(Lx=(I-A)L^{-1}y=y\). (ii)&ensp;\(H=t^{\top}x=t^{\top}L^{-1}y=(t^{\top}L^{-1})\cdot y=p\cdot y\).&nbsp;\(\blacksquare\)</p>
+</div>
+<p>O resultado central desta subse&ccedil;&atilde;o &eacute; que os ODVs s&atilde;o, literalmente, a
+solu&ccedil;&atilde;o dual do programa linear do planejador.</p>
+<div class="theorem">
+<p><span class="label">Teorema 1 (o ODV &eacute; o dual do LP do planejador).</span>
+Suponha \(L=I-A\) invert&iacute;vel, \(t\ge 0\), \(L^{-1}\ge 0\) (produtividade) e
+\(L^{-1}y&gt;0\) (estritamente produtiva). Ent&atilde;o existe \(u\in\mathbb R^{n}_{+}\), o ODV, tal que
+\[
+\small
+\begin{gathered}
+u_{i}=t_{i}+\sum_{k}a_{ki}\,u_{k}\quad\forall i,\\
+\text{isto &eacute;,}\qquad (I-A)^{\top}u=t .
+\end{gathered}
+\tag{20}
+\]
+</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span> <strong>Passo 1.</strong>
+Considere o programa linear do planejador
+\[
+\min_{x\ge 0}\ t^{\top}x \qquad\text{sujeito a}\qquad (I-A)x\ge y . \tag{21}
+\]
+<strong>Passo 2.</strong> Ponha \(x^{*}=L^{-1}y\). Pela Proposi&ccedil;&atilde;o 1(i), \(Lx^{*}=y\), logo \(x^{*}\) &eacute;
+vi&aacute;vel; e &eacute; &oacute;timo: para todo \(z\) vi&aacute;vel, \(y\le Lz\), e como
+\(L^{-1}\ge 0\), multiplicar por \(L^{-1}\) d&aacute; \(x^{*}=L^{-1}y\le L^{-1}Lz=z\), e como
+\(t\ge 0\), \(t^{\top}x^{*}\le t^{\top}z\). <strong>Passo 3.</strong> Pela dualidade forte (Teorema 3 da Se&ccedil;&atilde;o II),
+existe um dual-&oacute;timo \(u\ge 0\) com \(u^{\top}L\le t^{\top}\) e valores iguais. <strong>Passo 4.</strong> Pela
+folga complementar (Teorema 4 da Se&ccedil;&atilde;o II, forma de coluna),
+\[
+\bigl(t_{j}-(u^{\top}L)_{j}\bigr)\,x^{*}_{j}=0 \quad\forall j . \tag{22}
+\]
+<strong>Passo 5.</strong> Como \(x^{*}_{j}=(L^{-1}y)_{j}&gt;0\), obtemos \(t_{j}=(u^{\top}L)_{j}=u_{j}-\sum_{i}a_{ij}u_{i}\),
+isto &eacute;, \(u_{j}=t_{j}+\sum_{i}a_{ij}u_{i}\), que &eacute; exatamente
+\((I-A)^{\top}u=t\).&nbsp;\(\blacksquare\)</p>
+</div>
+<p>A condi&ccedil;&atilde;o \((I-A)^{\top}u=t\) afirma que cada \(u_{i}\) iguala o trabalho direto
+\(t_{i}\) mais o trabalho indireto \(\sum_{k}a_{ki}u_{k}\) incorporado nos insumos do bem \(i\): os
+ODVs s&atilde;o objetivamente determinados, sem par&acirc;metro livre, em contraste com os pesos
+renormaliz&aacute;veis do Teorema 6 da Se&ccedil;&atilde;o III.</p>
+
+<h3>B.&ensp;A cadeia de demandas: Lagrangiana e condi&ccedil;&otilde;es KKT</h3>
+<p>A cadeia de demandas formula o mesmo sistema de forma bilateral: para cada enlace \(i\to j\), o
+fornecimento \(s_{ij}\) deve atender &agrave; demanda t&eacute;cnica \(a_{ij}x_{j}\) do bem \(i\) para
+produzir \(x_{j}\) unidades do bem \(j\). Adotamos a dire&ccedil;&atilde;o consistente
+\(s_{ij}\ge a_{ij}x_{j}\) (a que torna o modelo equivalente ao LP-IO). Sejam \(\lambda_{i}\) o
+multiplicador da restri&ccedil;&atilde;o de produ&ccedil;&atilde;o, \(\mu_{ij}\) o da restri&ccedil;&atilde;o
+bilateral, \(\sigma_{i}\) a folga de produ&ccedil;&atilde;o e \(\tau_{ij}=s_{ij}-a_{ij}x_{j}\) a folga
+de fornecimento. A Lagrangiana &eacute;
+\[
+\small
+\begin{aligned}
+\mathcal L=\sum_{i}t_{i}x_{i}
+  &-\sum_{i}\lambda_{i}\Bigl(x_{i}-y_{i}-\sum_{j}s_{ij}-\sigma_{i}\Bigr)\\
+  &-\sum_{i,j}\mu_{ij}\bigl(s_{ij}-a_{ij}x_{j}-\tau_{ij}\bigr).
+\end{aligned}
+\tag{23}
+\]
+As condi&ccedil;&otilde;es de primeira ordem s&atilde;o
+\[
+\small
+\begin{gathered}
+\frac{\partial\mathcal L}{\partial x_{i}}=t_{i}-\lambda_{i}+\sum_{k}\mu_{ki}a_{ki}=0,\\
+\frac{\partial\mathcal L}{\partial s_{ij}}=\lambda_{i}-\mu_{ij}=0,
+\end{gathered}
+\tag{24}
+\]
+juntamente com as folgas, a viabilidade dual (\(\lambda,\mu\ge 0\)), a viabilidade primal
+(\(a_{ij}x_{j}\le s_{ij}\)) e a complementaridade (\(\lambda_{i}\sigma_{i}=0\),
+\(\mu_{ij}\tau_{ij}=0\)).</p>
+
+<div class="theorem">
+<p><span class="label">Teorema 2 (n&atilde;o h&aacute; excesso de fornecimento).</span>
+Num ponto que satisfaz as condi&ccedil;&otilde;es KKT com \(t_{i}&gt;0\) e \(a_{ij}\ge 0\) para todo
+\(i,j\), vale \(\tau_{ij}=0\) em todo enlace, isto &eacute;, \(s_{ij}=a_{ij}x_{j}\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Suponha, por absurdo, \(\tau_{ij}\neq 0\). Por viabilidade primal, \(\tau_{ij}=s_{ij}-a_{ij}x_{j}\ge 0\),
+logo \(\tau_{ij}&gt;0\). Por complementaridade, \(\mu_{ij}\tau_{ij}=0\) d&aacute; \(\mu_{ij}=0\), e
+por \(\partial\mathcal L/\partial s_{ij}=0\) obtemos \(\lambda_{i}=\mu_{ij}=0\). Mas
+\(\partial\mathcal L/\partial x_{i}=0\) d&aacute; \(t_{i}-\lambda_{i}+\sum_{k}\mu_{ki}a_{ki}=0\),
+isto &eacute;, \(\lambda_{i}=t_{i}+\sum_{k}\mu_{ki}a_{ki}\). Como \(t_{i}&gt;0\) e
+\(\mu_{ki}a_{ki}\ge 0\), segue \(\lambda_{i}&gt;0\), contradizendo \(\lambda_{i}=0\).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="corollary">
+<p><span class="label">Corol&aacute;rio 1 (satisfa&ccedil;&atilde;o plena).</span>
+Nas hip&oacute;teses do Teorema 2, para todo enlace com \(a_{ij}x_{j}\neq 0\), a satisfa&ccedil;&atilde;o
+\(\bar\lambda_{ij}=a_{ij}x_{j}/s_{ij}\) &eacute; \(1\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Do Teorema 2, \(s_{ij}=a_{ij}x_{j}\), logo \(\bar\lambda_{ij}=1\).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 3 (recupera&ccedil;&atilde;o primal e dual).</span>
+Das condi&ccedil;&otilde;es de primeira ordem e da satisfa&ccedil;&atilde;o plena:
+(i)&ensp;\(\lambda_{i}=t_{i}+\sum_{k}a_{ki}\lambda_{k}\), isto &eacute;, \((I-A)^{\top}\lambda=t\) (a
+condi&ccedil;&atilde;o ODV); (ii)&ensp;\(x_{i}=y_{i}+\sum_{j}a_{ij}x_{j}\), isto &eacute;,
+\((I-A)x=y\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+(i)&ensp;De \(\partial\mathcal L/\partial s_{ki}=0\), temos \(\mu_{ki}=\lambda_{k}\). Substituindo em
+\(\partial\mathcal L/\partial x_{i}=0\): \(t_{i}-\lambda_{i}+\sum_{k}\lambda_{k}a_{ki}=0\), logo
+\(\lambda_{i}=t_{i}+\sum_{k}a_{ki}\lambda_{k}\). (ii)&ensp;Da condi&ccedil;&atilde;o de produ&ccedil;&atilde;o
+\(x_{i}-y_{i}-\sum_{j}s_{ij}-\sigma_{i}=0\) (a folga de produ&ccedil;&atilde;o &eacute; nula,
+\(\sigma_{i}=0\)) e do Teorema 2 (\(s_{ij}=a_{ij}x_{j}\)), obtemos \(x_{i}=y_{i}+\sum_{j}a_{ij}x_{j}\).&nbsp;\(\blacksquare\)</p>
+</div>
+<p>Assim, a cadeia de demandas recupera, no &oacute;timo, exatamente o par primal/dual de Leontief:
+\((I-A)x=y\) e \((I-A)^{\top}\lambda=t\). A formula&ccedil;&atilde;o bilateral &eacute; equivalente ao
+LP-IO:</p>
+<div class="theorem">
+<p><span class="label">Teorema 4 (equival&ecirc;ncia das formula&ccedil;&otilde;es).</span>
+Para \(a\ge 0\), um vetor \(x\) &eacute; vi&aacute;vel no LP-IO (\(x\ge y+Ax\), \(x\ge 0\)) se, e
+somente se, existe um fornecimento \(s\ge 0\) com \(s_{ij}\ge a_{ij}x_{j}\) e
+\(x_{i}\ge y_{i}+\sum_{j}s_{ij}\) (viabilidade bilateral).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+(\(\Rightarrow\)) Dado \(x\) vi&aacute;vel, tome \(s_{ij}=a_{ij}x_{j}\ge 0\); ent&atilde;o
+\(x_{i}\ge y_{i}+\sum_{j}a_{ij}x_{j}=y_{i}+\sum_{j}s_{ij}\). (\(\Leftarrow\)) Dado \(s\) com
+\(x_{i}\ge y_{i}+\sum_{j}s_{ij}\) e \(s_{ij}\ge a_{ij}x_{j}\), ent&atilde;o
+\(x_{i}\ge y_{i}+\sum_{j}s_{ij}\ge y_{i}+\sum_{j}a_{ij}x_{j}\).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 5 (valor &oacute;timo sob produtividade).</span>
+Suponha \(t\ge 0\) e \(L^{-1}\ge 0\). Ent&atilde;o, para todo \(x\) vi&aacute;vel,
+\(t^{\top}x^{*}\le t^{\top}x\), onde \(x^{*}=L^{-1}y\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Para \(x\) vi&aacute;vel, \(y\le Lx\); multiplicando por \(L^{-1}\ge 0\), \(x^{*}=L^{-1}y\le x\), e
+por \(t\ge 0\), \(t^{\top}x^{*}\le t^{\top}x\).&nbsp;\(\blacksquare\)</p>
+</div>
+
+<h3>C.&ensp;Fechamento din&acirc;mico e converg&ecirc;ncia</h3>
+<p>Sejam \(H\) o esfor&ccedil;o total socialmente necess&aacute;rio, \(L\) o n&uacute;mero de
+trabalhadores e \(J\) a jornada de trabalho. O <em>gap reprodutivo</em> &eacute;
+\[
+e(H,L,J)=H-L\,J . \tag{25}
+\]
+No plano est&aacute;tico, o teto legal \(J^{*}=H/L\) anula o gap: \(e(H,L,H/L)=0\), e
+\(e=0\iff H=LJ\). A m&aacute;quina de estados produz uma din&acirc;mica monot&ocirc;nica (o leil&atilde;o
+reduz o lance em horas, logo \(H\) n&atilde;o cresce):</p>
+<div class="definition">
+<p><span class="label">Defini&ccedil;&atilde;o 2 (din&acirc;mica monot&ocirc;nica).</span>
+A sequ&ecirc;ncia de esfor&ccedil;os \((H(t))_{t\in\mathbb N}\) &eacute; <em>monot&ocirc;nica
+n&atilde;o-crescente</em> se \(H(t+1)\le H(t)\) para todo \(t\), e \(H(t)&gt;0\) para todo \(t\).</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 6 (converg&ecirc;ncia mon&oacute;tona).</span>
+Toda sequ&ecirc;ncia n&atilde;o-crescente e limitada inferiormente em \(\mathbb R\) converge.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Uma sequ&ecirc;ncia mon&oacute;tona n&atilde;o-crescente limitada inferiormente converge para o seu
+&iacute;nfimo, pela completude de \(\mathbb R\) (todo conjunto limitado inferiormente tem &iacute;nfimo,
+e a monotonia garante que a sequ&ecirc;ncia se aproxima dele).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 7 (o gap tende a zero).</span>
+Se \(H(t)\to H_{\lim}\) e a jornada &eacute; escolhida informadamente como
+\(J=H_{\lim}/L\) (com \(L\neq 0\)), ent&atilde;o \(e(H(t),L,J)\to 0\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+\(e(H(t),L,H_{\lim}/L)=H(t)-L(H_{\lim}/L)=H(t)-H_{\lim}\to 0\).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 8 (limite de pontos vi&aacute;veis &eacute; &oacute;timo).</span>
+Se a produ&ccedil;&atilde;o &eacute; <em>justa</em> a cada instante (\(x(t)=y+S(t)\mathbf 1\), sem folga de
+produ&ccedil;&atilde;o), as sequ&ecirc;ncias \(x(t)\) e \(s(t)\) convergem a \(x_{\lim}\) e
+\(s_{\lim}\), e no limite a satisfa&ccedil;&atilde;o &eacute; plena (\((s_{\lim})_{ij}=a_{ij}(x_{\lim})_{j}\)),
+ent&atilde;o \(x_{\lim}=L^{-1}y\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Passando ao limite em \(x(t)_{i}=y_{i}+\sum_{j}s(t)_{ij}\) (continuidade da soma finita),
+\[
+(x_{\lim})_{i}=y_{i}+\sum_{j}(s_{\lim})_{ij}=y_{i}+\sum_{j}a_{ij}(x_{\lim})_{j}, \tag{26}
+\]
+isto &eacute;, \((I-A)x_{\lim}=y\), donde \(x_{\lim}=(I-A)^{-1}y\).&nbsp;\(\blacksquare\)</p>
+</div>
+<p>Por fim, a converg&ecirc;ncia da satisfa&ccedil;&atilde;o equivale &agrave; do gap: para um enlace com
+demanda \(c\neq 0\) e fornecimento \(s(t)\),
+\(\bar\lambda(t)=c/s(t)\to 1\iff\tau(t)=s(t)-c\to 0\). De fato, \(\bar\lambda(t)\to 1\) significa
+\(s(t)\to c\), e a diferen&ccedil;a \(s(t)-c\to 0\) &eacute; equivalente (por continuidade das
+opera&ccedil;&otilde;es em \(\mathbb R\)).</p>
+
+<h3>D.&ensp;A m&aacute;quina de estados</h3>
+<p>O protocolo de planifica&ccedil;&atilde;o &eacute; uma m&aacute;quina de estados com seis estados
+\(s_{1},\dots,s_{6}\) (solicitada, aceita produ&ccedil;&atilde;o, produzida/enviada, recebida, horas
+liberadas, recusada) e cinco a&ccedil;&otilde;es (aceitar, recusar, enviar, confirmar, liberar), com a
+fun&ccedil;&atilde;o de transi&ccedil;&atilde;o \(\delta\). Dois componentes s&atilde;o essenciais e ser&atilde;o
+interpretados como mecanismos na Se&ccedil;&atilde;o V:</p>
+<p><em>O handshake.</em> A remunera&ccedil;&atilde;o \(q\cdot t\) (quantidade \(q\) vezes o tempo de
+trabalho \(t\)) s&oacute; &eacute; liberada no estado \(s_{5}\), alcan&ccedil;&aacute;vel somente ap&oacute;s a
+confirma&ccedil;&atilde;o de recebimento (\(s_{3}\to s_{4}\to s_{5}\)). Formalmente,
+\(\mathrm{releaseValue}(q,t,\sigma)=q\cdot t\) se \(\sigma=s_{5}\), e \(0\) caso contr&aacute;rio.</p>
+<p><em>O leil&atilde;o.</em> Quando uma ordem &eacute; criada sem produ&ccedil;&atilde;o pr&eacute;-alocada,
+as unidades apresentam lances em horas \(b_{c}\), e o <em>menor lance vence</em>:
+\(\mathrm{winningBid}(b)=\min_{c}b_{c}\).</p>
+</section>
+
+<section id="mecanismos">
+<h2>V.&ensp;A m&aacute;quina de estados como desenho de mecanismos</h2>
+
+<p>Apresentamos uma m&aacute;quina de estados composta de tr&ecirc;s mecanismos cl&aacute;ssicos do
+desenho de mecanismos, a partir da qual se demonstra que a quarta &acirc;ncora, a
+media&ccedil;&atilde;o, &eacute; o equil&iacute;brio correlacionado geral de Aumann, que subsume o CE
+de Ostroy&ndash;Song da Se&ccedil;&atilde;o III.</p>
+
+<h3>A.&ensp;O escrow (pagamento contingente &agrave; confirma&ccedil;&atilde;o)</h3>
+<p>O handshake \(s_{3}\to s_{4}\to s_{5}\) &eacute; um <em>mecanismo de escrow</em> [10]: a
+remunera&ccedil;&atilde;o &eacute; retida e s&oacute; liberada ap&oacute;s a confirma&ccedil;&atilde;o do
+recebimento. Formalmente, um fornecedor escolhe uma a&ccedil;&atilde;o \(d\in\{0,1\}\) (\(1=\)
+entregar) e um comprador escolhe \(c\in\{0,1\}\) (\(1=\) confirmar); o pagamento contingente &eacute;
+\[
+\mathrm{escrow}(q,t,d,c)=
+\begin{cases}q\cdot t,& d=1\ \text{e}\ c=1,\\ 0,& \text{caso contr&aacute;rio}.\end{cases} \tag{27}
+\]
+Este &eacute; exatamente o \(\mathrm{releaseValue}\) da m&aacute;quina: libera \(q\cdot t\) apenas no
+estado \(s_{5}\), alcan&ccedil;&aacute;vel somente pela confirma&ccedil;&atilde;o.</p>
+<div class="theorem">
+<p><span class="label">Teorema 1 (o escrow &eacute; incentivo-compat&iacute;vel).</span>
+Para \(q,t\ge 0\), no jogo em que o fornecedor recebe \(\mathrm{escrow}(q,t,d,c)\) e o comprador
+transfere essa quantia, a a&ccedil;&atilde;o &ldquo;entregar&rdquo; (\(d=1\)) domina fracamente
+&ldquo;reter&rdquo; (\(d=0\)) para o fornecedor: para toda confirma&ccedil;&atilde;o \(c\),
+\(\mathrm{escrow}(q,t,1,c)\ge\mathrm{escrow}(q,t,0,c)\).</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Sem entrega, \(\mathrm{escrow}(q,t,0,c)=0\). Com entrega,
+\(\mathrm{escrow}(q,t,1,c)=q\cdot t\) se \(c=1\), e \(0\) se \(c=0\); em ambos os casos &eacute;
+\(\ge 0\). Logo entregar nunca &eacute; pior que reter, e &eacute; estritamente melhor quando o
+comprador confirma (\(q\cdot t&gt;0\)). Isto &eacute; a &ldquo;compatibilidade de incentivos
+nativa&rdquo;: n&atilde;o h&aacute; trabalho-fantasma, pois sem entrega confirmada o pagamento &eacute;
+nulo.&nbsp;\(\blacksquare\)</p>
+</div>
+
+<h3>B.&ensp;O leil&atilde;o reverso de Vickrey</h3>
+<p>O &ldquo;menor lance vence&rdquo; &eacute; um leil&atilde;o de <em>procurement</em>: as unidades
+produtivas s&atilde;o fornecedores com custo privado \(c_{i}\) (em horas), e a ordem &eacute; adjudicada
+ao menor lance. Para que seja compat&iacute;vel com incentivos, a regra de pagamento correta &eacute; a de
+<em>Vickrey reverso</em> [9]: o vencedor recebe o <em>segundo menor</em> lance, e n&atilde;o o pr&oacute;prio.
+Sejam \(w(b)=\arg\min_{j}b_{j}\) o vencedor e \(\mathrm{SL}(b)=\min_{j\neq w(b)}b_{j}\) o segundo menor
+lance; a utilidade do fornecedor \(i\) &eacute;
+\[
+u_{i}(c,b)=
+\begin{cases}\mathrm{SL}(b)-c_{i},& i=w(b),\\ 0,& i\neq w(b).\end{cases} \tag{28}
+\]
+(Pagar o pr&oacute;prio lance &eacute; primeiro pre&ccedil;o reverso, que n&atilde;o &eacute;
+incentivo-compat&iacute;vel, como no leil&atilde;o de primeiro pre&ccedil;o usual.)</p>
+<div class="theorem">
+<p><span class="label">Teorema 2 (Vickrey reverso &eacute; incentivo-compat&iacute;vel).</span>
+Para todo fornecedor \(i\), todo perfil de lances \(b\) e todo custo verdadeiro \(c_{i}\), reportar
+o custo verdadeiro domina fracamente qualquer outro lance:
+\[
+u_{i}(c,b)\le u_{i}\bigl(c,\,b[i\mapsto c_{i}]\bigr). \tag{29}
+\]
+</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span> <strong>Passo 1.</strong>
+Fixe \(i\), o custo \(c_{i}\) e os lances dos demais; seja \(s=\min_{j\neq i}b_{j}\) o menor lance entre
+os oponentes (independente do lance de \(i\)). Se \(i\) vence, seu pagamento &eacute; exatamente
+\(s\), pois o segundo menor lance &eacute; o menor dentre os demais.</p>
+<p><strong>Passo 2.</strong> <em>Caso 1: \(i\) vence com \(b_{i}\).</em> Ent&atilde;o \(u_{i}(c,b)=s-c_{i}\). Se \(i\) tamb&eacute;m
+vence com o lance verdadeiro \(c_{i}\), recebe o mesmo \(s\), logo \(u_{i}(c,b[i\mapsto c_{i}])=s-c_{i}\).
+Se, ao contr&aacute;rio, \(i\) perde com \(c_{i}\), ent&atilde;o existe \(j\neq i\) com
+\(b_{j}\le c_{i}\), donde \(s=\min_{j\neq i}b_{j}\le c_{i}\), e \(u_{i}(c,b[i\mapsto c_{i}])=0\ge s-c_{i}=u_{i}(c,b)\).</p>
+<p><strong>Passo 3.</strong> <em>Caso 2: \(i\) perde com \(b_{i}\).</em> Ent&atilde;o \(u_{i}(c,b)=0\). Se \(i\) perde com
+\(c_{i}\), \(u_{i}(c,b[i\mapsto c_{i}])=0\). Se \(i\) vence com \(c_{i}\), ent&atilde;o
+\(c_{i}\le b_{j}\) para todo \(j\neq i\), donde \(c_{i}\le s\), e
+\(u_{i}(c,b[i\mapsto c_{i}])=s-c_{i}\ge 0=u_{i}(c,b)\). Em todos os casos a utilidade do lance verdadeiro
+&eacute; \(\ge\).&nbsp;\(\blacksquare\)</p>
+</div>
+<p>O leil&atilde;o da m&aacute;quina seleciona o vencedor \(\mathrm{winningBid}(b)=\min_{c}b_{c}\),
+que coincide com o \(w(b)\) acima (o lance do vencedor); a recomenda&ccedil;&atilde;o de pagamento do
+Teorema 2 &eacute; o segundo menor lance.</p>
+
+<h3>C.&ensp;O t&acirc;tonnement dirigido por pre&ccedil;os</h3>
+<p>O leil&atilde;o &ldquo;reduz \(H\) ao longo do tempo&rdquo; (a Eq. 14). Formalizamos essa din&acirc;mica
+como um operador de ajuste [11].</p>
+<div class="definition">
+<p><span class="label">Defini&ccedil;&atilde;o 1 (operador de t&acirc;tonnement).</span>
+Uma fun&ccedil;&atilde;o \(T:\mathbb R\to\mathbb R\) &eacute; um <em>operador de t&acirc;tonnement</em> se
+(i)&ensp;\(T(H)\le H\) para todo \(H\) (nunca aumenta) e (ii)&ensp;\(0\le H\) implica \(0\le T(H)\)
+(preserva n&atilde;o-negatividade).</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 3 (converg&ecirc;ncia do t&acirc;tonnement).</span>
+Se \(T\) &eacute; um operador de t&acirc;tonnement e \(H_{0}\ge 0\), ent&atilde;o a sequ&ecirc;ncia
+definida por \(H_{k+1}=T(H_{k})\) &eacute; n&atilde;o-crescente, limitada inferiormente e converge.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+Por (i), \(H_{k+1}=T(H_{k})\le H_{k}\), logo a sequ&ecirc;ncia &eacute; n&atilde;o-crescente. Por (ii) e
+\(H_{0}\ge 0\), indu&ccedil;&atilde;o d&aacute; \(H_{k}\ge 0\) para todo \(k\), logo &eacute; limitada
+inferiormente. A converg&ecirc;ncia segue do Teorema 6 da Se&ccedil;&atilde;o IV (converg&ecirc;ncia
+mon&oacute;tona).&nbsp;\(\blacksquare\)</p>
+</div>
+<p>O passo concreto dirigido pelo leil&atilde;o &eacute; \(\mathrm{auctionStep}(H,b)=\min\bigl(H,\,
+\mathrm{winningBid}(b)\bigr)\), que &eacute; um operador de t&acirc;tonnement quando os lances s&atilde;o
+n&atilde;o-negativos: \(\min(H,w)\le H\) (n&atilde;o aumenta), e \(0\le H\) e \(0\le w\) implicam
+\(0\le\min(H,w)\). Assim, a competi&ccedil;&atilde;o do leil&atilde;o faz o esfor&ccedil;o social
+\(H\) convergir, fechando o gap reprodutivo da Se&ccedil;&atilde;o IV-C.</p>
+
+<h3>D.&ensp;Media&ccedil;&atilde;o: o equil&iacute;brio correlacionado geral</h3>
+<p>Seja um jogo estrat&eacute;gico finito: jogadores \(i\in I\), cada um com conjunto finito de
+a&ccedil;&otilde;es \(S_{i}\), perfis \(S=\prod_{i}S_{i}\) e payoffs \(u_{i}:S\to\mathbb R\).</p>
+<div class="definition">
+<p><span class="label">Defini&ccedil;&atilde;o 2 (equil&iacute;brio correlacionado geral).</span>
+Uma distribui&ccedil;&atilde;o \(\mu\in\Delta(S)\) &eacute; um <em>equil&iacute;brio correlacionado</em> se,
+para todo jogador \(i\) e todos \(s_{i},s'_{i}\in S_{i}\),
+\[
+\small
+\begin{gathered}
+\sum_{s_{-i}}\mu(s_{i},s_{-i})(u_{i}(s'_{i},s_{-i})\\
+\qquad-u_{i}(s_{i},s_{-i}))\le 0 .
+\end{gathered}
+\tag{30}
+\]
+Um perfil puro \(\sigma\in S\) &eacute; um <em>equil&iacute;brio de Nash</em> se, para todo \(i\) e todo
+\(s'_{i}\), \(u_{i}(s'_{i},\sigma_{-i})\le u_{i}(\sigma)\).</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 4 (Nash &harr; CE degenerado).</span>
+Um perfil puro \(\sigma\) &eacute; equil&iacute;brio de Nash se, e somente se, a sua massa pontual
+\(\delta_{\sigma}\) &eacute; um equil&iacute;brio correlacionado.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+A condi&ccedil;&atilde;o de CE para \(\delta_{\sigma}\) &eacute;: para todo \(i,s_{i},s'_{i}\),
+\(\sum_{s_{-i}}\delta_{\sigma}(s_{i},s_{-i})(u_{i}(s'_{i},s_{-i})-u_{i}(s_{i},s_{-i}))\le 0\). A soma &eacute;
+n&atilde;o-nula apenas quando \(\sigma_{i}=s_{i}\), caso em que se reduz a
+\(u_{i}(s'_{i},\sigma_{-i})-u_{i}(\sigma_{i},\sigma_{-i})\le 0\), que &eacute; precisamente a condi&ccedil;&atilde;o
+de Nash (para todo \(i,s'_{i}\)).&nbsp;\(\blacksquare\)</p>
+</div>
+<div class="theorem">
+<p><span class="label">Teorema 5 (o mediador mistura).</span>
+O conjunto dos equil&iacute;brios correlacionados &eacute; convexo: se \(\mu,\nu\) s&atilde;o CEs e
+\(a,b\ge 0\) com \(a+b=1\), ent&atilde;o \(a\mu+b\nu\) &eacute; CE.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+A condi&ccedil;&atilde;o de CE &eacute; linear em \(\mu\): o funcional
+\(\mu\mapsto\sum_{s_{-i}}\mu(s_{i},s_{-i})(u_{i}(s'_{i},s_{-i})-u_{i}(s_{i},s_{-i}))\) &eacute; linear. O
+simplexo \(\Delta(S)\) &eacute; convexo, logo \(a\mu+b\nu\in\Delta(S)\); e cada funcional aplicado a
+\(a\mu+b\nu\) &eacute; \(a\) vezes o seu valor em \(\mu\) mais \(b\) vezes o valor em \(\nu\), ambos
+\(\le 0\).&nbsp;\(\blacksquare\)</p>
+</div>
+<p>Finalmente, o CE da Se&ccedil;&atilde;o III &eacute; um caso particular. Seja o <em>jogo
+retangular</em> com \(n\) jogadores, todos com o mesmo conjunto de a&ccedil;&otilde;es \(M=\{1,\dots,m\}\)
+e payoffs \(v_{i}:M^{n}\to\mathbb R\).</p>
+<div class="theorem">
+<p><span class="label">Teorema 6 (a ponte).</span>
+\(z\in\Delta(M^{n})\) &eacute; um equil&iacute;brio correlacionado no sentido da Defini&ccedil;&atilde;o 3 da
+Se&ccedil;&atilde;o III se, e somente se, &eacute; um equil&iacute;brio correlacionado geral do jogo
+retangular no sentido da Defini&ccedil;&atilde;o 2 acima.</p>
+</div>
+<div class="proof">
+<p><span class="plabel">Prova.</span>
+No jogo retangular, \(S_{i}=M\) e \(S=M^{n}\); a soma sobre \(s_{-i}\) na Defini&ccedil;&atilde;o 2 &eacute;
+exatamente a soma \(\sum_{p:p_{i}=a_{i}}\) da Defini&ccedil;&atilde;o 3 da Se&ccedil;&atilde;o III, com
+\(u_{i}=v_{i}\). As duas condi&ccedil;&otilde;es s&atilde;o a mesma.&nbsp;\(\blacksquare\)</p>
+</div>
+<p>Assim, a media&ccedil;&atilde;o de Myerson&ndash;Aumann, que corrige a n&atilde;o-incentivo-compatibilidade
+do equil&iacute;brio de Lindahl, &eacute; o mesmo objeto matem&aacute;tico j&aacute; presente na
+planifica&ccedil;&atilde;o: a m&aacute;quina de estados o realiza nativamente, sem dinheiro, pelo
+handshake (escrow) e pelo leil&atilde;o (Vickrey reverso).</p>
+</section>
+
+<section id="sintese">
+<h2>VI.&ensp;A correspond&ecirc;ncia e a s&iacute;ntese</h2>
+
+<p>A tabela abaixo registra a correspond&ecirc;ncia entre o artigo de mercado (Ostroy&ndash;Song,
+Se&ccedil;&atilde;o III) e os artigos de planifica&ccedil;&atilde;o (Se&ccedil;&atilde;o IV), cada linha
+ancorada nos teoremas demonstrados.</p>
+<table class="data">
+<colgroup>
+  <col style="width:42%">
+  <col style="width:58%">
+</colgroup>
+<caption><span class="label">Tabela I.</span>&ensp;Correspond&ecirc;ncia Ostroy&ndash;Song &harr; planifica&ccedil;&atilde;o direta.</caption>
+<thead><tr><th>Ostroy&ndash;Song (mercado)</th><th>Planifica&ccedil;&atilde;o direta</th></tr></thead>
+<tbody>
+<tr><td>Pre&ccedil;o de Lindahl \(p_{i}\), \(p_{i}\cdot z=0\)</td>
+    <td>ODV \((I-A)^{\top}\lambda=t\), excedente \(s=a\,x\) (Teor. 1&ndash;2, Sec. IV)</td></tr>
+<tr><td>Equil&iacute;brio correlacionado (compatibilidade de incentivos)</td>
+    <td>Handshake / escrow: libera \(q\cdot t\) s&oacute; em \(s_{5}\) (Teor. 1, Sec. V)</td></tr>
+<tr><td>Monop&oacute;lio &rArr; pior CE (mark-up \((1+\beta)\))</td>
+    <td>Leil&atilde;o reverso de Vickrey &rArr; &oacute;timo (Teor. 2&ndash;3, Sec. V)</td></tr>
+<tr><td>Bem-estar: eficiente &hArr; Lindahl</td>
+    <td>&Oacute;timo &hArr; solu&ccedil;&atilde;o de Leontief \((I-A)^{-1}y\) (Teor. 5, 8, Sec. IV)</td></tr>
+<tr><td>Renormaliza&ccedil;&atilde;o de \(\lambda\) (utilidade marginal da renda, arbitr&aacute;ria)</td>
+    <td>\(\lambda\) objetivo (ODV, determinado)</td></tr>
+</tbody>
+</table>
+
+<p>A correspond&ecirc;ncia &eacute; mais do que uma analogia: ela &eacute; a express&atilde;o de quatro
+propriedades formais da planifica&ccedil;&atilde;o, justificadas pelos teoremas
+j&aacute; provados.</p>
+
+<h3>A.&ensp;Compatibilidade de incentivos nativa</h3>
+<p>Ostroy&ndash;Song observa que o equil&iacute;brio de Lindahl &ldquo;n&atilde;o &eacute;
+incentivo-compat&iacute;vel&rdquo; e por isso introduz o equil&iacute;brio correlacionado (a
+media&ccedil;&atilde;o) como corre&ccedil;&atilde;o (Se&ccedil;&atilde;o III-D). A planifica&ccedil;&atilde;o
+n&atilde;o precisa dessa corre&ccedil;&atilde;o: o escrow do handshake &eacute; nativamente
+incentivo-compat&iacute;vel (Teorema 1 da Se&ccedil;&atilde;o V), pois sem entrega confirmada n&atilde;o h&aacute;
+pagamento. O incentivo &eacute; embutido no protocolo, n&atilde;o superposto; isto responde &agrave;
+obje&ccedil;&atilde;o de que a convers&atilde;o de trabalho concreto em trabalho abstrato n&atilde;o &eacute;
+autom&aacute;tica [15].</p>
+
+<h3>B.&ensp;Aus&ecirc;ncia de distor&ccedil;&atilde;o de monop&oacute;lio</h3>
+<p>O Teorema 5 da Se&ccedil;&atilde;o III mostra que o monopolista regulado implementa o <em>pior</em>
+equil&iacute;brio correlacionado (minimiza a utilidade dos consumidores). &Eacute; uma patologia de
+mercado: o &ldquo;mediador sem concorrentes&rdquo;. A planifica&ccedil;&atilde;o elimina a fonte do
+monop&oacute;lio (a propriedade privada do ofertante) e realiza o &ldquo;mediador com
+concorr&ecirc;ncia&rdquo; pelo leil&atilde;o, que &eacute; incentivo-compat&iacute;vel (Teorema 2 da
+Se&ccedil;&atilde;o V).</p>
+
+<h3>C.&ensp;Pesos determinados, n&atilde;o arbitr&aacute;rios</h3>
+<p>Os pesos \(\lambda\) de Ostroy&ndash;Song s&atilde;o utilidades marginais da renda, subjetivas e
+renormaliz&aacute;veis &agrave; vontade (Teorema 6 da Se&ccedil;&atilde;o III). Os ODVs da
+planifica&ccedil;&atilde;o s&atilde;o determinados de modo &uacute;nico pela condi&ccedil;&atilde;o
+\((I-A)^{\top}\lambda=t\) (Teorema 1 da Se&ccedil;&atilde;o IV): s&atilde;o a solu&ccedil;&atilde;o dual
+objetiva, sem par&acirc;metro livre.</p>
+
+<h3>D.&ensp;O mediador competitivo &eacute; nativo</h3>
+<p>O resumo de Ostroy&ndash;Song distingue &ldquo;mediador com concorr&ecirc;ncia &rArr; Lindahl&rdquo; de
+&ldquo;mediador sem substitutos &rArr; monop&oacute;lio&rdquo; [1], [8]. A planifica&ccedil;&atilde;o realiza
+o primeiro <em>sem dinheiro</em>, por contabilidade direta em horas de trabalho [12], [14]: o leil&atilde;o
+(Se&ccedil;&atilde;o V-B) &eacute; o mediador competitivo, e o t&acirc;tonnement (Se&ccedil;&atilde;o V-C)
+&eacute; a din&acirc;mica que fecha o gap reprodutivo.</p>
+</section>
+
+<section id="conclusao">
+<h2>VII.&ensp;Conclus&atilde;o</h2>
+<p>Os teoremas de bem-estar da literatura e a espinha de programa&ccedil;&atilde;o linear (Farkas
+&rarr; dualidade forte &rarr; folgas complementares &rarr; teorema fundamental) s&atilde;o o mesmo fato
+matem&aacute;tico no caso linear. Os resultados de Ostroy&ndash;Song (Lindahl, equil&iacute;brio
+correlacionado, monop&oacute;lio) e os da planifica&ccedil;&atilde;o direta (Leontief, ODV,
+m&aacute;quina de estados, leil&atilde;o) s&atilde;o duas aplica&ccedil;&otilde;es dessa espinha. A
+planifica&ccedil;&atilde;o econ&ocirc;mica direta mostra-se mais matematicamente coerente com esses
+teoremas do que a economia capitalista de mercado que esses teoremas originalmente tentaram
+modelar: embute nativamente a
+compatibilidade de incentivos (o escrow), elimina a distor&ccedil;&atilde;o de monop&oacute;lio (o leil&atilde;o
+reverso de Vickrey), determina objetivamente os pesos (o ODV) e realiza o &ldquo;mediador
+competitivo&rdquo; de Ostroy&ndash;Song sem dinheiro nem mercado, por contabilidade direta em horas de
+trabalho.</p>
+</section>
+
+</div><!-- /columns -->
+
+<section id="referencias">
+<h2>Refer&ecirc;ncias</h2>
+<ol class="references">
+<li>J. M. Ostroy and J. Song, &ldquo;Correlated equilibrium and the pricing of public goods,&rdquo; unpublished manuscript, 2006.</li>
+<li>L. Neves, &ldquo;Planifica&ccedil;&atilde;o econ&ocirc;mica direta: sem c&aacute;lculo de pre&ccedil;os-sombra, sem itera&ccedil;&otilde;es para aproxima&ccedil;&otilde;es e sem simula&ccedil;&otilde;es de mercado,&rdquo; unpublished manuscript, 2026.</li>
+<li>L. Neves, &ldquo;Planifica&ccedil;&atilde;o econ&ocirc;mica por cadeia de demandas: com suporte a consultas com LP-IO acoplado e AI,&rdquo; unpublished manuscript, 2026.</li>
+<li>R. T. Rockafellar, <em>Convex Analysis</em>. Princeton, NJ, USA: Princeton University Press, 1970.</li>
+<li>R. J. Aumann, &ldquo;Subjectivity and correlation in randomized strategies,&rdquo; <em>J. Math. Econ.</em>, vol. 1, no. 1, pp. 67&ndash;96, 1974.</li>
+<li>S. Hart and D. Schmeidler, &ldquo;Existence of correlated equilibria,&rdquo; <em>Math. Oper. Res.</em>, vol. 14, no. 1, pp. 18&ndash;25, 1989.</li>
+<li>R. F. Nau and K. F. McCardle, &ldquo;Coherent behavior in noncooperative games,&rdquo; <em>J. Econ. Theory</em>, vol. 50, no. 2, pp. 424&ndash;444, 1990.</li>
+<li>R. B. Myerson, <em>Game Theory: Analysis of Conflict</em>. Cambridge, MA, USA: Harvard University Press, 1991.</li>
+<li>W. Vickrey, &ldquo;Counterspeculation, auctions, and competitive sealed tenders,&rdquo; <em>J. Finance</em>, vol. 16, no. 1, pp. 8&ndash;37, 1961.</li>
+<li>J. Witkowski, S. Seuken, and D. C. Parkes, &ldquo;Incentive-compatible escrow mechanisms,&rdquo; in <em>Proc. 25th AAAI Conf. Artificial Intelligence</em>, San Francisco, CA, USA, 2011, pp. 751&ndash;757.</li>
+<li>K. J. Arrow and L. Hurwicz, &ldquo;Decentralization and computation in resource allocation,&rdquo; in <em>Essays in Economics and Econometrics</em>, R. W. Pfouts, Ed. Chapel Hill, NC, USA: University of North Carolina Press, 1960, pp. 34&ndash;104.</li>
+<li>L. V. Kantorovich, <em>The Best Use of Economic Resources</em>. Cambridge, MA, USA: Harvard University Press, 1965.</li>
+<li>W. Leontief, <em>The Structure of American Economy, 1919&ndash;1939</em>. New York, NY, USA: Oxford University Press, 1941.</li>
+<li>W. P. Cockshott and A. Cottrell, <em>Towards a New Socialism</em>. Nottingham, U.K.: Spokesman, 1993.</li>
+<li>J. Ferrer-Hern&aacute;ndez, &ldquo;On the limits of planning in labor time from the standpoint of the theory of value,&rdquo; <em>Rev. Evol. Polit. Econ.</em>, vol. 4, no. 3, pp. 515&ndash;535, 2023.</li>
+</ol>
+</section>
+
+<div class="footnotes">
+<p>Artigo matem&aacute;tico completo, com demonstra&ccedil;&otilde;es de todos os resultados,
+apresentado no padr&atilde;o de duas colunas (IEEE).</p>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>
